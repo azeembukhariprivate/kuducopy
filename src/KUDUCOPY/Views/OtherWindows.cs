@@ -1,3 +1,4 @@
+// The smaller windows: History, favourite folders, Settings and About.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,13 +15,20 @@ namespace Kuducopy.Views
     /// <summary>Past jobs: see what failed, retry, run again, open the log.</summary>
     public sealed class HistoryWindow : Window
     {
+        /// <summary>The list of past jobs.</summary>
         private readonly ListBox _list = new ListBox().Styled("TableList");
+        /// <summary>The job chosen.</summary>
         private readonly StackPanel _detail = new StackPanel();
+        /// <summary>How many jobs are kept.</summary>
         private readonly TextBlock _count = Ui.Subtle(string.Empty, 12.5, false);
+        /// <summary>Finds a job by name.</summary>
         private readonly TextBox _search = new TextBox { Width = 240, MinHeight = 32, FontSize = 12 };
+        /// <summary>Every past job.</summary>
         private List<JobRecord> _records = new List<JobRecord>();
+        /// <summary>The widths of the list's columns.</summary>
         private static readonly GridLength[] Widths = { Ui.Px(150), Ui.Px(70), Ui.Star(), Ui.Star(), Ui.Px(150), Ui.Px(140) };
 
+        /// <summary>Makes the History window.</summary>
         public HistoryWindow(Window owner)
         {
             Width = 1000;
@@ -74,6 +82,7 @@ namespace Kuducopy.Views
             Fill();
         }
 
+        /// <summary>Fills the list (the jobs matching the search).</summary>
         private void Fill()
         {
             _list.Items.Clear();
@@ -96,6 +105,9 @@ namespace Kuducopy.Views
             else ShowDetail(null);
         }
 
+        /// <summary>
+        /// Shows a job's details: what, where, how it went, the files that failed, and buttons to retry or see the log.
+        /// </summary>
         private void ShowDetail(JobRecord r)
         {
             _detail.Children.Clear();
@@ -128,6 +140,7 @@ namespace Kuducopy.Views
             _detail.Children.Add(Ui.Card(body, 14));
         }
 
+        /// <summary>Removes a past job, after asking.</summary>
         private void Delete(JobRecord r)
         {
             if (!Dialogs.Confirm(this, "Remove this job from History? The copied files aren't touched.")) return;
@@ -140,9 +153,12 @@ namespace Kuducopy.Views
     /// <summary>Favourite destination folders, also shown in File Explorer's "Copy to…" and "Move to…" menus.</summary>
     public sealed class FavouritesWindow : Window
     {
+        /// <summary>The list of favourite folders.</summary>
         private readonly ListBox _list = new ListBox().Styled("TableList");
+        /// <summary>The favourite folders.</summary>
         private readonly List<string> _favs = Settings.Favourites;
 
+        /// <summary>Makes the favourite folders window.</summary>
         public FavouritesWindow(Window owner)
         {
             Width = 620;
@@ -182,6 +198,7 @@ namespace Kuducopy.Views
             Fill();
         }
 
+        /// <summary>Fills the list.</summary>
         private void Fill()
         {
             _list.Items.Clear();
@@ -200,6 +217,7 @@ namespace Kuducopy.Views
                 _list.Items.Add(new ListBoxItem { Content = Ui.Subtle("No favourites yet. Add the folders you copy to most often.", 12.5).Margin(14, 12, 14, 12), IsEnabled = false });
         }
 
+        /// <summary>A small icon button.</summary>
         private static Button Small(string icon, string tip, Action action, bool enabled)
         {
             var b = Ui.Button(string.Empty, icon, "GhostButton", (s, e) => action()).Tip(tip);
@@ -209,6 +227,7 @@ namespace Kuducopy.Views
             return b;
         }
 
+        /// <summary>Moves a folder up or down the list.</summary>
         private void MoveItem(int index, int by)
         {
             var target = index + by;
@@ -219,6 +238,7 @@ namespace Kuducopy.Views
             Save();
         }
 
+        /// <summary>Keeps the favourites and updates the main window and File Explorer's menu.</summary>
         private void Save()
         {
             Settings.Favourites = _favs;
@@ -229,6 +249,7 @@ namespace Kuducopy.Views
 
     public sealed class SettingsWindow : Window
     {
+        /// <summary>Makes the Settings window.</summary>
         public SettingsWindow(Window owner, Func<string> robocopyVersion)
         {
             Width = 580;
@@ -299,6 +320,7 @@ namespace Kuducopy.Views
             Content = root;
         }
 
+        /// <summary>The words for what to do with files already there.</summary>
         private static string ConflictName(Conflict c)
         {
             switch (c)
@@ -312,8 +334,10 @@ namespace Kuducopy.Views
         }
     }
 
+    /// <summary>The About window.</summary>
     public static class About
     {
+        /// <summary>Shows the About window.</summary>
         public static void Show(Window owner, string robocopyVersion)
         {
             var tile = new Border
@@ -385,6 +409,9 @@ namespace Kuducopy.Views
             window.ShowDialog();
         }
 
+        /// <summary>
+        /// Opens a file that came with the app (the licence...), or the app's page online when it isn't there.
+        /// </summary>
         private static void OpenLocal(string name)
         {
             var path = Path.Combine(Path.GetDirectoryName(AppInfo.ExePath) ?? string.Empty, name);

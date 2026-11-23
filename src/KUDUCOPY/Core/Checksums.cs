@@ -1,3 +1,4 @@
+// Checksums of copied files (MD5, SHA-1, SHA-256, CRC32): making them, and the checksum file saved with a copy.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,6 +11,7 @@ namespace Kuducopy.Core
     /// <summary>File checksums for "Verify copies" and "Save checksums".</summary>
     public static class Checksums
     {
+        /// <summary>The checksum's name, like "SHA-256".</summary>
         public static string Name(HashKind kind)
         {
             switch (kind)
@@ -21,6 +23,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>The ending of a checksum file of this kind, like ".sha256".</summary>
         public static string Extension(HashKind kind)
         {
             switch (kind)
@@ -32,6 +35,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>A new maker of this kind of checksum.</summary>
         public static HashAlgorithm Create(HashKind kind)
         {
             switch (kind)
@@ -64,11 +68,13 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>The checksum of some bytes, as hex.</summary>
         public static string HashBytes(byte[] data, HashKind kind)
         {
             using (var algorithm = Create(kind)) return Hex(algorithm.ComputeHash(data));
         }
 
+        /// <summary>Bytes as lower-case hex.</summary>
         private static string Hex(byte[] hash)
         {
             var sb = new StringBuilder(hash.Length * 2);
@@ -100,14 +106,18 @@ namespace Kuducopy.Core
     /// <summary>CRC-32 (IEEE 802.3), the checksum used in .sfv files.</summary>
     public sealed class Crc32 : HashAlgorithm
     {
+        /// <summary>The CRC32 table, made once.</summary>
         private static readonly uint[] Table = BuildTable();
+        /// <summary>The CRC worked out so far.</summary>
         private uint _crc = 0xFFFFFFFF;
 
+        /// <summary>A new CRC32 maker.</summary>
         public Crc32()
         {
             HashSizeValue = 32;
         }
 
+        /// <summary>Makes the table (the usual polynomial, 0xEDB88320).</summary>
         private static uint[] BuildTable()
         {
             var table = new uint[256];
@@ -120,8 +130,10 @@ namespace Kuducopy.Core
             return table;
         }
 
+        /// <summary>Starts again.</summary>
         public override void Initialize() => _crc = 0xFFFFFFFF;
 
+        /// <summary>Adds bytes to the CRC.</summary>
         protected override void HashCore(byte[] array, int ibStart, int cbSize)
         {
             var crc = _crc;
@@ -129,6 +141,7 @@ namespace Kuducopy.Core
             _crc = crc;
         }
 
+        /// <summary>The finished CRC, as four bytes (largest first).</summary>
         protected override byte[] HashFinal()
         {
             var value = ~_crc;

@@ -1,3 +1,4 @@
+// Reads a Robocopy job file (.rcj): the source, the destination and the switches, so a job can be opened in KUDUCOPY.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,13 +8,17 @@ namespace Kuducopy.Core
     /// <summary>Reads Robocopy job files (.rcj, made with robocopy /SAVE:name).</summary>
     public sealed class JobFile
     {
+        /// <summary>The folder copied from.</summary>
         public string Source { get; set; }
+        /// <summary>The folder copied to.</summary>
         public string Destination { get; set; }
+        /// <summary>The other switches.</summary>
         public List<SwitchValue> Switches { get; } = new List<SwitchValue>();
 
         /// <summary>Options KUDUCOPY doesn't list; kept as "Extra options".</summary>
         public List<string> Unknown { get; } = new List<string>();
 
+        /// <summary>Reads a job file's lines.</summary>
         public static JobFile Parse(IEnumerable<string> lines)
         {
             var job = new JobFile();
@@ -60,6 +65,9 @@ namespace Kuducopy.Core
             return job;
         }
 
+        /// <summary>
+        /// A folder as Robocopy wants it: without quotes or a trailing backslash (except a drive like "D:\").
+        /// </summary>
         private static string Trim(string path)
         {
             var p = path.Trim().Trim('"');

@@ -1,3 +1,4 @@
+// The question asked when files are already there: what to do with them, for all or file by file.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,9 +14,11 @@ namespace Kuducopy.Views
     /// <summary>"N files already exist": one question for the whole job, or a choice per file.</summary>
     public static class ConflictWindows
     {
+        /// <summary>A size and time as one line.</summary>
         private static string Describe(long size, DateTime utc) =>
             Format.Size(size) + " · " + (utc == DateTime.MinValue ? "?" : utc.ToLocalTime().ToString("d MMM yyyy"));
 
+        /// <summary>How the file already there compares, in words and colour.</summary>
         private static (string Text, string Brush) Comparison(PlannedFile f)
         {
             switch (f.Existing)
@@ -27,6 +30,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Asks what to do with the files already there; returns the answer (or Cancel).</summary>
         public static ConflictAnswer Ask(Window owner, ConflictQuestion q)
         {
             if (SelfTest.Running) return SelfTest.ConflictAnswer ?? new ConflictAnswer { Policy = Conflict.Skip };
@@ -165,6 +169,7 @@ namespace Kuducopy.Views
             return result;
         }
 
+        /// <summary>A choice in the question.</summary>
         private static RadioButton Choice(string text, Conflict c) =>
             new RadioButton { Content = text, Tag = c, FontSize = 12, MinHeight = 28, Padding = new Thickness(10, 0, 10, 0) }.Styled("SegmentRadio");
     }

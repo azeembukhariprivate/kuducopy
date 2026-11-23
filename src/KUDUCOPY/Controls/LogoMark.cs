@@ -1,3 +1,4 @@
+// The KUDUCOPY logo, drawn in code in the text colour.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -10,6 +11,7 @@ namespace Kuducopy.Controls
     /// <summary>The KUDUCOPY mark: two pages and an arrow. Uses the text colour.</summary>
     public class LogoMark : Viewbox
     {
+        /// <summary>The mark, size pixels wide, with lines of the thickness given.</summary>
         public LogoMark(double size = 40, double strokeThickness = 3.5)
         {
             Width = size;
@@ -24,6 +26,7 @@ namespace Kuducopy.Controls
             Child = canvas;
         }
 
+        /// <summary>A line of the logo from its path data.</summary>
         private Path Stroke(string data, double thickness)
         {
             var p = new Path

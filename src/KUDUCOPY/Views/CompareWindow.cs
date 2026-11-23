@@ -1,3 +1,5 @@
+// The Compare window: two folders compared file by file, with filters, copying the differences across, and a report to
+// save.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,18 +17,26 @@ namespace Kuducopy.Views
 {
     public sealed class CompareRow
     {
+        /// <summary>The file's name.</summary>
         public string Name { get; set; }
+        /// <summary>The folder it's in, below the two compared.</summary>
         public string Folder { get; set; }
+        /// <summary>How it compares, in words.</summary>
         public string StateText { get; set; }
+        /// <summary>The colour for that.</summary>
         public string Tone { get; set; }
+        /// <summary>Its size and time on the left.</summary>
         public string LeftText { get; set; }
+        /// <summary>Its size and time on the right.</summary>
         public string RightText { get; set; }
+        /// <summary>The file compared.</summary>
         public CompareEntry Entry { get; set; }
     }
 
     /// <summary>Two folders side by side: which files are only on one side, newer, different or the same. Nothing is copied unless the user asks.</summary>
     public sealed class CompareWindow : Window
     {
+        /// <summary>The look of a row (made from XAML, so long lists stay quick).</summary>
         private const string RowTemplate = @"
 <DataTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
   <Grid Height='30'>
@@ -57,25 +67,44 @@ namespace Kuducopy.Views
   </DataTemplate.Triggers>
 </DataTemplate>";
 
+        /// <summary>The left folder.</summary>
         private readonly TextBox _left = new TextBox { MinHeight = 34, FontSize = 13 };
+        /// <summary>The right folder.</summary>
         private readonly TextBox _right = new TextBox { MinHeight = 34, FontSize = 13 };
+        /// <summary>Also read and compare the contents of files of the same size and time.</summary>
         private readonly CheckBox _contents = new CheckBox { Content = "Also compare file contents (slower)" }.Styled("Switch");
+        /// <summary>Starts the comparison.</summary>
         private readonly Button _compare;
+        /// <summary>The list of files.</summary>
         private readonly ListBox _list = new ListBox { SelectionMode = SelectionMode.Extended }.Styled("TableList");
+        /// <summary>Buttons to show only one kind of difference.</summary>
         private readonly WrapPanel _filters = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>The counts of each kind.</summary>
         private readonly UniformGrid _stats = new UniformGrid { Rows = 1 };
+        /// <summary>Problems met while comparing.</summary>
         private readonly StackPanel _notes = new StackPanel();
+        /// <summary>Where the list or a message is shown.</summary>
         private readonly Grid _body = new Grid();
+        /// <summary>A line at the bottom.</summary>
         private readonly TextBlock _status = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>Copies the files chosen to the right.</summary>
         private readonly Button _toRight;
+        /// <summary>Copies the files chosen to the left.</summary>
         private readonly Button _toLeft;
+        /// <summary>Copies the list as text.</summary>
         private readonly Button _copyList;
+        /// <summary>Saves the report.</summary>
         private readonly Button _save;
+        /// <summary>Stops a comparison going on (null when none is).</summary>
         private CancellationTokenSource _cancel;
+        /// <summary>The last result.</summary>
         private CompareResult _result;
+        /// <summary>Every row.</summary>
         private List<CompareRow> _rows = new List<CompareRow>();
+        /// <summary>The kind shown (null for all).</summary>
         private CompareState? _filter;
 
+        /// <summary>Makes the Compare window (with the folders, when given).</summary>
         public CompareWindow(Window owner, string left = null, string right = null)
         {
             Width = 1040;
@@ -177,9 +206,12 @@ namespace Kuducopy.Views
             Closing += (s, e) => _cancel?.Cancel();
         }
 
+        /// <summary>True while comparing.</summary>
         public bool IsBusy => _cancel != null;
+        /// <summary>The last result (for the self-test).</summary>
         public CompareResult Result => _result;
 
+        /// <summary>Shows a message instead of the list (busy: with a spinner).</summary>
         private void ShowMessage(string text, bool busy = false)
         {
             _body.Children.Clear();
@@ -189,6 +221,7 @@ namespace Kuducopy.Views
             _body.Visibility = Visibility.Visible;
         }
 
+        /// <summary>Compares the two folders in the background and shows the result.</summary>
         private async void RunCompare()
         {
             if (_cancel != null)
@@ -246,6 +279,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>A state's words and colour.</summary>
         private static (string Text, string Tone) Describe(CompareState s)
         {
             switch (s)
@@ -259,9 +293,11 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>A size and time as one line.</summary>
         private static string SideText(long size, DateTime time) =>
             size < 0 ? "–" : Format.Size(size) + " · " + time.ToLocalTime().ToString("dd MMM yyyy HH:mm");
 
+        /// <summary>Shows the result: the counts, the filters and the list.</summary>
         private void ShowResult()
         {
             var r = _result;
@@ -304,6 +340,7 @@ namespace Kuducopy.Views
             else _body.Visibility = Visibility.Collapsed;
         }
 
+        /// <summary>Makes the filter buttons, with their counts.</summary>
         private void BuildFilters()
         {
             _filters.Children.Clear();
@@ -323,14 +360,17 @@ namespace Kuducopy.Views
             foreach (CompareState s in Enum.GetValues(typeof(CompareState))) Chip(Describe(s).Text, s, _rows.Count(r => r.Entry.State == s));
         }
 
+        /// <summary>Fills the list (the kind chosen).</summary>
         private void FillList()
         {
             _list.ItemsSource = _filter == null ? _rows : _rows.Where(r => r.Entry.State == _filter).ToList();
             RefreshButtons();
         }
 
+        /// <summary>The files chosen.</summary>
         private List<CompareEntry> Selected() => _list.SelectedItems.Cast<CompareRow>().Select(r => r.Entry).ToList();
 
+        /// <summary>Turns the buttons on or off for what's chosen.</summary>
         private void RefreshButtons()
         {
             var selected = _result == null ? new List<CompareEntry>() : Selected();
@@ -345,6 +385,7 @@ namespace Kuducopy.Views
                 _status.Text = "Select files to copy them across (Ctrl+A selects everything shown, Shift or Ctrl+click for more).";
         }
 
+        /// <summary>Copies the files chosen to the other side, as a job.</summary>
         private void CopySelected(bool toRight)
         {
             var entries = Selected().Where(e => toRight ? e.OnLeft : e.OnRight).ToList();
@@ -362,6 +403,7 @@ namespace Kuducopy.Views
                 _status.Text = "Copying in a separate window. Press Compare again when it's finished to see the result.";
         }
 
+        /// <summary>Saves the comparison as a text report.</summary>
         private void SaveReport()
         {
             var path = Dialogs.SaveFile(this, "Save the comparison", "Compare " + Planner.DisplayName(_result.Left) + " and " + Planner.DisplayName(_result.Right) + ".txt",

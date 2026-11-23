@@ -1,3 +1,5 @@
+// Where KUDUCOPY starts: one copy per user (later starts hand over their files), the command line from File Explorer's
+// menu, and the windows for each job.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,6 +13,7 @@ namespace Kuducopy
 {
     public static class Program
     {
+        /// <summary>Starts the app: the setup-only commands, the self-test, or the app itself.</summary>
         [STAThread]
         public static int Main(string[] args)
         {
@@ -45,12 +48,22 @@ namespace Kuducopy
 
     public sealed class App : Application
     {
+        /// <summary>The main window, once it's open.</summary>
         private MainWindow _main;
+        /// <summary>
+        /// Jobs from the right-click menu being gathered for a moment (each file starts a copy of KUDUCOPY), by what
+        /// they do and where.
+        /// </summary>
         private readonly Dictionary<string, CommandLine> _batches = new Dictionary<string, CommandLine>();
+        /// <summary>The timer for each of them: when it runs out, the job starts with all the files gathered.</summary>
         private readonly Dictionary<string, DispatcherTimer> _batchTimers = new Dictionary<string, DispatcherTimer>();
 
+        /// <summary>The running app.</summary>
         public static App Instance => (App)Current;
 
+        /// <summary>
+        /// Starts the app normally: hands the command to a running copy if there is one, else handles it here.
+        /// </summary>
         public int Run(CommandLine cmd)
         {
             Startup += (s, e) =>
@@ -62,6 +75,7 @@ namespace Kuducopy
             return Run();
         }
 
+        /// <summary>Runs the self-test instead of the app, and returns its result as the exit code.</summary>
         public int RunSelfTest()
         {
             var code = 1;
@@ -76,6 +90,7 @@ namespace Kuducopy
             return code;
         }
 
+        /// <summary>What both ways of starting need: closing, the theme, the language and the error handler.</summary>
         internal void Init()
         {
             ShutdownMode = ShutdownMode.OnLastWindowClose;
@@ -164,6 +179,7 @@ namespace Kuducopy
             timer.Start();
         }
 
+        /// <summary>A job with the usual settings, for files from the right-click menu.</summary>
         private static JobSpec DefaultSpec(IEnumerable<string> sources, string destination, CopyMode mode) => new JobSpec
         {
             Sources = sources.ToList(),
@@ -178,6 +194,7 @@ namespace Kuducopy
             ExtraOptions = Settings.ExtraOptions
         };
 
+        /// <summary>Shows the main window (making it the first time).</summary>
         internal MainWindow ShowMain()
         {
             if (_main == null || !_main.IsLoaded && !_main.IsVisible)
@@ -213,16 +230,21 @@ namespace Kuducopy
             return true;
         }
 
+        /// <summary>A job window finished (it stays open with the result until closed).</summary>
         public static void JobFinished(JobWindow window)
         {
             // Nothing to do yet: the window stays open with the result until the user closes it.
         }
 
+        /// <summary>Closes the app when no windows are open and no jobs are being gathered.</summary>
         private void ShutdownIfIdle()
         {
             if (Windows.Count == 0 && _batches.Count == 0) Shutdown();
         }
 
+        /// <summary>
+        /// Shows an error that wasn't expected instead of closing the app (the self-test keeps it as a failure).
+        /// </summary>
         private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             if (SelfTest.Running)

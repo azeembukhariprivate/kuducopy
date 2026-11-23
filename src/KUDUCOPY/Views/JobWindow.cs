@@ -1,3 +1,5 @@
+// The window of a running job: progress, speed and time left, the file being copied, pause, skip and stop, the list of
+// files, and the result at the end.
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -20,6 +22,7 @@ namespace Kuducopy.Views
     /// <summary>One row in the file list. Updated from the job's events, a few times a second.</summary>
     public sealed class FileRow : INotifyPropertyChanged
     {
+        /// <summary>A row for a file in the job.</summary>
         public FileRow(FileItem item, string root)
         {
             Item = item;
@@ -31,18 +34,29 @@ namespace Kuducopy.Views
             Update();
         }
 
+        /// <summary>The file.</summary>
         public FileItem Item { get; }
+        /// <summary>Its name.</summary>
         public string Name { get; }
+        /// <summary>Its folder below the one copied.</summary>
         public string Folder { get; }
+        /// <summary>Its size.</summary>
         public string SizeText { get; }
+        /// <summary>The mark at the row's start (✓, ✗...).</summary>
         public string Mark { get; private set; }
+        /// <summary>The mark's colour.</summary>
         public string Tone { get; private set; }
+        /// <summary>Where it's up to, in words.</summary>
         public string Status { get; private set; }
+        /// <summary>How much of it is copied.</summary>
         public double Percent { get; private set; }
+        /// <summary>True while it's being copied.</summary>
         public bool Busy { get; private set; }
 
+        /// <summary>Tells the list a value changed.</summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
+        /// <summary>Takes the file's state again and tells the list.</summary>
         public void Update()
         {
             var i = Item;
@@ -65,6 +79,7 @@ namespace Kuducopy.Views
     /// <summary>Progress of one job, then its result (failed files, retry, checksums).</summary>
     public sealed class JobWindow : Window
     {
+        /// <summary>The look of a row (made from XAML, so long lists stay quick).</summary>
         private const string RowTemplate = @"
 <DataTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
   <Grid Height='30'>
@@ -101,42 +116,75 @@ namespace Kuducopy.Views
   </DataTemplate.Triggers>
 </DataTemplate>";
 
+        /// <summary>The job shown.</summary>
         private readonly CopyJob _job;
+        /// <summary>The rows of the list.</summary>
         private readonly ObservableCollection<FileRow> _rows = new ObservableCollection<FileRow>();
+        /// <summary>Each file's row.</summary>
         private readonly Dictionary<FileItem, FileRow> _rowFor = new Dictionary<FileItem, FileRow>();
+        /// <summary>Files changed since the last update (filled from the job's thread).</summary>
         private readonly ConcurrentDictionary<FileItem, bool> _changed = new ConcurrentDictionary<FileItem, bool>();
+        /// <summary>Updates the window a few times a second.</summary>
         private readonly DispatcherTimer _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+        /// <summary>The last progress.</summary>
         private ProgressInfo _progress;
+        /// <summary>The part the job is on.</summary>
         private JobPhase _phase;
+        /// <summary>That part in words.</summary>
         private string _phaseText = string.Empty;
+        /// <summary>True once the list of files is ready.</summary>
         private bool _itemsReady;
+        /// <summary>True once the job finished.</summary>
         private bool _finished;
 
         // Progress view
         private readonly TextBlock _title = Ui.Text(string.Empty, 16, bold: true);
+        /// <summary>A line under the title.</summary>
         private readonly TextBlock _subtitle = Ui.Subtle(string.Empty, 12.5, false);
+        /// <summary>The chip saying how it's going.</summary>
         private readonly Border _chipHost = new Border { VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>How far, in percent.</summary>
         private readonly TextBlock _percent = Ui.Text("0%", 34, bold: true);
+        /// <summary>How much is copied, of how much.</summary>
         private readonly TextBlock _amount = Ui.Subtle(string.Empty, 12.5, false);
+        /// <summary>How fast.</summary>
         private readonly TextBlock _speed = Ui.Text(string.Empty, 15, bold: true);
+        /// <summary>Time left.</summary>
         private readonly TextBlock _left = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>The job's progress bar.</summary>
         private readonly ProgressBar _bar = new ProgressBar { Height = 10, Maximum = 1 };
+        /// <summary>The file being copied now.</summary>
         private readonly TextBlock _nowName = Ui.Text(string.Empty, 12.5);
+        /// <summary>How much of it is copied.</summary>
         private readonly TextBlock _nowAmount = Ui.Subtle(string.Empty, 12.5, false);
+        /// <summary>Its progress bar.</summary>
         private readonly ProgressBar _nowBar = new ProgressBar { Height = 4, Maximum = 100 };
+        /// <summary>Pauses or goes on.</summary>
         private readonly Button _pause;
+        /// <summary>Skips the file being copied.</summary>
         private readonly Button _skip;
+        /// <summary>Stops the job.</summary>
         private readonly Button _cancel;
+        /// <summary>What to do when it ends.</summary>
         private readonly ComboBox _after = new ComboBox { Width = 140, MinHeight = 34 };
+        /// <summary>The counts (copied, skipped, failed...).</summary>
         private readonly WrapPanel _counts = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>The list of files.</summary>
         private readonly ListBox _list = new ListBox().Styled("TableList");
+        /// <summary>The card holding it.</summary>
         private readonly Border _listCard;
+        /// <summary>Shows or hides the list.</summary>
         private readonly Button _toggleList;
+        /// <summary>A line at the bottom.</summary>
         private readonly TextBlock _status = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>The right of the bottom line.</summary>
         private readonly TextBlock _statusRight = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>Where the progress or result is shown.</summary>
         private readonly Grid _content = new Grid();
+        /// <summary>The progress view.</summary>
         private UIElement _progressView;
 
+        /// <summary>Makes the window for a job and starts following it.</summary>
         public JobWindow(CopyJob job, Window owner = null)
         {
             _job = job;
@@ -209,9 +257,12 @@ namespace Kuducopy.Views
             Closing += OnClosing;
         }
 
+        /// <summary>The job shown.</summary>
         public CopyJob Job => _job;
+        /// <summary>True once it finished.</summary>
         public bool IsDone => _finished;
 
+        /// <summary>The words for what to do when it ends.</summary>
         private static string AfterText(AfterFinish a)
         {
             switch (a)
@@ -226,6 +277,7 @@ namespace Kuducopy.Views
 
         // ================================================================== layout
 
+        /// <summary>The progress view: percent, amount, speed, time left, the file now, and the buttons.</summary>
         private UIElement BuildProgressView()
         {
             var head = Ui.Columns(Ui.Auto, Ui.Star(), Ui.Auto);
@@ -266,6 +318,7 @@ namespace Kuducopy.Views
             return grid;
         }
 
+        /// <summary>The card with the list of files.</summary>
         private Border BuildListCard()
         {
             var head = Ui.Columns(Ui.Auto, Ui.Star(), Ui.Auto);
@@ -295,6 +348,7 @@ namespace Kuducopy.Views
             return card;
         }
 
+        /// <summary>Shows or hides the list.</summary>
         private void ToggleList()
         {
             Settings.ShowFileList = !Settings.ShowFileList;
@@ -302,6 +356,7 @@ namespace Kuducopy.Views
             HideListBody(_listCard, !Settings.ShowFileList);
         }
 
+        /// <summary>Hides or shows the list inside the card.</summary>
         private static void HideListBody(Border card, bool hide)
         {
             var grid = (Grid)card.Child;
@@ -312,6 +367,7 @@ namespace Kuducopy.Views
 
         // ================================================================== updates
 
+        /// <summary>Updates the window from the job: progress, the file now, the counts and the rows changed.</summary>
         private void Tick()
         {
             if (_itemsReady && _rows.Count == 0 && _job.Items.Count > 0)
@@ -371,6 +427,7 @@ namespace Kuducopy.Views
             UpdateCounts();
         }
 
+        /// <summary>Sets the chip for how it's going.</summary>
         private void SetChip()
         {
             string text;
@@ -388,6 +445,7 @@ namespace Kuducopy.Views
             _chipHost.Child = text == null ? null : Ui.Chip(text, tone);
         }
 
+        /// <summary>Updates the counts.</summary>
         private void UpdateCounts()
         {
             var items = _job.Items;
@@ -421,6 +479,7 @@ namespace Kuducopy.Views
 
         // ================================================================== actions
 
+        /// <summary>Pauses or goes on.</summary>
         private void TogglePause()
         {
             if (_job.IsPaused)
@@ -435,6 +494,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Stops the job, after asking.</summary>
         private void CancelJob()
         {
             if (_finished)
@@ -447,6 +507,7 @@ namespace Kuducopy.Views
             _job.Cancel();
         }
 
+        /// <summary>Asks before closing while the job runs, and stops it.</summary>
         private void OnClosing(object sender, CancelEventArgs e)
         {
             if (_finished) return;
@@ -460,6 +521,7 @@ namespace Kuducopy.Views
 
         // ================================================================== finished
 
+        /// <summary>The job finished: shows the result and does what was asked for afterwards.</summary>
         private void Finished()
         {
             Tick();
@@ -479,6 +541,9 @@ namespace Kuducopy.Views
             DoAfterFinish(r);
         }
 
+        /// <summary>
+        /// Does what was asked for when the job ends: close, a sound, sleep or shut down (which can be called off).
+        /// </summary>
         private void DoAfterFinish(JobRecord r)
         {
             if (r.Result == JobResult.Cancelled) return;
@@ -504,6 +569,9 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>
+        /// The result view: how it went, the counts, the files that failed with a retry button, and the log.
+        /// </summary>
         private UIElement BuildResultView(JobRecord r)
         {
             var ok = r.Result == JobResult.Done;
@@ -622,6 +690,7 @@ namespace Kuducopy.Views
             return new ScrollViewer { Content = grid, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         }
 
+        /// <summary>Saves the checksums made as a checksum file.</summary>
         private void SaveChecksums()
         {
             try

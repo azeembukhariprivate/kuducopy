@@ -1,26 +1,38 @@
+// The preview of a job: what each file would do (copied, replaced, kept both, skipped, deleted), before anything is
+// copied.
 using System.Collections.Generic;
 using System.Linq;
 
 namespace Kuducopy.Core
 {
+    /// <summary>What would happen to a file.</summary>
     public enum PreviewAction { Copy, Replace, KeepBoth, Ask, Skip, Delete }
 
     public sealed class PreviewEntry
     {
+        /// <summary>What would happen.</summary>
         public PreviewAction Action { get; set; }
+        /// <summary>Where it comes from.</summary>
         public string Source { get; set; }
+        /// <summary>Where it would go.</summary>
         public string Dest { get; set; }
+        /// <summary>Its size.</summary>
         public long Size { get; set; }
+        /// <summary>A note, like "Yours is newer".</summary>
         public string Note { get; set; } = string.Empty;
     }
 
     /// <summary>What a job would do, worked out from robocopy's list-only run. Nothing is copied.</summary>
     public sealed class PreviewResult
     {
+        /// <summary>Every file.</summary>
         public List<PreviewEntry> Entries { get; } = new List<PreviewEntry>();
+        /// <summary>The job previewed.</summary>
         public JobSpec Spec { get; set; }
 
+        /// <summary>How many files would do this.</summary>
         public int Count(PreviewAction a) => Entries.Count(e => e.Action == a);
+        /// <summary>How many bytes would do this.</summary>
         public long Bytes(PreviewAction a) => Entries.Where(e => e.Action == a).Sum(e => e.Size);
 
         /// <summary>Bytes the job will write: new files, replacements and "keep both" copies (and files it asks about, at most).</summary>
@@ -66,6 +78,7 @@ namespace Kuducopy.Core
             return result;
         }
 
+        /// <summary>A note on how the file already there compares.</summary>
         private static string Compare(PlannedFile p)
         {
             switch (p.Existing)

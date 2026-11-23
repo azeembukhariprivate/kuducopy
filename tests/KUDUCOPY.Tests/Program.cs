@@ -1,3 +1,5 @@
+// The tests for the parts that don't need Windows: reading Robocopy's output, the commands, planning, options,
+// checksums, the command line, History, mirroring, the preview and job files. Run with "dotnet run".
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,9 +12,12 @@ namespace Kuducopy.Tests
     /// <summary>A tiny test runner: each check prints PASS or FAIL, and the exit code is the number of failures.</summary>
     internal static class Program
     {
+        /// <summary>How many checks failed.</summary>
         private static int _failures;
+        /// <summary>How many checks passed.</summary>
         private static int _passes;
 
+        /// <summary>Runs every test and returns 1 when any check failed.</summary>
         private static int Main()
         {
             Run("Reads robocopy output", ReadsOutput);
@@ -41,6 +46,7 @@ namespace Kuducopy.Tests
             return _failures;
         }
 
+        /// <summary>Runs one test, writing whether it passed.</summary>
         private static void Run(string name, Action test)
         {
             try
@@ -56,22 +62,27 @@ namespace Kuducopy.Tests
             }
         }
 
+        /// <summary>Counts a check, writing what failed.</summary>
         private static void Check(bool condition, string what)
         {
             if (!condition) throw new Exception(what);
         }
 
+        /// <summary>Checks two values are equal, writing both when they aren't.</summary>
         private static void Equal<T>(T expected, T actual, string what)
         {
             if (!EqualityComparer<T>.Default.Equals(expected, actual))
                 throw new Exception($"{what}: expected <{expected}> but got <{actual}>");
         }
 
+        /// <summary>A task for a whole folder.</summary>
         private static readonly RoboTask Folder = new RoboTask { SourceDir = @"C:\Users\Azeem\Pictures\Photos 2026", DestDir = @"D:\Backup\Photos 2026" };
+        /// <summary>A task for some files.</summary>
         private static readonly RoboTask Files = new RoboTask { SourceDir = @"C:\Docs", DestDir = @"D:\Backup", Files = new List<string> { "a.pdf", "my file.txt" } };
 
         // ---------------------------------------------------------------------------------------
 
+        /// <summary>Robocopy's output lines are read right.</summary>
         private static void ReadsOutput()
         {
             var lines = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", "robocopy-output.txt"), Encoding.UTF8)
@@ -100,11 +111,14 @@ namespace Kuducopy.Tests
             Check(RoboOutput.IsFatal(16) && !RoboOutput.IsFatal(8) && !RoboOutput.IsFatal(1), "exit codes");
         }
 
+        /// <summary>The command for a task, as text.</summary>
         private static string Cmd(JobSpec spec, RoboTask task, bool scan, Conflict policy, bool move = false, IEnumerable<string> exclude = null) =>
             Args.Join(Planner.Build(spec, task, scan, policy, move, exclude));
 
+        /// <summary>The switches every command gets for its output.</summary>
         private const string Out = "/BYTES /FP /NC /NDL /NJH /NJS";
 
+        /// <summary>The standard options make the right commands.</summary>
         private static void BuildsStandardCommands()
         {
             var spec = new JobSpec { Destination = @"D:\Backup" };
@@ -121,6 +135,7 @@ namespace Kuducopy.Tests
             Equal("D:\\", Planner.Build(spec, new RoboTask { SourceDir = @"C:\", DestDir = @"D:\" }, false, Conflict.Skip, false)[1], "drive root keeps its backslash");
         }
 
+        /// <summary>The advanced switches make the right commands.</summary>
         private static void BuildsAdvancedCommands()
         {
             var spec = new JobSpec
@@ -147,6 +162,7 @@ namespace Kuducopy.Tests
             Check(!files.Contains("/MIR") && !files.Contains("/E ") && files.Contains("/MT:16"), "single files never mirror or walk folders: " + files);
         }
 
+        /// <summary>Jobs are split into the right tasks, and bad ones refused.</summary>
         private static void PlansTasks()
         {
             var root = Path.Combine(Path.GetTempPath(), "kuducopy-plan-" + Guid.NewGuid().ToString("N"));
@@ -181,6 +197,7 @@ namespace Kuducopy.Tests
             }
         }
 
+        /// <summary>Checks the action throws with this text.</summary>
         private static void Throws(Action a, string expectedText)
         {
             try
@@ -195,6 +212,7 @@ namespace Kuducopy.Tests
             throw new Exception("expected an error containing: " + expectedText);
         }
 
+        /// <summary>Every switch offered is described and in a group.</summary>
         private static void OptionCatalogue()
         {
             Check(RoboOptions.All.Count >= 70, "a full catalogue (" + RoboOptions.All.Count + ")");
@@ -216,6 +234,7 @@ namespace Kuducopy.Tests
             Check(RoboOptions.Defaults().Any(d => d.Switch == "/R" && d.Value == "3"), "defaults avoid Robocopy's million retries");
         }
 
+        /// <summary>The switches this Robocopy has are found from its help.</summary>
         private static void DetectsSupportedOptions()
         {
             const string help = @"-------------------------------------------------------------------------------
@@ -238,6 +257,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal("10.0.19045.4529", RoboOptions.Version(help), "version");
         }
 
+        /// <summary>Files already there are treated by the choice made.</summary>
         private static void ConflictRules()
         {
             var t = new DateTime(2026, 10, 1, 12, 0, 0, DateTimeKind.Utc);
@@ -258,6 +278,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal("/XC /XN /XO", string.Join(" ", Planner.PolicyArgs(Conflict.KeepBoth)), "keep both lets robocopy copy only new files");
         }
 
+        /// <summary>"Keep both" gives the copy a new, free name.</summary>
         private static void KeepBothNames()
         {
             var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { Path.Combine("D", "photo (2).jpg") };
@@ -265,6 +286,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal(Path.Combine("D", "notes (2)"), PlannedFile.KeepBothName(Path.Combine("D", "notes"), p => false), "no extension");
         }
 
+        /// <summary>The checksums are right (checked against known values).</summary>
         private static void ChecksumValues()
         {
             var data = Encoding.ASCII.GetBytes("123456789");
@@ -287,6 +309,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             }
         }
 
+        /// <summary>The checksum files are written right.</summary>
         private static void ChecksumFiles()
         {
             var dir = Path.Combine(Path.GetTempPath(), "kuducopy-sums-" + Guid.NewGuid().ToString("N"));
@@ -309,6 +332,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             }
         }
 
+        /// <summary>Arguments are quoted the way Windows programs read them.</summary>
         private static void QuotesArguments()
         {
             Equal("\"C:\\x y\\\\\"", Args.Quote("C:\\x y\\"), "trailing backslash doubled inside quotes");
@@ -317,6 +341,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal(0, Args.Split("   ").Count, "empty");
         }
 
+        /// <summary>The command line is read right.</summary>
         private static void ParsesCommandLine()
         {
             var c = CommandLine.Parse(new[] { "--paste", @"D:\Backup" });
@@ -335,6 +360,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal("--copy-to", CommandLine.Parse(t.ToArgs()).ToArgs()[0], "round trip");
         }
 
+        /// <summary>File Explorer's menu entries are right.</summary>
         private static void ShellEntries()
         {
             var e = ShellIntegration.Entries(@"C:\Apps\KUDUCOPY\KUDUCOPY.exe", new List<string> { @"D:\Backup", @"\\nas\photos" });
@@ -346,6 +372,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Check(e.Keys.All(k => !k.StartsWith("HKEY", StringComparison.Ordinal)), "relative to Software\\Classes");
         }
 
+        /// <summary>History is kept and a retry copies only what failed.</summary>
         private static void HistoryAndRetry()
         {
             var root = Path.Combine(Path.GetTempPath(), "kuducopy-hist-" + Guid.NewGuid().ToString("N"));
@@ -385,8 +412,10 @@ Microsoft Windows [Version 10.0.19045.4529]";
             }
         }
 
+        /// <summary>A path from parts.</summary>
         private static string P(params string[] parts) => Path.Combine(parts);
 
+        /// <summary>Mirroring's rules (what's removed, what's refused).</summary>
         private static void MirrorRules()
         {
             var spec = new JobSpec { Destination = @"D:\Backup", Mode = CopyMode.Mirror };
@@ -422,6 +451,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal("Done · 3 deleted", new JobRecord { Result = JobResult.Done, Deleted = 3 }.ResultText, "history text");
         }
 
+        /// <summary>The preview sorts and counts the files.</summary>
         private static void PreviewSorts()
         {
             var files = new List<PlannedFile>
@@ -449,6 +479,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal("Yours is newer", mirror.Entries[1].Note, "note");
         }
 
+        /// <summary>Robocopy job files are read.</summary>
         private static void ReadsJobFiles()
         {
             var rcj = new[]
@@ -480,6 +511,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal("/FUTURE:1", string.Join(" ", job.Unknown), "unknown kept as extra options");
         }
 
+        /// <summary>Sizes are written in plain words.</summary>
         private static void FormatsSizes()
         {
             Equal("512 B", Format.Size(512), "bytes");
@@ -489,6 +521,7 @@ Microsoft Windows [Version 10.0.19045.4529]";
             Equal("1 min 4 s", Format.Duration(TimeSpan.FromSeconds(64)), "duration");
         }
 
+        /// <summary>Comparing folders finds every kind of difference.</summary>
         private static void CompareFolders()
         {
             var root = Path.Combine(Path.GetTempPath(), "kuducopy-compare-" + Guid.NewGuid().ToString("N"));

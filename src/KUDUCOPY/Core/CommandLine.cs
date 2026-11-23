@@ -1,3 +1,4 @@
+// The command line: what File Explorer's menu asked for (paste here, copy to, move to...), the folder and the files.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -5,6 +6,7 @@ using System.Linq;
 
 namespace Kuducopy.Core
 {
+    /// <summary>What KUDUCOPY was started to do.</summary>
     public enum Launch { Open, Paste, CopyTo, MoveTo, CopyToAsk, MoveToAsk, RegisterShell, Unregister, SelfTest, Job }
 
     /// <summary>
@@ -16,15 +18,20 @@ namespace Kuducopy.Core
     /// </summary>
     public sealed class CommandLine
     {
+        /// <summary>What to do.</summary>
         public Launch Action { get; private set; } = Launch.Open;
+        /// <summary>The folder to copy or move to.</summary>
         public string Folder { get; private set; }
+        /// <summary>The files and folders to copy or move.</summary>
         public List<string> Paths { get; } = new List<string>();
 
+        /// <summary>True for a command that only sets up or removes File Explorer's menu.</summary>
         public bool IsSetupOnly => Action == Launch.RegisterShell || Action == Launch.Unregister;
 
         /// <summary>Jobs from right-click menus that arrive close together are merged when this key matches.</summary>
         public string BatchKey => Action + "|" + (Folder ?? string.Empty).ToUpperInvariant();
 
+        /// <summary>Reads the command line.</summary>
         public static CommandLine Parse(IList<string> args)
         {
             var cmd = new CommandLine();
@@ -61,8 +68,10 @@ namespace Kuducopy.Core
             return cmd;
         }
 
+        /// <summary>The next argument, or null at the end.</summary>
         private static string Next(IList<string> args, ref int i) => i + 1 < args.Count ? args[++i] : null;
 
+        /// <summary>The command as arguments again (to hand to the running copy).</summary>
         public string[] ToArgs()
         {
             var list = new List<string>();
@@ -78,6 +87,9 @@ namespace Kuducopy.Core
             return list.ToArray();
         }
 
+        /// <summary>
+        /// Adds another start's files to this one (right-click on many files starts KUDUCOPY once per file).
+        /// </summary>
         public void Merge(CommandLine other)
         {
             foreach (var p in other.Paths)

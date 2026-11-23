@@ -1,3 +1,4 @@
+// KUDUCOPY's files: the data folder, reading and writing JSON, the History of jobs, and retrying the files that failed.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,6 +11,7 @@ namespace Kuducopy.Core
     /// <summary>Where KUDUCOPY keeps its files: %LOCALAPPDATA%\KUDUCOPY, for the current Windows user only.</summary>
     public static class AppPaths
     {
+        /// <summary>The data folder, once worked out (the self-test sets its own).</summary>
         private static string _root;
 
         public static string Root
@@ -27,9 +29,12 @@ namespace Kuducopy.Core
             set => _root = value;
         }
 
+        /// <summary>The folder of past jobs.</summary>
         public static string History => Ensure(Path.Combine(Root, "History"));
+        /// <summary>A folder for files only needed for a moment.</summary>
         public static string Temp => Ensure(Path.Combine(Root, "Temp"));
 
+        /// <summary>Makes the folder if it isn't there, and returns it.</summary>
         private static string Ensure(string dir)
         {
             Directory.CreateDirectory(dir);
@@ -39,6 +44,7 @@ namespace Kuducopy.Core
 
     public static class Json
     {
+        /// <summary>Writes a value as JSON (to a new file first, then put in place).</summary>
         public static void Write<T>(string path, T value)
         {
             var serializer = new DataContractJsonSerializer(typeof(T));
@@ -48,6 +54,7 @@ namespace Kuducopy.Core
             File.Move(temp, path);
         }
 
+        /// <summary>Reads a value from JSON, or null when the file is missing or can't be read.</summary>
         public static T Read<T>(string path) where T : class
         {
             try
@@ -62,6 +69,7 @@ namespace Kuducopy.Core
         }
     }
 
+    /// <summary>How a job ended.</summary>
     public enum JobResult { Done, DoneWithProblems, Cancelled, Failed }
 
     [DataContract]
@@ -95,7 +103,9 @@ namespace Kuducopy.Core
         [DataMember] public List<FailedFile> Failed { get; set; } = new List<FailedFile>();
         [DataMember] public JobSpec Spec { get; set; }
 
+        /// <summary>The job's log file.</summary>
         public string LogPath => Path.Combine(AppPaths.History, Id + ".log");
+        /// <summary>The job's record file.</summary>
         public string JsonPath => Path.Combine(AppPaths.History, Id + ".json");
 
         public string WhenText
@@ -126,8 +136,10 @@ namespace Kuducopy.Core
 
     public static class History
     {
+        /// <summary>Keeps a job's record.</summary>
         public static void Save(JobRecord record) => Json.Write(record.JsonPath, record);
 
+        /// <summary>Every past job, newest first.</summary>
         public static List<JobRecord> List() =>
             Directory.GetFiles(AppPaths.History, "*.json")
                 .Select(f => Json.Read<JobRecord>(f))
@@ -135,6 +147,7 @@ namespace Kuducopy.Core
                 .OrderByDescending(r => r.Started)
                 .ToList();
 
+        /// <summary>Removes a past job and its log.</summary>
         public static void Delete(JobRecord record)
         {
             foreach (var path in new[] { record.JsonPath, record.LogPath })
@@ -154,6 +167,7 @@ namespace Kuducopy.Core
     /// <summary>A job built to copy failed files again, to the same place.</summary>
     public static class Retry
     {
+        /// <summary>A job that copies only the files that failed, with the same settings.</summary>
         public static JobSpec For(JobSpec original, IEnumerable<FailedFile> failed)
         {
             var spec = original.Clone();

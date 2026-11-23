@@ -1,3 +1,4 @@
+// Compares two folders by name, size and time (and contents when asked), for the Compare window.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,38 +8,53 @@ using System.Threading;
 
 namespace Kuducopy.Core
 {
+    /// <summary>What's true of a file: only on one side, newer on one side, different, or the same.</summary>
     public enum CompareState { LeftOnly, RightOnly, LeftNewer, RightNewer, Different, Same }
 
     public sealed class CompareEntry
     {
         /// <summary>Path below the two folders, like "March\photo.jpg".</summary>
         public string Relative { get; set; }
+        /// <summary>How it compares.</summary>
         public CompareState State { get; set; }
+        /// <summary>Its size on the left (-1 when it isn't there).</summary>
         public long LeftSize { get; set; } = -1;
+        /// <summary>Its size on the right (-1 when it isn't there).</summary>
         public long RightSize { get; set; } = -1;
+        /// <summary>When it was last changed on the left.</summary>
         public DateTime LeftTime { get; set; }
+        /// <summary>When it was last changed on the right.</summary>
         public DateTime RightTime { get; set; }
 
         /// <summary>Set when "compare contents" found the same data although the dates differ.</summary>
         public bool SameContent { get; set; }
 
+        /// <summary>It's on the left.</summary>
         public bool OnLeft => LeftSize >= 0;
+        /// <summary>It's on the right.</summary>
         public bool OnRight => RightSize >= 0;
+        /// <summary>Its size (the bigger of the two).</summary>
         public long Size => Math.Max(LeftSize, RightSize);
     }
 
     /// <summary>Two folders side by side, file by file. Nothing is copied.</summary>
     public sealed class CompareResult
     {
+        /// <summary>The left folder.</summary>
         public string Left { get; set; }
+        /// <summary>The right folder.</summary>
         public string Right { get; set; }
+        /// <summary>The files of the same size and time were also read and compared.</summary>
         public bool Contents { get; set; }
+        /// <summary>Every file found, on either side.</summary>
         public List<CompareEntry> Entries { get; } = new List<CompareEntry>();
 
         /// <summary>Folders that couldn't be read (no access, gone while comparing).</summary>
         public List<string> Problems { get; } = new List<string>();
 
+        /// <summary>How many files are in this state.</summary>
         public int Count(CompareState s) => Entries.Count(e => e.State == s);
+        /// <summary>True when everything is the same and there were no problems.</summary>
         public bool Identical => Entries.All(e => e.State == CompareState.Same) && Problems.Count == 0;
     }
 
@@ -91,6 +107,7 @@ namespace Kuducopy.Core
             return result;
         }
 
+        /// <summary>How a file compares, from its sizes and times.</summary>
         private static CompareState State(CompareEntry e)
         {
             switch (PlannedFile.Compare(e.LeftSize, e.LeftTime, e.RightSize, e.RightTime))
@@ -158,6 +175,9 @@ namespace Kuducopy.Core
         public static int ReplacesNewer(IEnumerable<CompareEntry> entries, bool toRight) =>
             entries.Count(e => toRight ? e.State == CompareState.RightNewer : e.State == CompareState.LeftNewer);
 
+        /// <summary>
+        /// The words for a state ("Only on the left"...), as written in the compare report (which stays in English).
+        /// </summary>
         public static string Describe(CompareState s)
         {
             switch (s)

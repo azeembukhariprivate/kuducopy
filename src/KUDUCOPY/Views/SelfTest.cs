@@ -1,3 +1,5 @@
+// KUDUCOPY.exe --self-test: runs real jobs with Robocopy on made-up folders and drives the windows, keeping screenshots
+// (run by the build on Windows).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -18,16 +20,22 @@ namespace Kuducopy.Views
     /// </summary>
     public static class SelfTest
     {
+        /// <summary>True while the self-test runs (errors are kept instead of shown).</summary>
         public static bool Running { get; private set; }
+        /// <summary>Errors that weren't expected.</summary>
         public static List<string> Errors { get; } = new List<string>();
 
         /// <summary>The answer the self-test gives when a job asks about existing files.</summary>
         public static ConflictAnswer ConflictAnswer { get; set; }
+        /// <summary>The answer for each file when a job asks file by file.</summary>
         public static Conflict DecideEach { get; set; } = Conflict.Skip;
 
+        /// <summary>The self-test's log.</summary>
         private static StringBuilder _log;
+        /// <summary>The folder for the test's files.</summary>
         private static string _temp;
 
+        /// <summary>Runs every step and returns 0 when all passed.</summary>
         public static int Run()
         {
             Running = true;
@@ -162,6 +170,7 @@ namespace Kuducopy.Views
             return Errors.Count == 0 ? 0 : 1;
         }
 
+        /// <summary>Runs one step, writing to the log whether it passed.</summary>
         private static void Step(string name, Action action)
         {
             var before = Errors.Count;
@@ -181,6 +190,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Fails the step when the condition isn't true.</summary>
         private static void Expect(bool condition, string what)
         {
             if (!condition) throw new Exception("expected " + what);
@@ -202,6 +212,7 @@ namespace Kuducopy.Views
             return root;
         }
 
+        /// <summary>Runs a job to the end (whileRunning is called as it runs).</summary>
         private static CopyJob RunJob(JobSpec spec, Action<CopyJob> whileRunning = null)
         {
             var job = new CopyJob(spec)
@@ -216,8 +227,10 @@ namespace Kuducopy.Views
             return job;
         }
 
+        /// <summary>A file's text.</summary>
         private static string Read(string path) => File.ReadAllText(path);
 
+        /// <summary>Copying a folder tree.</summary>
         private static void CopyTree()
         {
             var src = Folder("tree");
@@ -239,6 +252,7 @@ namespace Kuducopy.Views
             Expect(again.Record.Result == JobResult.Done && again.Record.Copied == 0 && again.Record.Skipped == 4, "second copy skips everything");
         }
 
+        /// <summary>Replacing only older files.</summary>
         private static void ReplaceIfNewer()
         {
             var src = Folder("newer");
@@ -259,6 +273,7 @@ namespace Kuducopy.Views
             Expect(Read(destOther) == "Changed in the destination", "file that's newer in the destination kept");
         }
 
+        /// <summary>Keeping both when a file is there (the copy gets a new name).</summary>
         private static void KeepBoth()
         {
             var src = Folder("both");
@@ -276,6 +291,7 @@ namespace Kuducopy.Views
             Expect(job.Record.Result == JobResult.Done, "Done, got " + job.Record.Result + ": " + job.Record.Message);
         }
 
+        /// <summary>Deciding file by file.</summary>
         private static void DecidePerFile()
         {
             var src = Folder("decide");
@@ -292,6 +308,7 @@ namespace Kuducopy.Views
             Expect(job.Record.Result == JobResult.Done, "Done, got " + job.Record.Result + ": " + job.Record.Message);
         }
 
+        /// <summary>Moving, with verifying.</summary>
         private static void MoveWithVerify()
         {
             var src = Folder("move-verify");
@@ -302,6 +319,7 @@ namespace Kuducopy.Views
             Expect(Read(Path.Combine(dest, "move-verify", "notes.txt")) == "Hello from KUDUCOPY", "moved");
         }
 
+        /// <summary>Moving with Robocopy itself.</summary>
         private static void MoveWithRobocopy()
         {
             var src = Folder("move-robo");
@@ -312,6 +330,7 @@ namespace Kuducopy.Views
             Expect(File.Exists(Path.Combine(dest, "move-robo", "March", "Week 1", "deep file.csv")), "moved deep file");
         }
 
+        /// <summary>A locked file fails, and the retry copies it.</summary>
         private static void LockedFileAndRetry()
         {
             var src = Folder("locked");
@@ -335,6 +354,7 @@ namespace Kuducopy.Views
             Expect(Read(Path.Combine(dest, "locked", "notes.txt")) == "Hello from KUDUCOPY", "retried file correct");
         }
 
+        /// <summary>Advanced switches.</summary>
         private static void AdvancedOptions()
         {
             var src = Folder("advanced");
@@ -360,6 +380,7 @@ namespace Kuducopy.Views
             Expect(File.Exists(Path.Combine(dest, "advanced", "March", "photo.bin")), "files copied with /MT");
         }
 
+        /// <summary>Stopping a copy part way leaves no half files.</summary>
         private static void CancelCopy()
         {
             var src = Path.Combine(_temp, "big");
@@ -389,6 +410,7 @@ namespace Kuducopy.Views
                 Expect(new FileInfo(f).Length == data.Length, "no half-copied file left: " + Path.GetFileName(f));
         }
 
+        /// <summary>Copying single files.</summary>
         private static void SingleFiles()
         {
             var src = Folder("single");
@@ -399,6 +421,7 @@ namespace Kuducopy.Views
             Expect(!Directory.Exists(Path.Combine(dest, "March")), "no folders walked for single files");
         }
 
+        /// <summary>The preview says what each file would do.</summary>
         private static void PreviewJob()
         {
             var src = Folder("preview");
@@ -428,6 +451,7 @@ namespace Kuducopy.Views
             _log.AppendLine($"      Preview: {standard.Count(PreviewAction.Copy)} new, {standard.Count(PreviewAction.Replace)} replace, {standard.Count(PreviewAction.Skip)} skip; /MIR: {mirror.Count(PreviewAction.Delete)} delete");
         }
 
+        /// <summary>Mirroring removes what isn't in the source.</summary>
         private static void MirrorFolder()
         {
             var src = Folder("mirror");
@@ -455,6 +479,7 @@ namespace Kuducopy.Views
             Expect(rejected, "mirror rejects single files");
         }
 
+        /// <summary>Comparing folders.</summary>
         private static void CompareFolders()
         {
             var src = Folder("compare");
@@ -484,6 +509,7 @@ namespace Kuducopy.Views
 
         // ================================================================== windows
 
+        /// <summary>Puts a window where it can't be seen.</summary>
         private static void OffScreen(Window w)
         {
             w.WindowStartupLocation = WindowStartupLocation.Manual;
@@ -494,6 +520,7 @@ namespace Kuducopy.Views
             w.ShowInTaskbar = false;
         }
 
+        /// <summary>Shows a window, takes its screenshot and closes it.</summary>
         private static void ShowAndClose(Window w)
         {
             OffScreen(w);
@@ -503,6 +530,7 @@ namespace Kuducopy.Views
             w.Close();
         }
 
+        /// <summary>Lets the windows handle what's waiting.</summary>
         private static void Pump()
         {
             foreach (Window w in Application.Current.Windows) w.UpdateLayout();

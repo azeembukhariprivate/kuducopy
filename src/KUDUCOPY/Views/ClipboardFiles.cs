@@ -1,3 +1,4 @@
+// The files on the clipboard (copied or cut in File Explorer), for "paste here".
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,6 +10,7 @@ namespace Kuducopy.Views
     /// <summary>Reads the files copied (Ctrl+C) or cut (Ctrl+X) in File Explorer.</summary>
     public static class ClipboardFiles
     {
+        /// <summary>The files on the clipboard, and whether they were cut (to be moved) rather than copied.</summary>
         public static List<string> Get(out bool cut)
         {
             cut = false;

@@ -1,3 +1,5 @@
+// The main window: what to copy, where to, the options (standard or every Robocopy switch), the command it makes, the
+// favourite folders and the start button.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,64 +23,106 @@ namespace Kuducopy.Views
     /// <summary>The main window: what to copy, where to, and how (Standard or Advanced mode).</summary>
     public sealed class MainWindow : Window
     {
+        /// <summary>The standard or advanced view.</summary>
         private readonly Grid _body = new Grid { Margin = new Thickness(16, 0, 16, 0) };
+        /// <summary>A line at the bottom.</summary>
         private readonly TextBlock _status = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>The right of the bottom line.</summary>
         private readonly TextBlock _statusRight = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>Copy.</summary>
         private readonly RadioButton _copy = Seg("Copy");
+        /// <summary>Move.</summary>
         private readonly RadioButton _move = Seg("Move");
+        /// <summary>Mirror (make the destination the same, removing what isn't in the source).</summary>
         private readonly RadioButton _mirror = Seg("Mirror");
+        /// <summary>A note on what the mode chosen does.</summary>
         private readonly TextBlock _modeNote = Ui.Subtle(string.Empty, 11.5);
+        /// <summary>Where the files already there are asked about.</summary>
         private Border _conflictBox;
+        /// <summary>The standard options.</summary>
         private readonly RadioButton _standard = Seg("Standard");
+        /// <summary>Every Robocopy switch.</summary>
         private readonly RadioButton _advanced = Seg("Advanced");
 
         // Sources
         private readonly ListBox _sources = new ListBox().Styled("TableList");
+        /// <summary>How many files and bytes are chosen.</summary>
         private readonly TextBlock _sourceTotals = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>Each source's files and bytes, once counted.</summary>
         private readonly Dictionary<string, (int Files, long Bytes)> _sizes = new Dictionary<string, (int, long)>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Stops the counting going on.</summary>
         private CancellationTokenSource _counting;
 
         // Destination
         private readonly TextBox _dest = new TextBox { MinHeight = 36, FontSize = 13 };
+        /// <summary>The favourite folders, to copy to with one click.</summary>
         private readonly WrapPanel _favourites = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
+        /// <summary>The destination drive's name.</summary>
         private readonly TextBlock _driveName = Ui.Text(string.Empty, 12);
+        /// <summary>How much room it has.</summary>
         private readonly TextBlock _driveFree = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>How full it is.</summary>
         private readonly ProgressBar _driveBar = new ProgressBar { Height = 6, Maximum = 1 };
+        /// <summary>How full it will be after the copy.</summary>
         private readonly TextBlock _driveAfter = Ui.Subtle(string.Empty, 11.5, false);
+        /// <summary>The drive card.</summary>
         private readonly StackPanel _driveBox = new StackPanel();
 
         // Standard options
         private readonly List<RadioButton> _conflict = new List<RadioButton>();
+        /// <summary>Read the copies back to check them.</summary>
         private readonly CheckBox _verify = new CheckBox { Content = "Verify copies" }.Styled("Switch");
+        /// <summary>Which checksum to verify with.</summary>
         private readonly ComboBox _hash = new ComboBox { Width = 120, MinHeight = 32, Margin = new Thickness(10, 0, 0, 0) };
+        /// <summary>What verifying does.</summary>
         private readonly TextBlock _verifyHelp = Ui.Subtle(string.Empty, 11.5);
+        /// <summary>Go on with the rest when a file can't be copied.</summary>
         private readonly CheckBox _keepGoing = new CheckBox { Content = "Keep going if a file can't be copied" }.Styled("Switch");
+        /// <summary>What to do when it ends.</summary>
         private readonly List<RadioButton> _after = new List<RadioButton>();
 
         // Advanced
         private readonly StackPanel _nav = new StackPanel();
+        /// <summary>The switches of the group chosen.</summary>
         private readonly StackPanel _optionList = new StackPanel();
+        /// <summary>The group's name.</summary>
         private readonly TextBlock _groupTitle = Ui.Heading(string.Empty, 13);
+        /// <summary>What the group is for.</summary>
         private readonly TextBlock _groupHint = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>Finds a switch.</summary>
         private readonly TextBox _search = new TextBox { Width = 220, MinHeight = 30, FontSize = 12 };
+        /// <summary>The command it makes.</summary>
         private readonly TextBlock _command = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12, LineHeight = 19 };
+        /// <summary>A note under the command.</summary>
         private readonly TextBlock _commandNote = Ui.Subtle(string.Empty, 11.5);
+        /// <summary>More switches typed by hand.</summary>
         private readonly TextBox _extra = new TextBox { MinHeight = 34 };
+        /// <summary>What the advanced job will do, in a sentence.</summary>
         private readonly TextBlock _advWhat = Ui.Text(string.Empty, 12.5, bold: true, wrap: true);
+        /// <summary>What's wrong with the switches typed.</summary>
         private readonly TextBlock _advErrors = Ui.Text(string.Empty, 12, "BadText", wrap: true);
+        /// <summary>The group shown.</summary>
         private string _group = RoboOptions.GroupCopy;
+        /// <summary>The switches this Windows' Robocopy has (null until found).</summary>
         private HashSet<string> _supported;
+        /// <summary>Robocopy's version.</summary>
         private string _robocopyVersion = string.Empty;
 
         // Bottom bar
         private readonly TextBlock _summary = Ui.Text(string.Empty, 13.5, bold: true);
+        /// <summary>A note under the summary.</summary>
         private readonly TextBlock _summaryNote = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>Starts the job.</summary>
         private readonly Button _start;
 
+        /// <summary>The standard view.</summary>
         private UIElement _standardView;
+        /// <summary>The advanced view.</summary>
         private UIElement _advancedView;
+        /// <summary>True while the controls are being filled (changes then aren't reacted to).</summary>
         private bool _loading;
 
+        /// <summary>Makes the main window.</summary>
         public MainWindow()
         {
             Dialogs.Prepare(this, "KUDUCOPY");
@@ -131,15 +175,19 @@ namespace Kuducopy.Views
             Closing += (s, e) => _counting?.Cancel();
         }
 
+        /// <summary>The job being set up.</summary>
         public JobSpec Draft { get; private set; }
 
+        /// <summary>Shows the standard or advanced view (for the self-test).</summary>
         internal void SelectAdvanced(bool advanced) => (advanced ? _advanced : _standard).IsChecked = true;
 
+        /// <summary>A button in a row where one is chosen.</summary>
         private static RadioButton Seg(string text) =>
             new RadioButton { Content = text, MinHeight = 36, Padding = new Thickness(20, 0, 20, 0), FontSize = 13 }.Styled("SegmentRadio");
 
         // ================================================================== layout
 
+        /// <summary>The toolbar: mode, view, and the menu buttons.</summary>
         private UIElement BuildToolbar()
         {
             _copy.GroupName = "mode";
@@ -198,6 +246,7 @@ namespace Kuducopy.Views
             return border;
         }
 
+        /// <summary>The bar at the bottom with the summary and the buttons.</summary>
         private FrameworkElement BuildActionBar()
         {
             var g = Ui.Columns(Ui.Star(), Ui.Auto, Ui.Auto);
@@ -209,6 +258,7 @@ namespace Kuducopy.Views
             return Ui.Card(g, 14);
         }
 
+        /// <summary>The status bar.</summary>
         private UIElement BuildStatusBar()
         {
             var g = Ui.Columns(Ui.Auto, Ui.Star(), Ui.Auto);
@@ -221,6 +271,7 @@ namespace Kuducopy.Views
 
         // ------------------------------------------------------------------ Standard
 
+        /// <summary>The standard view: what to copy, where to, and the options.</summary>
         private UIElement BuildStandard()
         {
             var grid = Ui.Columns(Ui.Star(), Ui.Px(12), Ui.Px(470));
@@ -232,6 +283,7 @@ namespace Kuducopy.Views
             return grid;
         }
 
+        /// <summary>The card of files and folders to copy.</summary>
         private UIElement BuildSourcesCard()
         {
             var header = Ui.Columns(Ui.Auto, Ui.Star(), Ui.Auto, Ui.Auto);
@@ -271,6 +323,7 @@ namespace Kuducopy.Views
             return card;
         }
 
+        /// <summary>What's shown before anything is added ("drop files here").</summary>
         private static UIElement DropHint()
         {
             var t = new TextBlock { TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, FontSize = 12.5 };
@@ -280,6 +333,7 @@ namespace Kuducopy.Views
             return t.Res(TextBlock.ForegroundProperty, "SubtleText");
         }
 
+        /// <summary>The card of where to copy to.</summary>
         private UIElement BuildDestinationCard()
         {
             _dest.Res(Control.FontFamilyProperty, "MonoFont");
@@ -303,6 +357,7 @@ namespace Kuducopy.Views
             return Ui.Card(Ui.Column(Ui.Heading("To", 14).Margin(0, 0, 0, 10), row, _favourites, _driveBox.Margin(0, 14, 0, 0)), 16);
         }
 
+        /// <summary>The options card.</summary>
         private FrameworkElement BuildOptionsCard()
         {
             foreach (var h in new[] { HashKind.Md5, HashKind.Sha1, HashKind.Sha256, HashKind.Crc32 })
@@ -327,6 +382,7 @@ namespace Kuducopy.Views
 
         // ------------------------------------------------------------------ Advanced
 
+        /// <summary>The advanced view: the groups, the switches, the command and more switches by hand.</summary>
         private UIElement BuildAdvanced()
         {
             var grid = Ui.Columns(Ui.Px(230), Ui.Px(12), Ui.Star(), Ui.Px(12), Ui.Px(400));
@@ -390,6 +446,7 @@ namespace Kuducopy.Views
             return grid;
         }
 
+        /// <summary>The list of groups.</summary>
         private void BuildNav()
         {
             _nav.Children.Clear();
@@ -415,8 +472,10 @@ namespace Kuducopy.Views
                 : $"Robocopy {_robocopyVersion} · {RoboOptions.All.Count(IsSupported)} options available on this PC", 11.5).Margin(8, 12, 8, 0));
         }
 
+        /// <summary>True when this Robocopy has the switch.</summary>
         private bool IsSupported(OptionDef o) => _supported == null || _supported.Contains(o.Switch);
 
+        /// <summary>Fills the group's switches.</summary>
         private void FillOptions()
         {
             _optionList.Children.Clear();
@@ -441,6 +500,7 @@ namespace Kuducopy.Views
                 _optionList.Children.Add(Ui.Subtle("No options match.", 13).Margin(16, 16, 16, 16));
         }
 
+        /// <summary>What a group is for.</summary>
         private static string GroupHint(string g)
         {
             switch (g)
@@ -454,6 +514,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>A switch's row: on or off, its value, and its help.</summary>
         private UIElement OptionRow(OptionDef o)
         {
             var current = Draft.Switches.FirstOrDefault(s => string.Equals(s.Switch, o.Switch, StringComparison.OrdinalIgnoreCase));
@@ -545,6 +606,7 @@ namespace Kuducopy.Views
             return new Border { Child = g, BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(14, 8, 14, 8) }.Res(Border.BorderBrushProperty, "BorderBrush");
         }
 
+        /// <summary>Where a switch is in the list of every switch (to keep their order).</summary>
         private static int Order(string sw)
         {
             for (var i = 0; i < RoboOptions.All.Count; i++)
@@ -554,6 +616,7 @@ namespace Kuducopy.Views
 
         // ================================================================== state
 
+        /// <summary>Fills the controls from the job being set up.</summary>
         private void LoadDraft()
         {
             _loading = true;
@@ -574,6 +637,7 @@ namespace Kuducopy.Views
             RefreshOptions();
         }
 
+        /// <summary>Makes every control change the job when used.</summary>
         private void HookEvents()
         {
             _copy.Checked += (s, e) => { Draft.Mode = CopyMode.Copy; RefreshMode(); };
@@ -653,6 +717,7 @@ namespace Kuducopy.Views
             };
         }
 
+        /// <summary>Shows the standard or advanced view.</summary>
         private void ShowMode()
         {
             _body.Children.Clear();
@@ -672,6 +737,7 @@ namespace Kuducopy.Views
             RefreshSummary();
         }
 
+        /// <summary>The options changed: the summary and command follow.</summary>
         private void RefreshOptions()
         {
             _hash.Visibility = Draft.Verify ? Visibility.Visible : Visibility.Collapsed;
@@ -682,6 +748,7 @@ namespace Kuducopy.Views
 
         // ------------------------------------------------------------------ sources
 
+        /// <summary>Adds files and folders to copy.</summary>
         public void AddSources(IEnumerable<string> paths)
         {
             var added = 0;
@@ -698,8 +765,10 @@ namespace Kuducopy.Views
             if (added > 0) RefreshSources();
         }
 
+        /// <summary>Chooses copy, move or mirror.</summary>
         public void SetMode(CopyMode mode) => (mode == CopyMode.Move ? _move : mode == CopyMode.Mirror ? _mirror : _copy).IsChecked = true;
 
+        /// <summary>Shows what the mode chosen means.</summary>
         private void RefreshMode()
         {
             var mirror = Draft.Mode == CopyMode.Mirror;
@@ -713,6 +782,7 @@ namespace Kuducopy.Views
             RefreshSummary();
         }
 
+        /// <summary>Puts the cursor in the destination box.</summary>
         public void FocusDestination()
         {
             _standard.IsChecked = true;
@@ -720,6 +790,7 @@ namespace Kuducopy.Views
             _dest.SelectAll();
         }
 
+        /// <summary>Adds the files on the clipboard.</summary>
         private void PasteSources()
         {
             var files = ClipboardFiles.Get(out var cut);
@@ -753,12 +824,14 @@ namespace Kuducopy.Views
             return w;
         }
 
+        /// <summary>Takes a file or folder off the list.</summary>
         private void RemoveSource(string path)
         {
             Draft.Sources.RemoveAll(s => string.Equals(s, path, StringComparison.OrdinalIgnoreCase));
             RefreshSources();
         }
 
+        /// <summary>Fills the list of files and folders to copy.</summary>
         private void RefreshSources()
         {
             _sources.Items.Clear();
@@ -790,12 +863,14 @@ namespace Kuducopy.Views
             RefreshSummary();
         }
 
+        /// <summary>A source's files and size, once counted.</summary>
         private string SizeText(string path)
         {
             if (!_sizes.TryGetValue(path, out var s)) return Directory.Exists(path) ? "Counting…" : string.Empty;
             return Directory.Exists(path) ? $"{Format.Count(s.Files, "file")} · {Format.Size(s.Bytes)}" : Format.Size(s.Bytes);
         }
 
+        /// <summary>Counts the sources' files and bytes in the background.</summary>
         private void CountSources()
         {
             _counting?.Cancel();
@@ -827,6 +902,7 @@ namespace Kuducopy.Views
             });
         }
 
+        /// <summary>How many files and bytes are in a file or folder.</summary>
         private static (int, long) Count(string path, CancellationToken cancel)
         {
             try
@@ -862,6 +938,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Shows the totals.</summary>
         private void UpdateTotals()
         {
             var known = Draft.Sources.Where(p => _sizes.ContainsKey(p)).ToList();
@@ -874,11 +951,14 @@ namespace Kuducopy.Views
             RefreshSummary();
         }
 
+        /// <summary>The bytes chosen, so far as counted.</summary>
         private long TotalBytes => Draft.Sources.Where(p => _sizes.ContainsKey(p)).Sum(p => _sizes[p].Bytes);
+        /// <summary>The files chosen, so far as counted.</summary>
         private int TotalFiles => Draft.Sources.Where(p => _sizes.ContainsKey(p)).Sum(p => _sizes[p].Files);
 
         // ------------------------------------------------------------------ destination
 
+        /// <summary>Fills the favourite folders.</summary>
         private void RefreshFavourites()
         {
             _favourites.Children.Clear();
@@ -909,6 +989,7 @@ namespace Kuducopy.Views
                 _favourites.Children.Add(Ui.Subtle("Tip: press ☆ to add this folder to your favourites. They also appear in File Explorer's right-click menu.", 11.5));
         }
 
+        /// <summary>Adds a favourite folder.</summary>
         public void AddFavourite(string folder)
         {
             folder = (folder ?? string.Empty).Trim();
@@ -925,8 +1006,10 @@ namespace Kuducopy.Views
             SetStatus(folder + " added to favourites.");
         }
 
+        /// <summary>Fills the favourites again after they were changed elsewhere.</summary>
         public void RefreshFavouritesFromSettings() => RefreshFavourites();
 
+        /// <summary>Shows the destination: its drive, room, and whether the files fit.</summary>
         private void RefreshDestination()
         {
             var dest = Draft.Destination;
@@ -966,6 +1049,7 @@ namespace Kuducopy.Views
 
         // ------------------------------------------------------------------ advanced
 
+        /// <summary>Finds which switches this Windows' Robocopy has, and its version.</summary>
         private void DetectRobocopy()
         {
             if (_supported != null) return;
@@ -995,6 +1079,7 @@ namespace Kuducopy.Views
                 : "Robocopy wasn't found on this PC. It's part of Windows; check " + Environment.SystemDirectory);
         }
 
+        /// <summary>The first task of the job, for showing the command.</summary>
         private RoboTask PreviewTask()
         {
             try
@@ -1009,6 +1094,7 @@ namespace Kuducopy.Views
             return new RoboTask { SourceDir = "<source>", DestDir = string.IsNullOrWhiteSpace(Draft.Destination) ? "<destination>" : Draft.Destination };
         }
 
+        /// <summary>Updates the advanced view: the command, what it will do, and what's wrong.</summary>
         private void RefreshAdvanced()
         {
             if (!Draft.Advanced) return;
@@ -1035,6 +1121,7 @@ namespace Kuducopy.Views
             RefreshSummary();
         }
 
+        /// <summary>Shows how many switches are on in each group.</summary>
         private void BuildNavCounts()
         {
             if (_nav.Children.Count == 0) return;
@@ -1048,6 +1135,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Copies the command to the clipboard.</summary>
         private void CopyCommand()
         {
             try
@@ -1062,6 +1150,7 @@ namespace Kuducopy.Views
             SetStatus("Robocopy command copied. Paste it into a terminal to run the same copy without KUDUCOPY.");
         }
 
+        /// <summary>Turns every switch off again.</summary>
         private void ResetAdvanced()
         {
             Draft.Switches = RoboOptions.Defaults();
@@ -1074,6 +1163,7 @@ namespace Kuducopy.Views
             RefreshAdvanced();
         }
 
+        /// <summary>Saves the job as a Robocopy job file (.rcj).</summary>
         private void SaveJobFile()
         {
             var path = Dialogs.SaveFile(this, "Save a Robocopy job file", "KUDUCOPY job.rcj", "Robocopy job|*.rcj");
@@ -1100,6 +1190,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Opens a Robocopy job file.</summary>
         private void LoadJobFile()
         {
             var path = Dialogs.PickFile(this, "Load a Robocopy job file", "Robocopy job|*.rcj|All files|*.*");
@@ -1126,6 +1217,7 @@ namespace Kuducopy.Views
 
         // ------------------------------------------------------------------ summary and start
 
+        /// <summary>The summary at the bottom: what will happen, in a sentence.</summary>
         private void RefreshSummary()
         {
             if (_summary == null) return;
@@ -1159,6 +1251,7 @@ namespace Kuducopy.Views
                 : Ui.Label(Draft.Mode == CopyMode.Move ? "IconMove" : "IconCopy", Draft.Mode == CopyMode.Move ? "Start moving" : "Start copying");
         }
 
+        /// <summary>Starts the job (checking it first).</summary>
         private void Start()
         {
             if (Draft.Mode == CopyMode.Mirror)
@@ -1173,6 +1266,7 @@ namespace Kuducopy.Views
             if (App.StartJob(spec, this)) Started(spec);
         }
 
+        /// <summary>Opens the preview of the job.</summary>
         private void Preview()
         {
             var spec = Prepare(true);
@@ -1181,6 +1275,7 @@ namespace Kuducopy.Views
             new PreviewWindow(spec, this, () => Started(spec)).Show();
         }
 
+        /// <summary>Opens the job's window (asking for administrator rights first when it needs them).</summary>
         private void Started(JobSpec spec)
         {
             Draft.Sources = new List<string>();
@@ -1249,6 +1344,7 @@ namespace Kuducopy.Views
             return spec;
         }
 
+        /// <summary>Starts KUDUCOPY again with administrator rights for this job.</summary>
         private void RestartAsAdmin(JobSpec spec)
         {
             try
@@ -1264,14 +1360,17 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Opens the favourite folders window.</summary>
         private void ShowFavourites()
         {
             new FavouritesWindow(this).ShowDialog();
             RefreshFavourites();
         }
 
+        /// <summary>Shows a line in the status bar.</summary>
         public void SetStatus(string text) => _status.Text = text;
 
+        /// <summary>Looks for a new version once (unless switched off) and says so.</summary>
         private async void CheckForUpdatesQuietly()
         {
             if (!Settings.CheckForUpdates || SelfTest.Running) return;
@@ -1288,8 +1387,10 @@ namespace Kuducopy.Views
         }
     }
 
+    /// <summary>A small help for coloured text.</summary>
     internal static class RunExtensions
     {
+        /// <summary>Gives a piece of text a colour from the theme.</summary>
         public static Run Brush(this Run run, string key)
         {
             run.SetResourceReference(TextElement.ForegroundProperty, key);

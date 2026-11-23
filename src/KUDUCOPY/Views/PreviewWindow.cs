@@ -1,3 +1,5 @@
+// The preview of a job: what each file would do, with counts, filters and whether there's room, before anything is
+// copied.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,18 +15,26 @@ namespace Kuducopy.Views
 {
     public sealed class PreviewRow
     {
+        /// <summary>The file's name.</summary>
         public string Name { get; set; }
+        /// <summary>Its folder.</summary>
         public string Folder { get; set; }
+        /// <summary>Its size.</summary>
         public string SizeText { get; set; }
+        /// <summary>What would happen, in words.</summary>
         public string ActionText { get; set; }
+        /// <summary>The colour for that.</summary>
         public string Tone { get; set; }
+        /// <summary>A note, like "Yours is newer".</summary>
         public string Note { get; set; }
+        /// <summary>What would happen.</summary>
         public PreviewAction Action { get; set; }
     }
 
     /// <summary>Shows what a job will do before it starts: new, replaced, kept, skipped and deleted files. Nothing is copied.</summary>
     public sealed class PreviewWindow : Window
     {
+        /// <summary>The look of a row (made from XAML, so long lists stay quick).</summary>
         private const string RowTemplate = @"
 <DataTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
   <Grid Height='30'>
@@ -59,16 +69,26 @@ namespace Kuducopy.Views
   </DataTemplate.Triggers>
 </DataTemplate>";
 
+        /// <summary>The job previewed.</summary>
         private readonly JobSpec _spec;
+        /// <summary>Lists the files (nothing is copied).</summary>
         private readonly CopyJob _job;
+        /// <summary>Told when the job is started from here.</summary>
         private readonly Action _started;
+        /// <summary>Where the list or a message is shown.</summary>
         private readonly Grid _content = new Grid { Margin = new Thickness(22, 18, 22, 16) };
+        /// <summary>The list of files.</summary>
         private readonly ListBox _list = new ListBox().Styled("TableList");
+        /// <summary>Buttons to show only one kind.</summary>
         private readonly WrapPanel _filters = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>The preview.</summary>
         private PreviewResult _result;
+        /// <summary>Every row.</summary>
         private List<PreviewRow> _rows = new List<PreviewRow>();
+        /// <summary>The kind shown (null for all).</summary>
         private PreviewAction? _filter;
 
+        /// <summary>Makes the preview window and starts listing the files.</summary>
         public PreviewWindow(JobSpec spec, Window owner, Action started = null)
         {
             _spec = spec.Clone();
@@ -106,9 +126,12 @@ namespace Kuducopy.Views
             Closing += (s, e) => { if (_result == null) _job.Cancel(); };
         }
 
+        /// <summary>True once the preview is ready.</summary>
         public bool IsReady => _result != null;
+        /// <summary>The preview (for the self-test).</summary>
         public PreviewResult Result => _result;
 
+        /// <summary>Shows that the files are being listed.</summary>
         private void ShowLoading()
         {
             _content.Children.Clear();
@@ -123,6 +146,7 @@ namespace Kuducopy.Views
             _content.Children.Add(panel);
         }
 
+        /// <summary>Shows why the preview couldn't be made.</summary>
         private void ShowError(string message)
         {
             _content.Children.Clear();
@@ -131,6 +155,7 @@ namespace Kuducopy.Views
             _content.Children.Add(Ui.Column(Ui.Heading("The preview couldn't be made", 16), Ui.Text(message, 13, wrap: true).Margin(0, 8, 0, 0), close.Margin(0, 16, 0, 0)));
         }
 
+        /// <summary>The words and colour for what would happen.</summary>
         private static (string Text, string Tone) Describe(PreviewAction a)
         {
             switch (a)
@@ -144,6 +169,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Shows the preview: the counts, the room needed, the filters and the list.</summary>
         private void ShowResult()
         {
             var r = _result;
@@ -243,6 +269,7 @@ namespace Kuducopy.Views
             _content.Children.Add(buttons.Margin(0, 14, 0, 0).At(5));
         }
 
+        /// <summary>Whether the files fit on the drive.</summary>
         private UIElement SpaceNote(long bytes)
         {
             try
@@ -263,6 +290,7 @@ namespace Kuducopy.Views
             }
         }
 
+        /// <summary>Makes the filter buttons, with their counts.</summary>
         private void BuildFilters()
         {
             _filters.Children.Clear();
@@ -282,8 +310,10 @@ namespace Kuducopy.Views
             foreach (PreviewAction a in Enum.GetValues(typeof(PreviewAction))) Chip(Describe(a).Text, a, _rows.Count(r => r.Action == a));
         }
 
+        /// <summary>Fills the list (the kind chosen).</summary>
         private void FillList() => _list.ItemsSource = _filter == null ? _rows : _rows.Where(r => r.Action == _filter).ToList();
 
+        /// <summary>Starts the job and closes the preview.</summary>
         private void StartJob()
         {
             if (_result.Count(PreviewAction.Delete) > 0 &&

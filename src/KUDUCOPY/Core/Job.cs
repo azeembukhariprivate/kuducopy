@@ -1,3 +1,5 @@
+// A job's settings (what, where, how, what to do with files already there) and the planning that turns them into
+// Robocopy's tasks.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,10 +11,15 @@ namespace Kuducopy.Core
     /// <summary>Mirror makes a destination folder an exact copy of a source folder, deleting files that are only in the destination.</summary>
     public enum CopyMode { Copy, Move, Mirror }
 
+    /// <summary>
+    /// What to do with files already there: ask, replace, replace older ones, skip, keep both, or decide for each.
+    /// </summary>
     public enum Conflict { Ask, Overwrite, ReplaceIfNewer, Skip, KeepBoth, Decide }
 
+    /// <summary>What to do when the job ends: nothing, close, play a sound, sleep or shut down.</summary>
     public enum AfterFinish { Nothing, Close, Sound, Sleep, Shutdown }
 
+    /// <summary>The kinds of checksum.</summary>
     public enum HashKind { Md5, Sha1, Sha256, Crc32 }
 
     /// <summary>Everything about one copy or move job. Saved in History so it can be run again.</summary>
@@ -34,6 +41,7 @@ namespace Kuducopy.Core
         /// <summary>Set for "Retry failed files": copy exactly these files instead of Sources.</summary>
         [DataMember] public List<RoboTask> Tasks { get; set; }
 
+        /// <summary>A copy of these settings.</summary>
         public JobSpec Clone()
         {
             var c = (JobSpec)MemberwiseClone();
@@ -43,8 +51,11 @@ namespace Kuducopy.Core
             return c;
         }
 
+        /// <summary>The job's word: "Copy", "Move" or "Mirror".</summary>
         public string Verb => Mode == CopyMode.Move ? "Move" : Mode == CopyMode.Mirror ? "Mirror" : "Copy";
+        /// <summary>"Copying", "Moving" or "Mirroring".</summary>
         public string Verbing => Mode == CopyMode.Move ? "Moving" : Mode == CopyMode.Mirror ? "Mirroring" : "Copying";
+        /// <summary>"Copied", "Moved" or "Mirrored".</summary>
         public string Verbed => Mode == CopyMode.Move ? "Moved" : Mode == CopyMode.Mirror ? "Mirrored" : "Copied";
 
         /// <summary>Robocopy decides everything (Advanced options, or Mirror): no "already exists" question.</summary>
@@ -81,14 +92,17 @@ namespace Kuducopy.Core
         /// <summary>Empty: the whole folder. Otherwise only these file names from SourceDir.</summary>
         [DataMember] public List<string> Files { get; set; } = new List<string>();
 
+        /// <summary>True when the task is a whole folder (no files listed).</summary>
         public bool IsFolder => Files == null || Files.Count == 0;
 
+        /// <summary>A copy of the task.</summary>
         public RoboTask Clone() => new RoboTask { SourceDir = SourceDir, DestDir = DestDir, Files = new List<string>(Files ?? new List<string>()) };
     }
 
     /// <summary>Turns the user's choices into robocopy runs and arguments.</summary>
     public static class Planner
     {
+        /// <summary>A file or folder's name for showing (or the drive, like "D:\").</summary>
         public static string DisplayName(string path)
         {
             var trimmed = (path ?? string.Empty).TrimEnd('\\', '/');
@@ -143,12 +157,14 @@ namespace Kuducopy.Core
             return tasks;
         }
 
+        /// <summary>A full path without a trailing backslash (except for a drive like "D:\").</summary>
         public static string Full(string path)
         {
             var full = Path.GetFullPath(path.Trim().Trim('"'));
             return full.Length > 3 ? full.TrimEnd(Path.DirectorySeparatorChar) : full;
         }
 
+        /// <summary>True when path is the folder itself or inside it.</summary>
         public static bool IsSameOrInside(string path, string folder)
         {
             var sep = Path.DirectorySeparatorChar;
@@ -234,6 +250,7 @@ namespace Kuducopy.Core
             return a;
         }
 
+        /// <summary>Robocopy's switches for what to do with files already there.</summary>
         public static IEnumerable<string> PolicyArgs(Conflict policy)
         {
             switch (policy)
@@ -249,6 +266,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>True when the text matches the pattern (upper and lower case the same).</summary>
         private static bool Regex(string s, string pattern) => System.Text.RegularExpressions.Regex.IsMatch(s, pattern, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
         /// <summary>The robocopy command shown in the preview and copied to the clipboard.</summary>

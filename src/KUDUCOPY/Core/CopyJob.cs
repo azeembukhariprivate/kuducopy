@@ -1,3 +1,6 @@
+// Runs a copy or move job: lists the files, asks about files already there, copies with Windows' Robocopy, checks and
+// verifies, removes the originals after a move, and keeps the job's log and history. JobQueue runs jobs to the same
+// drive one at a time.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -10,15 +13,21 @@ using System.Threading.Tasks;
 
 namespace Kuducopy.Core
 {
+    /// <summary>The parts of a job, in order.</summary>
     public enum JobPhase { Starting, Scanning, Waiting, Copying, Resolving, Verifying, Cleaning, Finished }
 
+    /// <summary>Where a file is up to.</summary>
     public enum FileState { Waiting, Copying, Retrying, Copied, Verified, Skipped, Failed }
 
     public sealed class FileItem
     {
+        /// <summary>The file: from where, to where, its size.</summary>
         public PlannedFile File { get; set; }
+        /// <summary>Where it's up to.</summary>
         public FileState State { get; set; }
+        /// <summary>How much of it is copied, 0 to 100.</summary>
         public double Percent { get; set; }
+        /// <summary>Why it was skipped or failed.</summary>
         public string Reason { get; set; } = string.Empty;
 
         /// <summary>For "keep both": the new name the copy got.</summary>
@@ -26,33 +35,48 @@ namespace Kuducopy.Core
 
         /// <summary>Copied by KUDUCOPY itself (keep both, or a per-file choice) instead of robocopy.</summary>
         public Conflict Manual { get; set; } = Conflict.Ask;
+        /// <summary>True when KUDUCOPY copies it itself (replaced or kept both by a choice for this file).</summary>
         public bool IsManual => Manual == Conflict.Overwrite || Manual == Conflict.KeepBoth;
     }
 
     public sealed class ProgressInfo
     {
+        /// <summary>How many bytes the job copies.</summary>
         public long TotalBytes { get; set; }
+        /// <summary>How many are copied so far.</summary>
         public long DoneBytes { get; set; }
+        /// <summary>How many files the job copies.</summary>
         public int TotalFiles { get; set; }
+        /// <summary>How many are done.</summary>
         public int DoneFiles { get; set; }
+        /// <summary>The file being copied now.</summary>
         public FileItem Current { get; set; }
+        /// <summary>How fast it's going.</summary>
         public double BytesPerSecond { get; set; }
+        /// <summary>About how long is left.</summary>
         public TimeSpan? Remaining { get; set; }
+        /// <summary>How far the job is, 0 to 1 (by bytes, or by files when there are no bytes).</summary>
         public double Fraction => TotalBytes <= 0 ? (TotalFiles <= 0 ? 0 : (double)DoneFiles / TotalFiles) : Math.Min(1, (double)DoneBytes / TotalBytes);
     }
 
     /// <summary>What the user is asked when files already exist.</summary>
     public sealed class ConflictQuestion
     {
+        /// <summary>The files already there.</summary>
         public List<PlannedFile> Conflicts { get; set; }
+        /// <summary>Where they're being copied to.</summary>
         public string Destination { get; set; }
+        /// <summary>How many of them would change something (yours newer, or different).</summary>
         public int NewerCount => Conflicts.Count(c => c.Existing == Existing.SourceNewer || c.Existing == Existing.Different);
     }
 
     public sealed class ConflictAnswer
     {
+        /// <summary>What to do with the files already there.</summary>
         public Conflict Policy { get; set; }
+        /// <summary>Do the same next time without asking.</summary>
         public bool Remember { get; set; }
+        /// <summary>Stop the job instead.</summary>
         public bool Cancel { get; set; }
     }
 
@@ -63,45 +87,78 @@ namespace Kuducopy.Core
     /// </summary>
     public sealed class CopyJob
     {
+        /// <summary>Guards what's changed from Robocopy's output thread and the window.</summary>
         private readonly object _lock = new object();
+        /// <summary>Stops the job.</summary>
         private readonly CancellationTokenSource _cancel = new CancellationTokenSource();
+        /// <summary>The files by where they come from (to find the one Robocopy is on).</summary>
         private readonly Dictionary<string, FileItem> _bySource = new Dictionary<string, FileItem>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>How many times each file failed.</summary>
         private readonly Dictionary<string, int> _errors = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Recent bytes copied with their times, for the speed.</summary>
         private readonly List<(DateTime Time, long Bytes)> _samples = new List<(DateTime, long)>();
+        /// <summary>The checksums made while verifying, by file.</summary>
         private readonly Dictionary<string, string> _hashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Files only in the destination that a mirror job deletes.</summary>
         private readonly List<PlannedFile> _extras = new List<PlannedFile>();
+        /// <summary>The job's log file.</summary>
         private StreamWriter _log;
+        /// <summary>The Robocopy running.</summary>
         private Process _process;
+        /// <summary>True while paused.</summary>
         private volatile bool _paused;
+        /// <summary>True when the person asked to skip the file being copied.</summary>
         private volatile bool _skipRequested;
+        /// <summary>The file being copied now.</summary>
         private FileItem _current;
+        /// <summary>How many bytes are copied (files finished).</summary>
         private long _doneBytes;
+        /// <summary>How many files are done.</summary>
         private int _doneFiles;
+        /// <summary>When progress was last reported (it's reported a few times a second at most).</summary>
         private DateTime _lastProgress;
+        /// <summary>What stopped the job, when something did.</summary>
         private string _fatal;
+        /// <summary>How long the job has run (paused time left out).</summary>
         private Stopwatch _clock = new Stopwatch();
 
+        /// <summary>Makes a job from its settings.</summary>
         public CopyJob(JobSpec spec)
         {
             Spec = spec.Clone();
             Record = new JobRecord { Mode = spec.Mode, To = spec.Destination, From = spec.SourceSummary, Spec = spec.Clone() };
         }
 
+        /// <summary>What to copy, where, and how.</summary>
         public JobSpec Spec { get; }
+        /// <summary>What's kept in History about it.</summary>
         public JobRecord Record { get; }
+        /// <summary>Every file in the job.</summary>
         public List<FileItem> Items { get; } = new List<FileItem>();
+        /// <summary>The part it's on.</summary>
         public JobPhase Phase { get; private set; }
+        /// <summary>The part in words.</summary>
         public string PhaseText { get; private set; } = "Starting…";
+        /// <summary>True while paused.</summary>
         public bool IsPaused => _paused;
+        /// <summary>True once it's been stopped.</summary>
         public bool IsCancelled => _cancel.IsCancellationRequested;
+        /// <summary>How many bytes it copies.</summary>
         public long TotalBytes { get; private set; }
+        /// <summary>How many files were skipped because they were already there.</summary>
         public int SkippedExisting { get; private set; }
+        /// <summary>The checksums made, by file.</summary>
         public IReadOnlyDictionary<string, string> Hashes => _hashes;
+        /// <summary>The drive copied to: jobs to the same drive wait for each other.</summary>
         public string QueueKey => Planner.VolumeKey(Spec.Destination);
 
+        /// <summary>The part changed.</summary>
         public event Action<JobPhase, string> PhaseChanged;
+        /// <summary>Progress, a few times a second.</summary>
         public event Action<ProgressInfo> Progress;
+        /// <summary>A file's state changed.</summary>
         public event Action<FileItem> FileChanged;
+        /// <summary>The list of files is ready.</summary>
         public event Action ItemsReady;
 
         /// <summary>Asked (on the worker thread) when files already exist and the choice is "Ask me".</summary>
@@ -110,10 +167,12 @@ namespace Kuducopy.Core
         /// <summary>Asked when the user chose "Let me decide for each file". Returns Overwrite, Skip or KeepBoth per file.</summary>
         public Func<List<PlannedFile>, Dictionary<PlannedFile, Conflict>> DecideEach { get; set; }
 
+        /// <summary>Where Windows' Robocopy is.</summary>
         public static string RobocopyPath => Path.Combine(Environment.SystemDirectory, "Robocopy.exe");
 
         // ================================================================== control
 
+        /// <summary>Pauses the job (Robocopy is paused where it is).</summary>
         public void Pause()
         {
             if (_paused) return;
@@ -124,6 +183,7 @@ namespace Kuducopy.Core
             SetPhase(Phase, "Paused");
         }
 
+        /// <summary>Goes on after a pause.</summary>
         public void Resume()
         {
             if (!_paused) return;
@@ -142,6 +202,7 @@ namespace Kuducopy.Core
             KillProcess();
         }
 
+        /// <summary>Stops the job.</summary>
         public void Cancel()
         {
             _cancel.Cancel();
@@ -149,6 +210,7 @@ namespace Kuducopy.Core
             KillProcess();
         }
 
+        /// <summary>Stops Robocopy.</summary>
         private void KillProcess()
         {
             var p = _process;
@@ -168,6 +230,7 @@ namespace Kuducopy.Core
 
         // ================================================================== run
 
+        /// <summary>Runs the job in the background.</summary>
         public Task RunAsync() => Task.Run(() => Run());
 
         /// <summary>Lists what the job would do (robocopy /L), without copying anything or saving History.</summary>
@@ -185,6 +248,9 @@ namespace Kuducopy.Core
             return PreviewResult.Build(Spec, planned, extras);
         });
 
+        /// <summary>
+        /// Runs the job: waits its turn for the drive, runs the parts, and keeps the result and log whatever happens.
+        /// </summary>
         private void Run()
         {
             Record.Started = DateTime.Now;
@@ -230,6 +296,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>The parts in order: list, ask, copy, check, verify, remove the originals, sum up.</summary>
         private void RunPhases()
         {
             // 1. Plan and list the files.
@@ -334,6 +401,7 @@ namespace Kuducopy.Core
             if (Spec.Mode == CopyMode.Move && Spec.Verify) RemoveOriginals(tasks);
         }
 
+        /// <summary>Adds a file to the job's list.</summary>
         private void Add(FileItem item)
         {
             Items.Add(item);
@@ -342,6 +410,10 @@ namespace Kuducopy.Core
 
         // ================================================================== scan (robocopy /L)
 
+        /// <summary>
+        /// Lists what a task would copy (Robocopy /L, which copies nothing), with what's already there; extras gets the
+        /// files only in the destination.
+        /// </summary>
         private List<PlannedFile> Scan(RoboTask task, List<PlannedFile> extras = null)
         {
             var list = new List<PlannedFile>();
@@ -389,8 +461,10 @@ namespace Kuducopy.Core
 
         // ================================================================== copy (robocopy)
 
+        /// <summary>True once the person's own log file has been started.</summary>
         private bool _userLogStarted;
 
+        /// <summary>Runs Robocopy for one task, following its output.</summary>
         private void RunRobocopy(RoboTask task, Conflict policy, bool move)
         {
             var excluded = new List<string>();
@@ -458,6 +532,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Follows a line of Robocopy's output: a new file, its percent, or an error.</summary>
         private void OnCopyLine(string line)
         {
             var l = RoboOutput.Parse(line);
@@ -506,6 +581,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Marks the file being copied as done.</summary>
         private void FinishCurrent()
         {
             var item = _current;
@@ -523,6 +599,7 @@ namespace Kuducopy.Core
             Report();
         }
 
+        /// <summary>Removes the part of a file left when its copying was stopped.</summary>
         private void DeletePartial(FileItem item)
         {
             // Only remove a half-copied file that didn't exist before; never touch a file the user already had.
@@ -651,6 +728,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Passes a line of output on (writing it in the log, except the percent lines).</summary>
         private void Line(string data, Action<string> onLine)
         {
             if (data == null) return;
@@ -663,6 +741,9 @@ namespace Kuducopy.Core
 
         // ================================================================== copy (KUDUCOPY itself)
 
+        /// <summary>
+        /// Copies a file with KUDUCOPY itself (for a per-file choice, or keeping both under a new name).
+        /// </summary>
         private void CopyOurselves(FileItem item)
         {
             var target = item.Manual == Conflict.KeepBoth ? PlannedFile.KeepBothName(item.File.Dest, File.Exists) : item.File.Dest;
@@ -725,12 +806,14 @@ namespace Kuducopy.Core
             Report();
         }
 
+        /// <summary>Removes a file if it can (quietly).</summary>
         private static void TryDelete(string path)
         {
             try { if (File.Exists(path)) File.Delete(path); }
             catch { /* ignore */ }
         }
 
+        /// <summary>An error in plain words.</summary>
         private static string Friendly(Exception ex)
         {
             if (ex is UnauthorizedAccessException) return "Access is denied";
@@ -744,6 +827,7 @@ namespace Kuducopy.Core
 
         // ================================================================== confirm, verify, clean up
 
+        /// <summary>Checks each copied file is there with the right size.</summary>
         private void Confirm(bool movedByRobocopy)
         {
             foreach (var item in Items)
@@ -786,6 +870,7 @@ namespace Kuducopy.Core
             Report(true);
         }
 
+        /// <summary>Reads each copy back and compares its checksum with the original's.</summary>
         private void VerifyAll()
         {
             var toVerify = Items.Where(i => i.State == FileState.Copied).ToList();
@@ -834,6 +919,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>After a move: removes the originals (and the folders left empty).</summary>
         private void RemoveOriginals(List<RoboTask> tasks)
         {
             SetPhase(JobPhase.Cleaning, PhaseTextFor(JobPhase.Cleaning));
@@ -860,6 +946,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Removes one original (marked failed when it can't be).</summary>
         private void RemoveSource(FileItem item)
         {
             try
@@ -875,6 +962,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Stops early when the destination doesn't have room.</summary>
         private void CheckFreeSpace()
         {
             try
@@ -898,6 +986,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Sums up the job for History: counts, bytes, time and result.</summary>
         private void Summarise()
         {
             Record.Files = Items.Count;
@@ -931,6 +1020,7 @@ namespace Kuducopy.Core
 
         // ================================================================== progress
 
+        /// <summary>Moves to the next part and says so.</summary>
         private void SetPhase(JobPhase phase, string text)
         {
             Phase = phase;
@@ -938,6 +1028,7 @@ namespace Kuducopy.Core
             PhaseChanged?.Invoke(phase, text);
         }
 
+        /// <summary>A part in words.</summary>
         private string PhaseTextFor(JobPhase phase)
         {
             switch (phase)
@@ -952,6 +1043,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Reports progress (at most a few times a second unless force).</summary>
         private void Report(bool force = false)
         {
             var now = DateTime.UtcNow;
@@ -988,15 +1080,18 @@ namespace Kuducopy.Core
             });
         }
 
+        /// <summary>Writes a line in the job's log.</summary>
         private void Log(string text)
         {
             try { _log?.WriteLine(text); }
             catch { /* ignore */ }
         }
 
+        /// <summary>Pauses a process (used to pause Robocopy).</summary>
         [DllImport("ntdll.dll")]
         private static extern int NtSuspendProcess(IntPtr processHandle);
 
+        /// <summary>Lets a paused process go on.</summary>
         [DllImport("ntdll.dll")]
         private static extern int NtResumeProcess(IntPtr processHandle);
     }
@@ -1004,10 +1099,14 @@ namespace Kuducopy.Core
     /// <summary>Jobs that copy to the same drive run one after another; jobs to different drives run at the same time.</summary>
     public static class JobQueue
     {
+        /// <summary>Guards the queue.</summary>
         private static readonly object Lock = new object();
+        /// <summary>Jobs waiting for their drive, by drive.</summary>
         private static readonly Dictionary<string, Queue<CopyJob>> Waiting = new Dictionary<string, Queue<CopyJob>>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>The job running on each drive.</summary>
         private static readonly Dictionary<string, CopyJob> Running = new Dictionary<string, CopyJob>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>A job started, finished or began waiting.</summary>
         public static event Action Changed;
 
         public static int CountRunning
@@ -1020,11 +1119,16 @@ namespace Kuducopy.Core
             get { lock (Lock) return Waiting.Values.Sum(q => q.Count); }
         }
 
+        /// <summary>True when a job is running on this drive.</summary>
         public static bool IsBusy(string key)
         {
             lock (Lock) return Running.ContainsKey(key);
         }
 
+        /// <summary>
+        /// Waits for the job's turn on its drive (onWait is told when it has to wait); disposing the result lets the
+        /// next one go.
+        /// </summary>
         public static IDisposable Enter(CopyJob job, Action onWait, CancellationToken cancel)
         {
             var key = job.QueueKey;
@@ -1073,10 +1177,14 @@ namespace Kuducopy.Core
 
         private sealed class Release : IDisposable
         {
+            /// <summary>The drive.</summary>
             private readonly string _key;
+            /// <summary>True once let go.</summary>
             private bool _done;
+            /// <summary>Lets go of this drive when disposed.</summary>
             public Release(string key) => _key = key;
 
+            /// <summary>Lets the next job on the drive start.</summary>
             public void Dispose()
             {
                 if (_done) return;

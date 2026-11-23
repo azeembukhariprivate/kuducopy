@@ -1,3 +1,4 @@
+// KUDUCOPY's entries on File Explorer's right-click menu, for the current user only.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,9 +12,13 @@ namespace Kuducopy.Core
     /// </summary>
     public static class ShellIntegration
     {
+        /// <summary>Where File Explorer's menu entries are kept for the current user.</summary>
         private const string Classes = @"Software\Classes\";
+        /// <summary>The "paste here" entry's name.</summary>
         private const string PasteVerb = "KUDUCOPY.Paste";
+        /// <summary>The "copy to" entry's name.</summary>
         private const string CopyVerb = "KUDUCOPY.CopyTo";
+        /// <summary>The "move to" entry's name.</summary>
         private const string MoveVerb = "KUDUCOPY.MoveTo";
 
         /// <summary>The registry entries to create: key path → (value name → value). Exposed for tests.</summary>
@@ -54,6 +59,7 @@ namespace Kuducopy.Core
             return e;
         }
 
+        /// <summary>Adds the menu entries, with the favourite folders to copy or move to.</summary>
         public static void Register(IList<string> favourites)
         {
             RemoveAll();
@@ -67,6 +73,7 @@ namespace Kuducopy.Core
             }
         }
 
+        /// <summary>Takes every menu entry away again.</summary>
         public static void RemoveAll()
         {
             foreach (var path in new[]

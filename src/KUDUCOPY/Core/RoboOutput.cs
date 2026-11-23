@@ -1,3 +1,5 @@
+// Reads Robocopy's output lines (a new file, its percent, an error), and a file planned for copying with how it
+// compares to one already there.
 using System;
 using System.ComponentModel;
 using System.Globalization;
@@ -5,14 +7,20 @@ using System.Text.RegularExpressions;
 
 namespace Kuducopy.Core
 {
+    /// <summary>What kind of line it is.</summary>
     public enum LineKind { Other, File, Percent, Error }
 
     public sealed class RoboLine
     {
+        /// <summary>What kind of line.</summary>
         public LineKind Kind { get; set; }
+        /// <summary>The file's size.</summary>
         public long Size { get; set; }
+        /// <summary>The file's path.</summary>
         public string Path { get; set; }
+        /// <summary>How much is copied, in percent.</summary>
         public double Percent { get; set; }
+        /// <summary>Windows' error number.</summary>
         public int ErrorCode { get; set; }
     }
 
@@ -24,11 +32,14 @@ namespace Kuducopy.Core
     {
         // "        123456	C:\Folder\file.txt"  (size, then the full path)
         private static readonly Regex FileLine = new Regex(@"^\s*(?<size>\d+)\s+(?<path>(?:[A-Za-z]:\\|\\\\).+?)\s*$", RegexOptions.CultureInvariant);
+        /// <summary>A line with only a percent.</summary>
         private static readonly Regex PercentLine = new Regex(@"^\s*(?<p>\d{1,3}(?:[.,]\d+)?)%\s*$", RegexOptions.CultureInvariant);
         // "2026/10/22 14:12:03 ERROR 32 (0x00000020) Copying File C:\Folder\Thumbs.db"
         private static readonly Regex ErrorLine = new Regex(@"\s(?<code>\d+)\s+\(0x(?<hex>[0-9A-Fa-f]{8})\)\s*(?<rest>.*)$", RegexOptions.CultureInvariant);
+        /// <summary>Where a path starts in a line ("C:\" or "\\server").</summary>
         private static readonly Regex PathStart = new Regex(@"(?:[A-Za-z]:\\|\\\\)", RegexOptions.CultureInvariant);
 
+        /// <summary>Reads one line of output.</summary>
         public static RoboLine Parse(string line)
         {
             if (string.IsNullOrWhiteSpace(line)) return new RoboLine();
@@ -82,20 +93,32 @@ namespace Kuducopy.Core
         public static bool IsFatal(int exitCode) => exitCode >= 16 || exitCode < 0;
     }
 
+    /// <summary>
+    /// How a file already there compares: not there, the same, older, newer, or the same time with another size.
+    /// </summary>
     public enum Existing { None, Same, SourceNewer, SourceOlder, Different }
 
     /// <summary>One file the job will (or might) copy.</summary>
     public sealed class PlannedFile
     {
+        /// <summary>Where it comes from.</summary>
         public string Source { get; set; }
+        /// <summary>Where it goes.</summary>
         public string Dest { get; set; }
+        /// <summary>Its size.</summary>
         public long Size { get; set; }
+        /// <summary>When it was last changed.</summary>
         public DateTime SourceTime { get; set; }
+        /// <summary>How the file already there compares.</summary>
         public Existing Existing { get; set; }
+        /// <summary>The size of the one already there.</summary>
         public long DestSize { get; set; }
+        /// <summary>When the one already there was last changed.</summary>
         public DateTime DestTime { get; set; }
+        /// <summary>The task it belongs to.</summary>
         public RoboTask Task { get; set; }
 
+        /// <summary>True when there's a file there already.</summary>
         public bool Exists => Existing != Existing.None;
 
         /// <summary>Whether robocopy's rule for this policy copies the file.</summary>

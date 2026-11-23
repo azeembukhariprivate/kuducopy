@@ -1,3 +1,4 @@
+// Every Robocopy switch KUDUCOPY offers in the advanced options, grouped, with plain-words help for each.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,14 +26,23 @@ namespace Kuducopy.Core
     /// <summary>One Robocopy option, as shown in Advanced mode.</summary>
     public sealed class OptionDef
     {
+        /// <summary>The switch, like "/MT".</summary>
         public string Switch { get; set; }
+        /// <summary>The group it's shown in.</summary>
         public string Group { get; set; }
+        /// <summary>What kind of value it takes (none, a number, text, a list, letters).</summary>
         public OptionKind Kind { get; set; }
+        /// <summary>What it does, in plain words.</summary>
         public string Description { get; set; }
+        /// <summary>Its usual value.</summary>
         public string Default { get; set; } = string.Empty;
+        /// <summary>The letters it can take (for /COPY: and the like).</summary>
         public string LetterSet { get; set; } = string.Empty;
+        /// <summary>What each letter means.</summary>
         public string LetterHelp { get; set; } = string.Empty;
+        /// <summary>It needs administrator rights.</summary>
         public bool NeedsAdmin { get; set; }
+        /// <summary>It can delete files.</summary>
         public bool Deletes { get; set; }
 
         /// <summary>A warning shown when the option is switched on.</summary>
@@ -44,6 +54,7 @@ namespace Kuducopy.Core
         /// <summary>Runs forever or waits; never used for the quick list-only scan.</summary>
         public bool SkipInScan { get; set; }
 
+        /// <summary>The switch as shown, with ":" when it takes a value.</summary>
         public string Label => Kind == OptionKind.Flag || Kind == OptionKind.List ? Switch : Switch + ":";
     }
 
@@ -51,8 +62,10 @@ namespace Kuducopy.Core
     [DataContract]
     public sealed class SwitchValue
     {
+        /// <summary>An empty switch (for reading saved settings).</summary>
         public SwitchValue() { }
 
+        /// <summary>A switch with its value.</summary>
         public SwitchValue(string sw, string value = "")
         {
             Switch = sw;
@@ -65,6 +78,7 @@ namespace Kuducopy.Core
 
     public static class RoboOptions
     {
+        /// <summary>The groups' names.</summary>
         public const string GroupCopy = "Copy";
         public const string GroupSelect = "Files to include / skip";
         public const string GroupRetry = "Retry & errors";
@@ -72,27 +86,37 @@ namespace Kuducopy.Core
         public const string GroupLog = "Logging";
         public const string GroupMonitor = "Monitor & schedule";
 
+        /// <summary>Every group, in the order shown.</summary>
         public static readonly string[] Groups = { GroupCopy, GroupSelect, GroupRetry, GroupSpeed, GroupLog, GroupMonitor };
 
+        /// <summary>What /COPY:'s letters mean.</summary>
         private const string FileLetters = "D data, A attributes, T timestamps, S security (permissions), O owner, U auditing, X skip alternate data streams";
+        /// <summary>What /DCOPY:'s letters mean.</summary>
         private const string DirLetters = "D data, A attributes, T timestamps, E extended attributes, X skip alternate data streams";
+        /// <summary>What the attribute letters mean.</summary>
         private const string AttrLetters = "R read-only, A archive, S system, H hidden, C compressed, N not indexed, E encrypted, T temporary, O offline";
 
+        /// <summary>A switch with no value.</summary>
         private static OptionDef F(string g, string sw, string d, bool admin = false, bool deletes = false, string warn = null, bool folderOnly = false, bool skipScan = false) =>
             new OptionDef { Group = g, Switch = sw, Kind = OptionKind.Flag, Description = d, NeedsAdmin = admin, Deletes = deletes, Warning = warn, FolderOnly = folderOnly, SkipInScan = skipScan };
 
+        /// <summary>A switch with a number.</summary>
         private static OptionDef N(string g, string sw, string d, string def, bool folderOnly = false, bool skipScan = false, string warn = null) =>
             new OptionDef { Group = g, Switch = sw, Kind = OptionKind.Number, Description = d, Default = def, FolderOnly = folderOnly, SkipInScan = skipScan, Warning = warn };
 
+        /// <summary>A switch with text.</summary>
         private static OptionDef T(string g, string sw, string d, string def = "", bool skipScan = false, string warn = null) =>
             new OptionDef { Group = g, Switch = sw, Kind = OptionKind.Text, Description = d, Default = def, SkipInScan = skipScan, Warning = warn };
 
+        /// <summary>A switch with a list.</summary>
         private static OptionDef L(string g, string sw, string d) =>
             new OptionDef { Group = g, Switch = sw, Kind = OptionKind.List, Description = d };
 
+        /// <summary>A switch with letters.</summary>
         private static OptionDef A(string g, string sw, string d) =>
             new OptionDef { Group = g, Switch = sw, Kind = OptionKind.Attributes, Description = d, LetterSet = "RASHCNETO", LetterHelp = AttrLetters };
 
+        /// <summary>Every switch offered.</summary>
         public static readonly IReadOnlyList<OptionDef> All = new List<OptionDef>
         {
             // ---------------- Copy
@@ -200,15 +224,19 @@ namespace Kuducopy.Core
         /// The text is read from a Unicode log file (/UNILOG), because robocopy's console output can't show every file name.
         public static readonly string[] OutputSwitches = { "/BYTES", "/FP", "/NC", "/NDL", "/NJH", "/NJS" };
 
+        /// <summary>True for a switch about logging.</summary>
         public static bool IsLogOption(string sw) =>
             sw != null && (sw.StartsWith("/LOG", StringComparison.OrdinalIgnoreCase) || sw.StartsWith("/UNILOG", StringComparison.OrdinalIgnoreCase));
 
+        /// <summary>Switches KUDUCOPY sets itself, so they can't be chosen.</summary>
         private static readonly HashSet<string> Internal = new HashSet<string>(
             new[] { "/L", "/MOV", "/MOVE", "/BYTES", "/FP", "/NC", "/NDL", "/NJH", "/NJS", "/UNICODE", "/TEE", "/JOB", "/SAVE", "/QUIT", "/NOSD", "/NODD", "/IF", "/SD", "/DD" },
             StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>The switch with this name, or null.</summary>
         public static OptionDef Find(string sw) => All.FirstOrDefault(o => string.Equals(o.Switch, sw, StringComparison.OrdinalIgnoreCase));
 
+        /// <summary>True for a switch KUDUCOPY sets itself.</summary>
         public static bool IsInternal(string sw) => Internal.Contains(sw);
 
         /// <summary>The arguments for one chosen option.</summary>
