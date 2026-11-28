@@ -1,0 +1,598 @@
+There's nothing to paste. Copy (Ctrl+C) or cut (Ctrl+X) files in File Explorer first.	Es gibt nichts zum Einfügen. Kopieren (Strg+C) oder ausschneiden (Strg+X) Sie zuerst Dateien im Datei-Explorer.
+That destination can't be used:\n\n{0}	Dieses Ziel kann nicht verwendet werden:\n\n{0}
+Something went wrong:\n\n{0}	Etwas ist schiefgelaufen:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	weniger als eine Sekunde
+{0} h {1} min	{0} Std. {1} Min.
+{0} min {1} s	{0} Min. {1} Sek.
+KUDUCOPY checksums {0}	KUDUCOPY checksums {0}
+Created by KUDUCOPY on	Created by KUDUCOPY on
+"{0}" can't be found.	„{0}“ wurde nicht gefunden.
+Choose two separate folders: one of them is inside the other.	Wählen Sie zwei getrennte Ordner: Einer liegt im anderen.
+Only on the left	Nur links
+Only on the right	Nur rechts
+Left is newer	Links ist neuer
+Right is newer	Rechts ist neuer
+Different	Verschieden
+Same	Gleich
+Left:\t{0}	Left:\t{0}
+Right:\t{0}	Right:\t{0}
+Compared:\t{0}	Compared:\t{0}
+size, date and contents	Größe, Datum und Inhalt
+size and date	Größe und Datum
+State\tFile\tLeft size\tLeft modified\tRight size\tRight modified	State\tFile\tLeft size\tLeft modified\tRight size\tRight modified
+Couldn't read\t{0}	Couldn't read\t{0}
+Starting…	Wird gestartet…
+Paused	Angehalten
+Robocopy wasn't found in {0}.	Robocopy wurde in {0} nicht gefunden.
+KUDUCOPY {0} · {1} {2} → {3} · started {4}	KUDUCOPY {0} · {1} {2} → {3} · started {4}
+Cancelled	Abgebrochen
+Finished {0}: {1} · {2} copied, {3} failed, {4} skipped. {5}	Finished {0}: {1} · {2} copied, {3} failed, {4} skipped. {5}
+{0} files are only in the destination and will be deleted.	{0} Dateien gibt es nur am Ziel; sie werden gelöscht.
+Found {0} files ({1}).	{0} Dateien gefunden ({1}).
+Existing files: {0}	Vorhandene Dateien: {0}
+Mirror replaces changed files	Spiegeln ersetzt geänderte Dateien
+Advanced options decide	Die erweiterten Optionen entscheiden
+Listing: robocopy {0}	Listing: robocopy {0}
+Robocopy couldn't read "{0}" (exit code {1}). See the log for details.	Robocopy konnte „{0}“ nicht lesen (Exitcode {1}). Details stehen im Protokoll.
+Copying: robocopy {0}	Copying: robocopy {0}
+Skipped by you	Von Ihnen übersprungen
+Robocopy stopped with exit code {0} while copying "{1}".	Robocopy hat beim Kopieren von „{1}“ mit Exitcode {0} aufgehört.
+· retrying	· neuer Versuch
+Stopped at the first error, because "Keep going if a file can't be copied" is off.	Beim ersten Fehler gestoppt, weil „Weitermachen, wenn eine Datei nicht kopiert werden kann“ aus ist.
+{0}.log	{0}.log
+Couldn't write the log file {0}: {1}	Die Protokolldatei {0} konnte nicht geschrieben werden: {1}
+Couldn't read output line: {0}	Eine Ausgabezeile konnte nicht gelesen werden: {0}
+Copying ({0}): {1} → {2}	Kopieren ({0}): {1} → {2}
+Failed: {0}: {1}	Fehlgeschlagen: {0}: {1}
+Access is denied	Zugriff verweigert
+Not copied: the job stopped early	Nicht kopiert: Der Auftrag hat früh aufgehört
+Not copied	Nicht kopiert
+Copied, but the original couldn't be removed	Kopiert, aber das Original konnte nicht entfernt werden
+The copy doesn't match the original ({0} differs)	Die Kopie stimmt nicht mit dem Original überein ({0} weicht ab)
+Couldn't verify: {0}	Konnte nicht prüfen: {0}
+Copied, but the original couldn't be removed: {0}	Kopiert, aber das Original konnte nicht entfernt werden: {0}
+The drive {0} isn't ready. Is it plugged in?	Das Laufwerk {0} ist nicht bereit. Ist es angeschlossen?
+Not enough space on {0}: this needs {1}, but only {2} is free.	Nicht genug Platz auf {0}: Es werden {1} gebraucht, aber nur {2} sind frei.
+1 file couldn't be copied.	1 Datei konnte nicht kopiert werden.
+{0} files couldn't be copied.	{0} Dateien konnten nicht kopiert werden.
+Nothing to copy: every file was already there.	Nichts zu kopieren: Jede Datei war schon da.
+Nothing to copy.	Nichts zu kopieren.
+Done	Fertig
+Finding files…	Dateien werden gesucht…
+Waiting for another job on {0} to finish…	Warten, bis ein anderer Auftrag auf {0} fertig ist…
+{0} files you chose to keep or replace…	{0} Dateien, die Sie behalten oder ersetzen wollten…
+Verifying copies ({0})…	Kopien werden geprüft ({0})…
+Removing the originals…	Originale werden entfernt…
+user	user
+KUDUCOPY hub	KUDUCOPY hub
+Move	Verschieben
+Mirror	Spiegeln
+Copy	Kopieren
+Moving	Wird verschoben
+Mirroring	Wird gespiegelt
+Copying	Wird kopiert
+Moved	Verschoben
+Mirrored	Gespiegelt
+Copied	Kopiert
+{0} and {1}	{0} und {1}
+{0}, {1} and {2} more	{0}, {1} und {2} weitere
+Drive {0}	Laufwerk {0}
+Add some files or folders to copy first.	Fügen Sie zuerst Dateien oder Ordner zum Kopieren hinzu.
+Choose where to copy them to.	Wählen Sie, wohin sie kopiert werden sollen.
+Can't copy "{0}" into itself. Choose a destination outside that folder.	„{0}“ kann nicht in sich selbst kopiert werden. Wählen Sie ein Ziel außerhalb dieses Ordners.
+Mirror works with folders. "{0}" is a file: use Copy for files.	Spiegeln funktioniert mit Ordnern. „{0}“ ist eine Datei: Nutzen Sie für Dateien Kopieren.
+"{0}" is already in {1}. Choose a different destination.	„{0}“ ist schon in {1}. Wählen Sie ein anderes Ziel.
+"{0}" can't be found. It may have been moved or deleted.	„{0}“ wurde nicht gefunden. Vielleicht wurde es verschoben oder gelöscht.
+robocopy {0}	robocopy {0}
+/s /t 60 /c "KUDUCOPY finished copying. Windows will shut down in 60 seconds."	/s /t 60 /c "KUDUCOPY finished copying. Windows will shut down in 60 seconds."
+New	Neu
+Only in the destination	Nur am Ziel
+Already there, identical	Schon da, identisch
+Yours is newer	Ihre ist neuer
+The one there is newer	Die dort ist neuer
+Same date, different size	Gleiches Datum, andere Größe
+Files to include / skip	Dateien einbeziehen / überspringen
+Retry & errors	Wiederholen und Fehler
+Speed & threads	Geschwindigkeit und Threads
+Logging	Protokoll
+Monitor & schedule	Überwachen und planen
+D data, A attributes, T timestamps, S security (permissions), O owner, U auditing, X skip alternate data streams	D Daten, A Attribute, T Zeitstempel, S Sicherheit (Berechtigungen), O Besitzer, U Überwachung, X alternative Datenströme überspringen
+D data, A attributes, T timestamps, E extended attributes, X skip alternate data streams	D Daten, A Attribute, T Zeitstempel, E erweiterte Attribute, X alternative Datenströme überspringen
+R read-only, A archive, S system, H hidden, C compressed, N not indexed, E encrypted, T temporary, O offline	R schreibgeschützt, A Archiv, S System, H versteckt, C komprimiert, N nicht indiziert, E verschlüsselt, T temporär, O offline
+Copy subfolders, but not empty ones	Unterordner kopieren, aber keine leeren
+Copy subfolders, including empty ones	Unterordner kopieren, auch leere
+Only copy the top n levels of folders	Nur die obersten n Ordnerebenen kopieren
+Restartable mode: a broken copy continues where it stopped (slower for small files)	Neustartbarer Modus: Eine abgebrochene Kopie macht dort weiter, wo sie stand (langsamer bei kleinen Dateien)
+Backup mode: copy files even without permission to read them	Sicherungsmodus: Dateien auch ohne Leseberechtigung kopieren
+Restartable mode, switching to backup mode when access is denied	Neustartbarer Modus, bei verweigertem Zugriff Wechsel in den Sicherungsmodus
+Unbuffered copy. Faster for very large files	Ungepufferte Kopie. Schneller bei sehr großen Dateien
+Copy encrypted files in their encrypted form	Verschlüsselte Dateien verschlüsselt kopieren
+What to copy for files	Was bei Dateien kopiert wird
+What to copy for folders	Was bei Ordnern kopiert wird
+Copy files with security (same as /COPY:DATS)	Dateien mit Sicherheit kopieren (wie /COPY:DATS)
+Copy all file information (same as /COPY:DATSOU)	Alle Dateiinformationen kopieren (wie /COPY:DATSOU)
+Copy no file information (use with /PURGE)	Keine Dateiinformationen kopieren (mit /PURGE verwenden)
+Fix security on all files, even skipped ones	Sicherheit bei allen Dateien korrigieren, auch bei übersprungenen
+Fix timestamps on all files, even skipped ones	Zeitstempel bei allen Dateien korrigieren, auch bei übersprungenen
+Copy no folder information	Keine Ordnerinformationen kopieren
+Copy files without Windows copy offload	Dateien ohne die Kopierauslagerung von Windows kopieren
+Compress data while it travels over the network	Daten auf dem Weg durchs Netzwerk komprimieren
+Keep sparse files sparse	Sparse-Dateien sparse lassen
+Don't use block cloning (ReFS / Dev Drive)	Kein Block-Cloning verwenden (ReFS / Dev Drive)
+Copy symbolic links as links, not the files they point to	Symbolische Links als Links kopieren, nicht die Dateien, auf die sie zeigen
+Copy junctions as junctions, not the folders they point to	Verbindungspunkte als Verbindungspunkte kopieren, nicht die Ordner, auf die sie zeigen
+Create the folder tree and empty (zero-length) files only	Nur die Ordnerstruktur und leere Dateien (Länge null) anlegen
+Create destination files with 8.3 FAT names only	Zieldateien nur mit 8.3-FAT-Namen anlegen
+Turn off support for very long paths (over 256 characters)	Unterstützung für sehr lange Pfade (über 256 Zeichen) ausschalten
+Add these attributes to copied files	Diese Attribute zu kopierten Dateien hinzufügen
+Remove these attributes from copied files	Diese Attribute von kopierten Dateien entfernen
+Delete files and folders in the destination that aren't in the source	Dateien und Ordner am Ziel löschen, die es in der Quelle nicht gibt
+Purge DELETES files and folders in the destination that aren't in the source.	Bereinigen LÖSCHT Dateien und Ordner am Ziel, die es in der Quelle nicht gibt.
+Mirror a folder: copy everything and DELETE extra files in the destination	Einen Ordner spiegeln: alles kopieren und zusätzliche Dateien am Ziel LÖSCHEN
+Mirror DELETES files and folders in the destination that aren't in the source.	Spiegeln LÖSCHT Dateien und Ordner am Ziel, die es in der Quelle nicht gibt.
+Skip files matching these names, paths or wildcards (e.g. *.tmp)	Dateien überspringen, die zu diesen Namen, Pfaden oder Platzhaltern passen (z. B. *.tmp)
+Skip folders matching these names or paths	Ordner überspringen, die zu diesen Namen oder Pfaden passen
+Only copy files with the Archive attribute set	Nur Dateien mit gesetztem Archivattribut kopieren
+Only copy files with the Archive attribute, and reset it	Nur Dateien mit Archivattribut kopieren und es zurücksetzen
+Only include files with any of these attributes	Nur Dateien mit einem dieser Attribute einbeziehen
+Skip files with any of these attributes	Dateien mit einem dieser Attribute überspringen
+Skip changed files (same time, different size)	Geänderte Dateien überspringen (gleiche Zeit, andere Größe)
+Skip files that are newer in the source	Dateien überspringen, die in der Quelle neuer sind
+Skip files that are older in the source	Dateien überspringen, die in der Quelle älter sind
+Skip extra files and folders (only in the destination). Keeps /PURGE from deleting them	Zusätzliche Dateien und Ordner (nur am Ziel) überspringen. Verhindert, dass /PURGE sie löscht
+Skip lonely files and folders (only in the source)	Einzelne Dateien und Ordner (nur in der Quelle) überspringen
+Include modified files (different change time)	Geänderte Dateien einbeziehen (andere Änderungszeit)
+Include same files (copy even if identical)	Gleiche Dateien einbeziehen (auch kopieren, wenn identisch)
+Include tweaked files (same size and time, different attributes)	Angepasste Dateien einbeziehen (gleiche Größe und Zeit, andere Attribute)
+Skip files bigger than n bytes	Dateien überspringen, die größer als n Bytes sind
+Skip files smaller than n bytes	Dateien überspringen, die kleiner als n Bytes sind
+Skip files older than n days (or a date as YYYYMMDD)	Dateien überspringen, die älter als n Tage sind (oder ein Datum als JJJJMMTT)
+Skip files newer than n days (or a date as YYYYMMDD)	Dateien überspringen, die neuer als n Tage sind (oder ein Datum als JJJJMMTT)
+Skip files not used since n days (or a date as YYYYMMDD)	Dateien überspringen, die seit n Tagen nicht benutzt wurden (oder ein Datum als JJJJMMTT)
+Skip files used since n days (or a date as YYYYMMDD)	Dateien überspringen, die seit n Tagen benutzt wurden (oder ein Datum als JJJJMMTT)
+Skip junction points and symbolic links	Verbindungspunkte und symbolische Links überspringen
+Skip symbolic links to folders and junctions	Symbolische Links auf Ordner und Verbindungspunkte überspringen
+Skip symbolic links to files	Symbolische Links auf Dateien überspringen
+Assume FAT file times (2-second precision). Useful for NAS and USB drives	FAT-Dateizeiten annehmen (2 Sekunden genau). Nützlich für NAS und USB-Laufwerke
+Allow for 1-hour daylight saving time differences	Unterschiede von 1 Stunde durch Sommerzeit zulassen
+Retries when a file can't be copied	Wiederholungen, wenn eine Datei nicht kopiert werden kann
+Seconds to wait between retries	Sekunden Wartezeit zwischen den Wiederholungen
+Save the /R and /W values as Robocopy's defaults in the registry	Die Werte /R und /W als Robocopy-Standard in der Registrierung speichern
+Wait for network share names to be defined (retry error 67)	Warten, bis Netzwerkfreigabenamen definiert sind (Fehler 67 wiederholen)
+Low free space mode: pause when the destination is nearly full	Modus für wenig freien Platz: anhalten, wenn das Ziel fast voll ist
+Copy with this many threads at once (1 to 128). Much faster for many small files	Mit so vielen Threads gleichzeitig kopieren (1 bis 128). Viel schneller bei vielen kleinen Dateien
+Wait this many milliseconds between packets, to leave bandwidth for others	So viele Millisekunden zwischen Paketen warten, um anderen Bandbreite zu lassen
+Largest read/write size per copy cycle (e.g. 1m)	Größte Lese-/Schreibmenge pro Kopierdurchgang (z. B. 1m)
+Limit the copy speed (e.g. 50m = 50 MB per second)	Die Kopiergeschwindigkeit begrenzen (z. B. 50m = 50 MB pro Sekunde)
+Only throttle files bigger than this (e.g. 100m)	Nur Dateien bremsen, die größer sind als (z. B. 100m)
+Write the log to this file (replaces it)	Das Protokoll in diese Datei schreiben (ersetzt sie)
+Add the log to the end of this file	Das Protokoll ans Ende dieser Datei anhängen
+Write the log as Unicode to this file (replaces it)	Das Protokoll als Unicode in diese Datei schreiben (ersetzt sie)
+Add the Unicode log to the end of this file	Das Unicode-Protokoll ans Ende dieser Datei anhängen
+Verbose: also list skipped files	Ausführlich: auch übersprungene Dateien auflisten
+Report all extra files, not just selected ones	Alle zusätzlichen Dateien melden, nicht nur ausgewählte
+Show source file timestamps	Zeitstempel der Quelldateien zeigen
+Don't log file sizes	Dateigrößen nicht protokollieren
+Don't log file names	Dateinamen nicht protokollieren
+With /NFL KUDUCOPY can't show which file is being copied.	Mit /NFL kann KUDUCOPY nicht zeigen, welche Datei gerade kopiert wird.
+Don't show per-file progress	Keinen Fortschritt pro Datei zeigen
+With /NP KUDUCOPY can only show progress when each file finishes.	Mit /NP kann KUDUCOPY den Fortschritt nur zeigen, wenn eine Datei fertig ist.
+Show the estimated time of arrival for each file	Die geschätzte Fertigzeit für jede Datei zeigen
+Keep watching the source and copy again after n changes	Die Quelle weiter beobachten und nach n Änderungen erneut kopieren
+Monitoring keeps running until you press Cancel.	Die Überwachung läuft, bis Sie Abbrechen drücken.
+Keep watching the source and copy again every n minutes if it changed	Die Quelle weiter beobachten und alle n Minuten erneut kopieren, wenn sie sich geändert hat
+Only copy between these times of day (hhmm-hhmm, e.g. 2200-0600)	Nur zu diesen Tageszeiten kopieren (hhmm-hhmm, z. B. 2200-0600)
+Check the run hours per file, not per pass	Die Laufzeiten pro Datei prüfen, nicht pro Durchgang
+{0} needs a whole number.	{0} braucht eine ganze Zahl.
+/MT must be between 1 and 128 threads.	/MT muss zwischen 1 und 128 Threads liegen.
+{0} needs at least one attribute letter.	{0} braucht mindestens einen Attributbuchstaben.
+{0} doesn't know the letter(s) {1}. Use {2}.	{0} kennt den Buchstaben / die Buchstaben {1} nicht. Nutzen Sie {2}.
+/RH needs two times like 2200-0600.	/RH braucht zwei Zeiten wie 2200-0600.
+In use by another program	Von einem anderen Programm verwendet
+Part of the file is locked by another program	Ein Teil der Datei ist von einem anderen Programm gesperrt
+Not enough space on the destination	Nicht genug Platz am Ziel
+The name isn't valid on the destination	Der Name ist am Ziel nicht gültig
+The name or path is too long	Der Name oder Pfad ist zu lang
+The file or folder is damaged and can't be read	Die Datei oder der Ordner ist beschädigt und kann nicht gelesen werden
+Error {0}	Fehler {0}
+Theme	Design
+Advanced	Erweitert
+Conflict	Konflikt
+Verify	Prüfen
+Hash	Hash
+Favourites	Favoriten
+Switches	Switches
+Player	Player
+Paste with KUDUCOPY	Mit KUDUCOPY einfügen
+{0} --paste "%V"	{0} --paste "%V"
+Paste into this folder with KUDUCOPY	Mit KUDUCOPY in diesen Ordner einfügen
+{0} --paste "%1"	{0} --paste "%1"
+Directory	Directory
+Copy to…	Kopieren nach…
+Move to…	Verschieben nach…
+Choose a folder…	Einen Ordner wählen…
+{1} {0}-ask "%1"	{1} {0}-ask "%1"
+{0}.tmp	{0}.tmp
+{0}.json	{0}.json
+Today, {0}	Heute, {0}
+Yesterday, {0}	Gestern, {0}
+Done · verified	Fertig · geprüft
+ · {0} deleted	· {0} gelöscht
+1 failed	1 fehlgeschlagen
+{0} failed	{0} fehlgeschlagen
+Failed	Fehlgeschlagen
+Missing theme resource {0}	Missing theme resource {0}
+Light	Hell
+Styles	Styles
+Dark	Dunkel
+Application	Application
+Preferred DropEffect	Preferred DropEffect
+Also compare file contents (slower)	Auch den Dateiinhalt vergleichen (langsamer)
+Compare folders · KUDUCOPY	Ordner vergleichen · KUDUCOPY
+Reads files of the same size on both sides and compares their checksums, to find changes that kept the same size and date.	Liest gleich große Dateien auf beiden Seiten und vergleicht ihre Prüfsummen, um Änderungen bei gleicher Größe und gleichem Datum zu finden.
+Compare	Vergleichen
+Copy selected to the right	Auswahl nach rechts kopieren
+Copy selected to the left	Auswahl nach links kopieren
+Copy list	Liste kopieren
+Save report…	Bericht speichern…
+Compare two folders	Zwei Ordner vergleichen
+See which files are only on one side, newer, or different. Nothing is copied unless you choose to.	Sehen Sie, welche Dateien nur auf einer Seite, neuer oder anders sind. Kopiert wird nur, wenn Sie es wählen.
+Browse…	Durchsuchen…
+Choose the {0} folder	Den Ordner {0} wählen
+Left	Links
+Right	Rechts
+Swap	Tauschen
+Files	Dateien
+State	Status
+Name	Name
+Folder	Ordner
+Close	Schließen
+Choose two folders and press Compare.	Wählen Sie zwei Ordner und drücken Sie Vergleichen.
+Choose a folder for both sides first.	Wählen Sie zuerst für beide Seiten einen Ordner.
+Stop	Stopp
+Comparing, and reading files to compare their contents…	Wird verglichen, und Dateien werden gelesen, um ihren Inhalt zu vergleichen…
+Comparing…	Wird verglichen…
+Stopped. Press Compare to start again.	Gestoppt. Drücken Sie Vergleichen, um neu zu beginnen.
+The folders couldn't be compared:\n{0}	Die Ordner konnten nicht verglichen werden:\n{0}
+Compared size, date and contents.	Größe, Datum und Inhalt verglichen.
+Compared size and date. Files whose dates are within 2 seconds count as the same.	Größe und Datum verglichen. Dateien, deren Datum höchstens 2 Sekunden abweicht, gelten als gleich.
+Only left	Nur links
+Only right	Nur rechts
+Left newer	Links neuer
+Right newer	Rechts neuer
+Same content	Gleicher Inhalt
+The folders match: {0}, all the same.	Die Ordner stimmen überein: {0}, alle gleich.
+{0} couldn't be read, so the comparison may be incomplete. First: {1}	{0} konnten nicht gelesen werden, daher ist der Vergleich vielleicht unvollständig. Zuerst: {1}
+Both folders are empty.	Beide Ordner sind leer.
+All	Alle
+Copy {0} to the right	{0} nach rechts kopieren
+Copy {0} to the left	{0} nach links kopieren
+Select files to copy them across (Ctrl+A selects everything shown, Shift or Ctrl+click for more).	Wählen Sie Dateien aus, um sie hinüberzukopieren (Strg+A wählt alles Angezeigte, Umschalt- oder Strg-Klick für mehr).
+Copy {0} to {1}?	{0} nach {1} kopieren?
+{0} there will be replaced.	{0} dort werden ersetzt.
+{0} of them is NEWER than the file you're copying over it.	{0} davon ist NEUER als die Datei, die Sie darüber kopieren.
+{0} of them are NEWER than the file you're copying over it.	{0} davon sind NEUER als die Datei, die Sie darüber kopieren.
+Copying in a separate window. Press Compare again when it's finished to see the result.	Es wird in einem eigenen Fenster kopiert. Drücken Sie danach noch einmal Vergleichen, um das Ergebnis zu sehen.
+Save the comparison	Den Vergleich speichern
+Compare {0} and {1}.txt	Vergleich {0} und {1}.txt
+Text file (tab separated)	Textdatei (durch Tabs getrennt)
+All files	Alle Dateien
+The report couldn't be saved:\n\n{0}	Der Bericht konnte nicht gespeichert werden:\n\n{0}
+Theirs is newer	Die andere ist neuer
+Different size	Andere Größe
+{0} already exists in {1}	{0} gibt es schon in {1}
+{0} already exist in {1}	{0} gibt es schon in {1}
+File	Datei
+You're copying	Sie kopieren
+Already there	Schon da
+and {0} more…	und {0} weitere…
+Overwrite all	Alle überschreiben
+Replace the {0} files in {1} with these ones.	Die {0} Dateien in {1} durch diese ersetzen.
+Replace if newer	Ersetzen, wenn neuer
+Only replace files where the one you're copying is newer. {0} of {1}.	Nur Dateien ersetzen, bei denen Ihre neuer ist. {0} von {1}.
+Skip all	Alle überspringen
+Keep the files already there. Copy everything else.	Die vorhandenen Dateien behalten. Alles andere kopieren.
+Keep both	Beide behalten
+Copy these as new files, e.g. "photo (2).jpg".	Diese als neue Dateien kopieren, z. B. „photo (2).jpg“.
+Let me decide for each file	Für jede Datei selbst entscheiden
+See the {0} files side by side and choose one by one.	Die {0} Dateien nebeneinander sehen und einzeln wählen.
+Remember this choice for future copies (change it in the main window)	Diese Wahl für künftige Kopien merken (im Hauptfenster änderbar)
+Found before copying started. Nothing has been changed yet.	Vor dem Kopierbeginn gefunden. Noch wurde nichts geändert.
+Continue	Weiter
+Cancel job	Auftrag abbrechen
+Files already exist · KUDUCOPY	Dateien sind schon vorhanden · KUDUCOPY
+Yours: {0}	Ihre: {0}
+There: {0}	Dort: {0}
+Replace	Ersetzen
+Skip	Überspringen
+For all files:	Für alle Dateien:
+Replace only newer	Nur neuere ersetzen
+Showing the first {0} of {1}. "For all files" applies to every file.	Die ersten {0} von {1} werden gezeigt. „Für alle Dateien“ gilt für jede Datei.
+Choose for each of the {0}	Für jede der {0} wählen
+Choose for each file · KUDUCOPY	Für jede Datei wählen · KUDUCOPY
+Error message shown: {0}	Error message shown: {0}
+Save	Speichern
+Cancel	Abbrechen
+Copied as {0}	Kopiert als {0}
+Copied · verified	Kopiert · geprüft
+Skipped	Übersprungen
+Waiting · keep both	Wartet · beide behalten
+Waiting · replace	Wartet · ersetzen
+Waiting	Wartet
+{0} · KUDUCOPY	{0} · KUDUCOPY
+Pause	Anhalten
+Skip this file	Diese Datei überspringen
+{0} {1} to {2}	{0} {1} nach {2}
+From {0}	Von {0}
+Advanced options	Erweiterte Optionen
+Play a sound	Einen Ton abspielen
+Sleep	Energie sparen
+Shut down	Herunterfahren
+Do nothing	Nichts tun
+Now:	Jetzt:
+When finished:	Wenn fertig:
+Size	Größe
+Status	Status
+Verifying · {0} of {1} checked	Wird geprüft · {0} von {1} geprüft
+{0} of {1} · {2} of {3}	{0} von {1} · {2} von {3}
+Press Resume to continue	Drücken Sie Fortsetzen, um weiterzumachen
+About {0} left	Noch etwa {0}
+{0} of {1}	{0} von {1}
+Waiting in queue	Wartet in der Warteschlange
+Finding files	Dateien werden gesucht
+Verifying	Wird geprüft
+done	fertig
+copied	kopiert
+copying	wird kopiert
+retrying	neuer Versuch
+failed	fehlgeschlagen
+skipped	übersprungen
+waiting	wartet
+already there	schon da
+Resume	Fortsetzen
+Stop this job? Files already copied stay where they are.	Diesen Auftrag stoppen? Bereits kopierte Dateien bleiben, wo sie sind.
+This job is still running. Stop it and close?	Dieser Auftrag läuft noch. Stoppen und schließen?
+Finished · KUDUCOPY	Fertig · KUDUCOPY
+Finished · saved in History	Fertig · im Verlauf gespeichert
+Not going to sleep or shutting down: other jobs are still running.	Kein Energiesparen oder Herunterfahren: Andere Aufträge laufen noch.
+{0} {1} of {2} to {3}	{0} {1} von {2} nach {3}
+Cancelled · {0} of {1} {2}	Abgebrochen · {0} von {1} {2}
+moved	verschoben
+mirrored	gespiegelt
+The job couldn't finish	Der Auftrag konnte nicht fertig werden
+{0} that only existed in the destination was deleted.	{0}, die es nur am Ziel gab, wurde gelöscht.
+{0} that only existed in the destination were deleted.	{0}, die es nur am Ziel gab, wurden gelöscht.
+Every copy was verified.	Jede Kopie wurde geprüft.
+{0} already there or skipped.	{0} schon da oder übersprungen.
+Everything was copied.	Alles wurde kopiert.
+verified ({0}) ✓	geprüft ({0}) ✓
+skipped or already there	übersprungen oder schon da
+couldn't be copied	konnten nicht kopiert werden
+deleted from the destination	am Ziel gelöscht
+at {0} average	bei durchschnittlich {0}
+in total	insgesamt
+Couldn't be copied	Konnten nicht kopiert werden
+Close any programs using these files, then retry.	Schließen Sie alle Programme, die diese Dateien nutzen, und versuchen Sie es dann noch einmal.
+Retry {0}	{0} erneut versuchen
+Open destination	Ziel öffnen
+Save checksums…	Prüfsummen speichern…
+View log	Protokoll ansehen
+Windows will shut down in 60 seconds.	Windows fährt in 60 Sekunden herunter.
+Cancel shutdown	Herunterfahren abbrechen
+Saved {0}	{0} gespeichert
+Couldn't save the checksum file:\n\n{0}	Die Prüfsummendatei konnte nicht gespeichert werden:\n\n{0}
+Standard	Standard
+Verify copies	Kopien prüfen
+Keep going if a file can't be copied	Weitermachen, wenn eine Datei nicht kopiert werden kann
+KUDUCOPY	KUDUCOPY
+Start copying	Kopieren starten
+Make the destination folder an exact copy of the source folder. Files that are only in the destination are deleted.	Den Zielordner zu einer genauen Kopie des Quellordners machen. Dateien, die es nur am Ziel gibt, werden gelöscht.
+files and folders	Dateien und Ordner
+Compare two folders and see which files are only on one side, newer or different	Zwei Ordner vergleichen und sehen, welche Dateien nur auf einer Seite, neuer oder anders sind
+History	Verlauf
+Settings	Einstellungen
+Preview	Vorschau
+See what will be copied, replaced, skipped or deleted, before anything happens	Sehen, was kopiert, ersetzt, übersprungen oder gelöscht wird, bevor etwas passiert
+From	Von
+Add files	Dateien hinzufügen
+Choose files to copy	Dateien zum Kopieren wählen
+Add folder	Ordner hinzufügen
+Choose a folder to copy	Einen Ordner zum Kopieren wählen
+Drop files or folders here, or press	Dateien oder Ordner hierher ziehen, oder drücken Sie
+to paste files you copied in File Explorer	um Dateien einzufügen, die Sie im Datei-Explorer kopiert haben
+Choose where to copy to	Wählen, wohin kopiert wird
+Add this folder to favourites	Diesen Ordner zu den Favoriten hinzufügen
+To	Nach
+Options	Optionen
+If a file already exists	Wenn eine Datei schon vorhanden ist
+Ask me	Mich fragen
+Overwrite	Überschreiben
+Tries 3 times, then skips the file and lists it at the end so you can retry. When off, the job stops at the first problem.	Versucht es 3-mal, überspringt dann die Datei und listet sie am Ende auf, damit Sie es erneut versuchen können. Wenn aus, stoppt der Auftrag beim ersten Problem.
+When finished	Wenn fertig
+Robocopy options	Robocopy-Optionen
+Search all options…	Alle Optionen durchsuchen…
+Change	Änderung
+Files, folders and destination are chosen in Standard mode. Verify and When finished apply here too.	Dateien, Ordner und Ziel werden im Standardmodus gewählt. Prüfen und Wenn fertig gelten auch hier.
+Robocopy command	Robocopy-Befehl
+Extra options	Zusätzliche Optionen
+Anything typed here is added to the command as it is, e.g. /XA:H /MAXAGE:30	Was Sie hier eintippen, wird unverändert an den Befehl angehängt, z. B. /XA:H /MAXAGE:30
+Job files	Auftragsdateien
+Load .rcj…	.rcj laden…
+Save as .rcj…	Als .rcj speichern…
+Robocopy job files can also be run from a script or Task Scheduler: robocopy /JOB:file	Robocopy-Auftragsdateien lassen sich auch aus einem Skript oder der Aufgabenplanung ausführen: robocopy /JOB:datei
+Reset to the default options	Auf die Standardoptionen zurücksetzen
+{0} on · {1}	{0} an · {1}
+{0} options available	{0} Optionen verfügbar
+Robocopy {0} · {1} options available on this PC	Robocopy {0} · {1} Optionen auf diesem PC verfügbar
+Search	Suchen
+Options matching "{0}"	Optionen passend zu „{0}“
+No options match.	Keine Option passt.
+How files and folders are copied	Wie Dateien und Ordner kopiert werden
+Which files are copied	Welche Dateien kopiert werden
+What happens when a file can't be copied	Was passiert, wenn eine Datei nicht kopiert werden kann
+Threads and bandwidth	Threads und Bandbreite
+Robocopy's own log file	Robocopys eigene Protokolldatei
+Keep copying as things change	Weiterkopieren, während sich etwas ändert
+Default: {0}	Standard: {0}
+none	keine
+Needs admin	Braucht Admin
+Deletes files	Löscht Dateien
+Empty uses {0}	Leer bedeutet {0}
+Robocopy's default	Standard von Robocopy
+Advanced mode · every option maps to a Robocopy switch	Erweiterter Modus · jede Option entspricht einem Robocopy-Schalter
+Standard mode · switch to Advanced for every Robocopy option	Standardmodus · für jede Robocopy-Option auf Erweitert wechseln
+On. After copying, KUDUCOPY reads every file again and compares {0} checksums. Slower, but proves each copy is identical.	An. Nach dem Kopieren liest KUDUCOPY jede Datei noch einmal und vergleicht {0}-Prüfsummen. Langsamer, beweist aber, dass jede Kopie identisch ist.
+Off. When on, KUDUCOPY compares checksums after copying. Slower, but proves each copy is identical.	Aus. Wenn an, vergleicht KUDUCOPY nach dem Kopieren Prüfsummen. Langsamer, beweist aber, dass jede Kopie identisch ist.
+Mirror replaces changed files and DELETES files that are only in the destination folder. You'll see a preview first.	Spiegeln ersetzt geänderte Dateien und LÖSCHT Dateien, die es nur im Zielordner gibt. Sie sehen zuerst eine Vorschau.
+Nothing to paste. Copy or cut files in File Explorer first.	Nichts zum Einfügen. Kopieren oder ausschneiden Sie zuerst Dateien im Datei-Explorer.
+Added {0} from the clipboard (cut, so Move is selected).	{0} aus der Zwischenablage hinzugefügt (ausgeschnitten, daher ist Verschieben gewählt).
+Added {0} from the clipboard.	{0} aus der Zwischenablage hinzugefügt.
+Remove from the list	Aus der Liste entfernen
+Counting…	Wird gezählt…
+· counting…	· wird gezählt…
+Copy to {0}. Right-click to remove.	Nach {0} kopieren. Rechtsklick zum Entfernen.
+Remove from favourites	Aus den Favoriten entfernen
+Choose an existing folder first, then add it to favourites.	Wählen Sie zuerst einen vorhandenen Ordner und fügen Sie ihn dann zu den Favoriten hinzu.
+{0} added to favourites.	{0} zu den Favoriten hinzugefügt.
+Network folder	Netzwerkordner
+Free space can't be checked in advance for network folders.	Bei Netzwerkordnern lässt sich der freie Platz nicht vorher prüfen.
+Local Disk	Lokaler Datenträger
+{0} free of {1}	{0} frei von {1}
+After copying: about {0} free. Enough space ✓	Nach dem Kopieren: etwa {0} frei. Genug Platz ✓
+Not enough space: about {0} more is needed.	Nicht genug Platz: Es werden etwa {0} mehr gebraucht.
+Ready · uses Windows' built-in Robocopy{0}	Bereit · nutzt das eingebaute Robocopy von Windows{0}
+Robocopy wasn't found on this PC. It's part of Windows; check {0}	Robocopy wurde auf diesem PC nicht gefunden. Es gehört zu Windows; prüfen Sie {0}
+One command per source ({0} in total). 	Ein Befehl pro Quelle (insgesamt {0}).
+{0}Grey options are added by KUDUCOPY to show progress. Options this PC's Robocopy doesn't support are hidden.	{0}Graue Optionen fügt KUDUCOPY hinzu, um den Fortschritt zu zeigen. Optionen, die das Robocopy dieses PCs nicht kennt, sind ausgeblendet.
+Robocopy command copied. Paste it into a terminal to run the same copy without KUDUCOPY.	Robocopy-Befehl kopiert. Fügen Sie ihn in ein Terminal ein, um dieselbe Kopie ohne KUDUCOPY auszuführen.
+Save a Robocopy job file	Eine Robocopy-Auftragsdatei speichern
+KUDUCOPY job.rcj	KUDUCOPY job.rcj
+Robocopy job	Robocopy-Auftrag
+Add a folder to copy and choose a destination first. A job file contains them.	Fügen Sie zuerst einen Ordner zum Kopieren hinzu und wählen Sie ein Ziel. Eine Auftragsdatei enthält beides.
+Robocopy didn't create the job file.	Robocopy hat die Auftragsdatei nicht angelegt.
+Couldn't save the job file:\n\n{0}	Die Auftragsdatei konnte nicht gespeichert werden:\n\n{0}
+Load a Robocopy job file	Eine Robocopy-Auftragsdatei laden
+Loaded {0} · {1} options	{0} geladen · {1} Optionen
+Couldn't read the job file:\n\n{0}	Die Auftragsdatei konnte nicht gelesen werden:\n\n{0}
+Add files or folders to {0}	Dateien oder Ordner zu {0} hinzufügen
+Drag them in, use Add files / Add folder, or paste with Ctrl+V.	Ziehen Sie sie hinein, nutzen Sie Dateien hinzufügen / Ordner hinzufügen, oder fügen Sie mit Strg+V ein.
+ and {0} more	und {0} weitere
+Mirror {0} to {1}	{0} nach {1} spiegeln
+The destination folder becomes an exact copy. Files only there are deleted. You'll see a preview first.	Der Zielordner wird eine genaue Kopie. Dateien, die es nur dort gibt, werden gelöscht. Sie sehen zuerst eine Vorschau.
+{0} {1} ({2}) to {3}	{0} {1} ({2}) nach {3}
+Another job is copying to {0}; this one will wait its turn.	Ein anderer Auftrag kopiert nach {0}; dieser wartet, bis er dran ist.
+Advanced mode · {0}	Erweiterter Modus · {0}
+verify on ({0})	Prüfen an ({0})
+Preview mirror…	Spiegeln-Vorschau…
+Start moving	Verschieben starten
+Started: {0} to {1}. You can add another job now.	Gestartet: {0} nach {1}. Sie können jetzt einen weiteren Auftrag hinzufügen.
+Add some files or folders to copy first. Drag them in, use Add files / Add folder, or paste with Ctrl+V.	Fügen Sie zuerst Dateien oder Ordner zum Kopieren hinzu. Ziehen Sie sie hinein, nutzen Sie Dateien hinzufügen / Ordner hinzufügen, oder fügen Sie mit Strg+V ein.
+Choose where to copy to.	Wählen Sie, wohin kopiert wird.
+Mirror works with folders. Remove the files from the list, or choose Copy.	Spiegeln funktioniert mit Ordnern. Entfernen Sie die Dateien aus der Liste, oder wählen Sie Kopieren.
+Fix these options first:\n\n{0}	Korrigieren Sie zuerst diese Optionen:\n\n{0}
+/COPY:O or U	/COPY:O or U
+{0} needs administrator rights.\n\nRestart KUDUCOPY as administrator and start this job?	{0} braucht Administratorrechte.\n\nKUDUCOPY als Administrator neu starten und diesen Auftrag beginnen?
+{0} need administrator rights.\n\nRestart KUDUCOPY as administrator and start this job?	{0} brauchen Administratorrechte.\n\nKUDUCOPY als Administrator neu starten und diesen Auftrag beginnen?
+{0} will DELETE files and folders in {1} that aren't in the source.\n\nUse Preview to see which ones. Start anyway?	{0} LÖSCHT Dateien und Ordner in {1}, die es in der Quelle nicht gibt.\n\nMit Vorschau sehen Sie, welche. Trotzdem starten?
+Restart as administrator was cancelled.	Der Neustart als Administrator wurde abgebrochen.
+Couldn't restart as administrator:\n\n{0}	Konnte nicht als Administrator neu starten:\n\n{0}
+KUDUCOPY {0} is available. Open Settings → About to download it.	KUDUCOPY {0} ist verfügbar. Öffnen Sie Einstellungen → Info, um es herunterzuladen.
+History · KUDUCOPY	Verlauf · KUDUCOPY
+Search…	Suchen…
+When	Wann
+Result	Ergebnis
+No jobs yet. Every finished job is saved here.	Noch keine Aufträge. Jeder fertige Auftrag wird hier gespeichert.
+{0} · kept on this computer only	{0} · nur auf diesem Computer aufbewahrt
+{0} · {1} of {2} moved	{0} · {1} von {2} verschoben
+{0} · {1} of {2} copied	{0} · {1} von {2} kopiert
+and {0} more	und {0} weitere
+Run this job again	Diesen Auftrag noch einmal ausführen
+View Robocopy log	Robocopy-Protokoll ansehen
+Delete	Löschen
+Remove this job from History? The copied files aren't touched.	Diesen Auftrag aus dem Verlauf entfernen? Die kopierten Dateien bleiben unberührt.
+Favourites · KUDUCOPY	Favoriten · KUDUCOPY
+Favourite folders	Lieblingsordner
+One click to copy there from the main window, and listed under "Copy to…" and "Move to…" when you right-click files in File Explorer.	Ein Klick genügt, um vom Hauptfenster dorthin zu kopieren, und sie stehen unter „Kopieren nach…“ und „Verschieben nach…“, wenn Sie im Datei-Explorer mit der rechten Maustaste auf Dateien klicken.
+Add folder…	Ordner hinzufügen…
+Choose a favourite folder	Einen Lieblingsordner wählen
+Move up	Nach oben
+Move down	Nach unten
+Remove	Entfernen
+No favourites yet. Add the folders you copy to most often.	Noch keine Favoriten. Fügen Sie die Ordner hinzu, in die Sie am häufigsten kopieren.
+Settings · KUDUCOPY	Einstellungen · KUDUCOPY
+Appearance	Aussehen
+Same as Windows	Wie Windows
+Language	Sprache
+File Explorer	Datei-Explorer
+Add "Paste with KUDUCOPY", "Copy to…" and "Move to…" to the right-click menu	„Mit KUDUCOPY einfügen“, „Kopieren nach…“ und „Verschieben nach…“ zum Rechtsklickmenü hinzufügen
+For your Windows account only, no administrator rights needed. On Windows 11 they're under "Show more options".	Nur für Ihr Windows-Konto, ohne Administratorrechte. Unter Windows 11 stehen sie unter „Weitere Optionen anzeigen“.
+When files already exist, KUDUCOPY asks you.	Wenn Dateien schon vorhanden sind, fragt KUDUCOPY Sie.
+When files already exist: {0} (remembered).	Wenn Dateien schon vorhanden sind: {0} (gemerkt).
+Ask me again	Wieder fragen
+Copy history and logs are saved on this computer only, in {0}	Kopierverlauf und Protokolle werden nur auf diesem Computer gespeichert, in {0}
+Open the History folder	Den Verlaufsordner öffnen
+Updates	Updates
+Check for a new KUDUCOPY version when it starts	Beim Start nach einer neuen KUDUCOPY-Version suchen
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	Fragt GitHub nur nach der neuesten Versionsnummer. Ohne Nachfrage wird nichts heruntergeladen.
+About KUDUCOPY	Über KUDUCOPY
+replace if newer	ersetzen, wenn neuer
+keep both	beide behalten
+Version {0} · Fast, reliable file copying	Version {0} · Schnelles, zuverlässiges Kopieren von Dateien
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	Lizenz
+MIT · free and open source	MIT · frei und quelloffen
+View	Ansehen
+Source code	Quellcode
+Copy engine	Kopier-Engine
+Robocopy (built into Windows)	Robocopy (in Windows eingebaut)
+Robocopy {0} (built into Windows)	Robocopy {0} (in Windows eingebaut)
+Third-party	Drittanbieter
+Third-party notices	Hinweise zu Drittanbietern
+KUDUCOPY runs Robocopy, which is part of Windows, and doesn't include or change it. KUDUCOPY is not affiliated with, sponsored or endorsed by Microsoft. Windows and Robocopy are names of Microsoft.	KUDUCOPY nutzt Robocopy, das zu Windows gehört, und enthält oder verändert es nicht. KUDUCOPY steht in keiner Verbindung zu Microsoft und wird von Microsoft weder gefördert noch empfohlen. Windows und Robocopy sind Namen von Microsoft.
+Check for updates	Nach Updates suchen
+Couldn't find any published version yet.	Es wurde noch keine veröffentlichte Version gefunden.
+KUDUCOPY {0} is available. Open the download page?	KUDUCOPY {0} ist verfügbar. Die Download-Seite öffnen?
+You have the latest version.	Sie haben die neueste Version.
+Couldn't check for updates. Check your internet connection and try again.	Konnte nicht nach Updates suchen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.
+Preview · KUDUCOPY	Vorschau · KUDUCOPY
+Listing what would be copied…	Es wird aufgelistet, was kopiert würde…
+Robocopy is checking the files in list-only mode. Nothing is copied.	Robocopy prüft die Dateien im Nur-Auflisten-Modus. Es wird nichts kopiert.
+The preview couldn't be made	Die Vorschau konnte nicht erstellt werden
+You'll be asked	Sie werden gefragt
+Deleted from {0}	Aus {0} gelöscht
+Preview: {0} {1} to {2}	Vorschau: {0} {1} nach {2}
+move	verschieben
+mirror	spiegeln
+copy	kopieren
+Nothing has been copied yet. This is what Start would do with your Advanced options.	Es wurde noch nichts kopiert. Das würde Starten mit Ihren erweiterten Optionen tun.
+Nothing has been copied yet. This is what Start would do.	Es wurde noch nichts kopiert. Das würde Starten tun.
+new files	neue Dateien
+will be replaced	werden ersetzt
+kept as new copies	als neue Kopien behalten
+already there (you'll be asked)	schon da (Sie werden gefragt)
+DELETED from the destination	am Ziel GELÖSCHT
+{0} in {1} will be DELETED by Mirror, because they aren't in the source.	{0} in {1} werden vom Spiegeln GELÖSCHT, weil es sie in der Quelle nicht gibt.
+{0} in {1} will be DELETED because /MIR or /PURGE is on. They aren't in the source.	{0} in {1} werden GELÖSCHT, weil /MIR oder /PURGE an ist. Es gibt sie in der Quelle nicht.
+Moving: the originals are removed after they're copied and verified.	Verschieben: Die Originale werden entfernt, nachdem sie kopiert und geprüft wurden.
+Moving: the originals are removed after they're copied.	Verschieben: Die Originale werden entfernt, nachdem sie kopiert wurden.
+What happens	Was passiert
+Why	Warum
+Nothing to copy: the sources are empty, or everything was left out by your options.	Nichts zu kopieren: Die Quellen sind leer, oder Ihre Optionen haben alles ausgelassen.
+Start {0}	{0} starten
+Nothing to do: the destination is already up to date.	Nichts zu tun: Das Ziel ist schon auf dem neuesten Stand.
+Writes up to {0}. {1} has {2} free, so there's enough space ✓	Schreibt bis zu {0}. {1} hat {2} frei, also ist genug Platz da ✓
+Not enough space: this writes up to {0}, but {1} only has {2} free.	Nicht genug Platz: Es werden bis zu {0} geschrieben, aber {1} hat nur {2} frei.
+{0} in {1} will be DELETED. Start anyway?	{0} in {1} werden GELÖSCHT. Trotzdem starten?
+{0} ran into a problem it couldn't get past, and has to close.	{0} ist auf ein Problem gestoßen, das es nicht lösen konnte, und muss sich schließen.
+{0} file	{0} Datei
+{0} files	{0} Dateien
+{0} item	{0} Element
+{0} items	{0} Elemente
+{0} failed file	{0} fehlgeschlagene Datei
+{0} failed files	{0} fehlgeschlagene Dateien
+{0} option	{0} Option
+{0} options	{0} Optionen
+{0} job	{0} Auftrag
+{0} jobs	{0} Aufträge

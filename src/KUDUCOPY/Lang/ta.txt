@@ -1,0 +1,598 @@
+There's nothing to paste. Copy (Ctrl+C) or cut (Ctrl+X) files in File Explorer first.	ஒட்ட எதுவுமில்லை. முதலில் File Explorer-இல் கோப்புகளை நகலெடுக்கவும் (Ctrl+C) அல்லது வெட்டவும் (Ctrl+X).
+That destination can't be used:\n\n{0}	அந்த இலக்கிடத்தைப் பயன்படுத்த முடியாது:\n\n{0}
+Something went wrong:\n\n{0}	ஏதோ தவறு நடந்துவிட்டது:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	ஒரு வினாடிக்கும் குறைவு
+{0} h {1} min	{0} ம {1} நிமி
+{0} min {1} s	{0} நிமி {1} வி
+KUDUCOPY checksums {0}	KUDUCOPY checksums {0}
+Created by KUDUCOPY on	Created by KUDUCOPY on
+"{0}" can't be found.	"{0}" கிடைக்கவில்லை.
+Choose two separate folders: one of them is inside the other.	இரண்டு தனித்தனிக் கோப்புறைகளைத் தேர்ந்தெடுக்கவும்: ஒன்று மற்றொன்றுக்குள் உள்ளது.
+Only on the left	இடப்புறம் மட்டும்
+Only on the right	வலப்புறம் மட்டும்
+Left is newer	இடப்புறம் புதியது
+Right is newer	வலப்புறம் புதியது
+Different	வேறுபட்டது
+Same	ஒரே மாதிரி
+Left:\t{0}	Left:\t{0}
+Right:\t{0}	Right:\t{0}
+Compared:\t{0}	Compared:\t{0}
+size, date and contents	அளவு, தேதி, உள்ளடக்கம்
+size and date	அளவும் தேதியும்
+State\tFile\tLeft size\tLeft modified\tRight size\tRight modified	State\tFile\tLeft size\tLeft modified\tRight size\tRight modified
+Couldn't read\t{0}	Couldn't read\t{0}
+Starting…	தொடங்குகிறது…
+Paused	இடைநிறுத்தப்பட்டது
+Robocopy wasn't found in {0}.	{0}-இல் Robocopy கிடைக்கவில்லை.
+KUDUCOPY {0} · {1} {2} → {3} · started {4}	KUDUCOPY {0} · {1} {2} → {3} · started {4}
+Cancelled	ரத்துசெய்யப்பட்டது
+Finished {0}: {1} · {2} copied, {3} failed, {4} skipped. {5}	Finished {0}: {1} · {2} copied, {3} failed, {4} skipped. {5}
+{0} files are only in the destination and will be deleted.	{0} கோப்புகள் இலக்கிடத்தில் மட்டுமே உள்ளன, அவை நீக்கப்படும்.
+Found {0} files ({1}).	{0} கோப்புகள் கிடைத்தன ({1}).
+Existing files: {0}	ஏற்கனவே உள்ள கோப்புகள்: {0}
+Mirror replaces changed files	பிரதிபலிப்பு மாறிய கோப்புகளை மாற்றும்
+Advanced options decide	மேம்பட்ட விருப்பங்கள் முடிவு செய்யும்
+Listing: robocopy {0}	Listing: robocopy {0}
+Robocopy couldn't read "{0}" (exit code {1}). See the log for details.	Robocopy-ஆல் "{0}"-ஐப் படிக்க முடியவில்லை (வெளியேறும் குறியீடு {1}). விவரங்களுக்குப் பதிவைப் பார்க்கவும்.
+Copying: robocopy {0}	Copying: robocopy {0}
+Skipped by you	நீங்கள் தவிர்த்தது
+Robocopy stopped with exit code {0} while copying "{1}".	"{1}"-ஐ நகலெடுக்கும்போது Robocopy வெளியேறும் குறியீடு {0} உடன் நின்றது.
+· retrying	· மீண்டும் முயற்சிக்கிறது
+Stopped at the first error, because "Keep going if a file can't be copied" is off.	"ஒரு கோப்பை நகலெடுக்க முடியாவிட்டாலும் தொடர்" அணைக்கப்பட்டுள்ளதால் முதல் பிழையிலேயே நிறுத்தப்பட்டது.
+{0}.log	{0}.log
+Couldn't write the log file {0}: {1}	பதிவுக் கோப்பு {0}-ஐ எழுத முடியவில்லை: {1}
+Couldn't read output line: {0}	வெளியீட்டு வரியைப் படிக்க முடியவில்லை: {0}
+Copying ({0}): {1} → {2}	நகலெடுக்கிறது ({0}): {1} → {2}
+Failed: {0}: {1}	தோல்வி: {0}: {1}
+Access is denied	அணுகல் மறுக்கப்பட்டது
+Not copied: the job stopped early	நகலெடுக்கப்படவில்லை: பணி முன்கூட்டியே நின்றது
+Not copied	நகலெடுக்கப்படவில்லை
+Copied, but the original couldn't be removed	நகலெடுக்கப்பட்டது, ஆனால் மூலத்தை அகற்ற முடியவில்லை
+The copy doesn't match the original ({0} differs)	நகல் மூலத்துடன் பொருந்தவில்லை ({0} வேறுபடுகிறது)
+Couldn't verify: {0}	சரிபார்க்க முடியவில்லை: {0}
+Copied, but the original couldn't be removed: {0}	நகலெடுக்கப்பட்டது, ஆனால் மூலத்தை அகற்ற முடியவில்லை: {0}
+The drive {0} isn't ready. Is it plugged in?	இயக்ககம் {0} தயாராக இல்லை. அது இணைக்கப்பட்டுள்ளதா?
+Not enough space on {0}: this needs {1}, but only {2} is free.	{0}-இல் போதுமான இடம் இல்லை: இதற்கு {1} தேவை, ஆனால் {2} மட்டுமே காலியாக உள்ளது.
+1 file couldn't be copied.	1 கோப்பை நகலெடுக்க முடியவில்லை.
+{0} files couldn't be copied.	{0} கோப்புகளை நகலெடுக்க முடியவில்லை.
+Nothing to copy: every file was already there.	நகலெடுக்க எதுவுமில்லை: ஒவ்வொரு கோப்பும் ஏற்கனவே அங்கே இருந்தது.
+Nothing to copy.	நகலெடுக்க எதுவுமில்லை.
+Done	முடிந்தது
+Finding files…	கோப்புகள் தேடப்படுகின்றன…
+Waiting for another job on {0} to finish…	{0}-இல் மற்றொரு பணி முடியக் காத்திருக்கிறது…
+{0} files you chose to keep or replace…	நீங்கள் வைத்திருக்க அல்லது மாற்றத் தேர்ந்தெடுத்த {0} கோப்புகள்…
+Verifying copies ({0})…	நகல்கள் சரிபார்க்கப்படுகின்றன ({0})…
+Removing the originals…	மூலங்கள் அகற்றப்படுகின்றன…
+user	user
+KUDUCOPY hub	KUDUCOPY hub
+Move	நகர்த்து
+Mirror	பிரதிபலி
+Copy	நகலெடு
+Moving	நகர்த்துகிறது
+Mirroring	பிரதிபலிக்கிறது
+Copying	நகலெடுக்கிறது
+Moved	நகர்த்தப்பட்டது
+Mirrored	பிரதிபலிக்கப்பட்டது
+Copied	நகலெடுக்கப்பட்டது
+{0} and {1}	{0} மற்றும் {1}
+{0}, {1} and {2} more	{0}, {1} மற்றும் இன்னும் {2}
+Drive {0}	இயக்ககம் {0}
+Add some files or folders to copy first.	முதலில் நகலெடுக்க வேண்டிய கோப்புகளையோ கோப்புறைகளையோ சேர்க்கவும்.
+Choose where to copy them to.	அவற்றை எங்கே நகலெடுப்பது என்று தேர்ந்தெடுக்கவும்.
+Can't copy "{0}" into itself. Choose a destination outside that folder.	"{0}"-ஐ அதற்குள்ளேயே நகலெடுக்க முடியாது. அந்தக் கோப்புறைக்கு வெளியே ஒரு இலக்கிடத்தைத் தேர்ந்தெடுக்கவும்.
+Mirror works with folders. "{0}" is a file: use Copy for files.	பிரதிபலிப்பு கோப்புறைகளுடன் மட்டுமே இயங்கும். "{0}" ஒரு கோப்பு: கோப்புகளுக்கு நகலெடு என்பதைப் பயன்படுத்தவும்.
+"{0}" is already in {1}. Choose a different destination.	"{0}" ஏற்கனவே {1}-இல் உள்ளது. வேறு இலக்கிடத்தைத் தேர்ந்தெடுக்கவும்.
+"{0}" can't be found. It may have been moved or deleted.	"{0}" கிடைக்கவில்லை. அது நகர்த்தப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம்.
+robocopy {0}	robocopy {0}
+/s /t 60 /c "KUDUCOPY finished copying. Windows will shut down in 60 seconds."	/s /t 60 /c "KUDUCOPY finished copying. Windows will shut down in 60 seconds."
+New	புதியது
+Only in the destination	இலக்கிடத்தில் மட்டும்
+Already there, identical	ஏற்கனவே உள்ளது, ஒரே மாதிரி
+Yours is newer	உங்களுடையது புதியது
+The one there is newer	அங்குள்ளது புதியது
+Same date, different size	ஒரே தேதி, வேறு அளவு
+Files to include / skip	சேர்க்க / தவிர்க்க வேண்டிய கோப்புகள்
+Retry & errors	மீண்டும் முயற்சியும் பிழைகளும்
+Speed & threads	வேகமும் இழைகளும்
+Logging	பதிவு
+Monitor & schedule	கண்காணிப்பும் திட்டமிடலும்
+D data, A attributes, T timestamps, S security (permissions), O owner, U auditing, X skip alternate data streams	D தரவு, A பண்புகள், T நேர முத்திரைகள், S பாதுகாப்பு (அனுமதிகள்), O உரிமையாளர், U தணிக்கை, X மாற்றுத் தரவு ஓடைகளைத் தவிர்
+D data, A attributes, T timestamps, E extended attributes, X skip alternate data streams	D தரவு, A பண்புகள், T நேர முத்திரைகள், E நீட்டிக்கப்பட்ட பண்புகள், X மாற்றுத் தரவு ஓடைகளைத் தவிர்
+R read-only, A archive, S system, H hidden, C compressed, N not indexed, E encrypted, T temporary, O offline	R படிக்க மட்டும், A காப்பகம், S கணினி, H மறைக்கப்பட்டது, C சுருக்கப்பட்டது, N அட்டவணைப்படுத்தப்படாதது, E மறையாக்கப்பட்டது, T தற்காலிகம், O ஆஃப்லைன்
+Copy subfolders, but not empty ones	துணைக் கோப்புறைகளை நகலெடு, காலியானவை தவிர
+Copy subfolders, including empty ones	துணைக் கோப்புறைகளை நகலெடு, காலியானவை உட்பட
+Only copy the top n levels of folders	மேலுள்ள n நிலைக் கோப்புறைகளை மட்டும் நகலெடு
+Restartable mode: a broken copy continues where it stopped (slower for small files)	மீண்டும் தொடரக்கூடிய முறை: இடையில் நின்ற நகல் நின்ற இடத்திலிருந்து தொடரும் (சிறிய கோப்புகளுக்கு மெதுவானது)
+Backup mode: copy files even without permission to read them	காப்புப்பிரதி முறை: படிக்க அனுமதி இல்லாவிட்டாலும் கோப்புகளை நகலெடு
+Restartable mode, switching to backup mode when access is denied	மீண்டும் தொடரக்கூடிய முறை, அணுகல் மறுக்கப்பட்டால் காப்புப்பிரதி முறைக்கு மாறும்
+Unbuffered copy. Faster for very large files	இடையகமில்லாத நகல். மிகப் பெரிய கோப்புகளுக்கு வேகமானது
+Copy encrypted files in their encrypted form	மறையாக்கப்பட்ட கோப்புகளை மறையாக்கிய வடிவிலேயே நகலெடு
+What to copy for files	கோப்புகளுக்கு எதை நகலெடுப்பது
+What to copy for folders	கோப்புறைகளுக்கு எதை நகலெடுப்பது
+Copy files with security (same as /COPY:DATS)	பாதுகாப்புடன் கோப்புகளை நகலெடு (/COPY:DATS போலவே)
+Copy all file information (same as /COPY:DATSOU)	அனைத்துக் கோப்புத் தகவல்களையும் நகலெடு (/COPY:DATSOU போலவே)
+Copy no file information (use with /PURGE)	கோப்புத் தகவல் எதையும் நகலெடுக்காதே (/PURGE உடன் பயன்படுத்தவும்)
+Fix security on all files, even skipped ones	தவிர்த்தவை உட்பட எல்லாக் கோப்புகளிலும் பாதுகாப்பைச் சரிசெய்
+Fix timestamps on all files, even skipped ones	தவிர்த்தவை உட்பட எல்லாக் கோப்புகளிலும் நேர முத்திரைகளைச் சரிசெய்
+Copy no folder information	கோப்புறைத் தகவல் எதையும் நகலெடுக்காதே
+Copy files without Windows copy offload	Windows நகல் இறக்கம் இல்லாமல் கோப்புகளை நகலெடு
+Compress data while it travels over the network	நெட்வொர்க் வழியாகச் செல்லும்போது தரவைச் சுருக்கு
+Keep sparse files sparse	sparse கோப்புகளை sparse ஆகவே வை
+Don't use block cloning (ReFS / Dev Drive)	block cloning பயன்படுத்தாதே (ReFS / Dev Drive)
+Copy symbolic links as links, not the files they point to	குறியீட்டு இணைப்புகளை இணைப்புகளாகவே நகலெடு, அவை சுட்டும் கோப்புகளை அல்ல
+Copy junctions as junctions, not the folders they point to	சந்திப்புகளைச் சந்திப்புகளாகவே நகலெடு, அவை சுட்டும் கோப்புறைகளை அல்ல
+Create the folder tree and empty (zero-length) files only	கோப்புறை அமைப்பையும் காலியான (நீளம் பூஜ்யம்) கோப்புகளையும் மட்டும் உருவாக்கு
+Create destination files with 8.3 FAT names only	இலக்குக் கோப்புகளை 8.3 FAT பெயர்களுடன் மட்டும் உருவாக்கு
+Turn off support for very long paths (over 256 characters)	மிக நீண்ட பாதைகளுக்கான ஆதரவை (256 எழுத்துகளுக்கு மேல்) அணை
+Add these attributes to copied files	நகலெடுத்த கோப்புகளுக்கு இந்தப் பண்புகளைச் சேர்
+Remove these attributes from copied files	நகலெடுத்த கோப்புகளிலிருந்து இந்தப் பண்புகளை அகற்று
+Delete files and folders in the destination that aren't in the source	மூலத்தில் இல்லாத, இலக்கிடத்திலுள்ள கோப்புகளையும் கோப்புறைகளையும் நீக்கு
+Purge DELETES files and folders in the destination that aren't in the source.	சுத்திகரிப்பு, மூலத்தில் இல்லாத இலக்கிடத்துக் கோப்புகளையும் கோப்புறைகளையும் நீக்கும்.
+Mirror a folder: copy everything and DELETE extra files in the destination	ஒரு கோப்புறையைப் பிரதிபலி: அனைத்தையும் நகலெடுத்து இலக்கிடத்திலுள்ள கூடுதல் கோப்புகளை நீக்கு
+Mirror DELETES files and folders in the destination that aren't in the source.	பிரதிபலிப்பு, மூலத்தில் இல்லாத இலக்கிடத்துக் கோப்புகளையும் கோப்புறைகளையும் நீக்கும்.
+Skip files matching these names, paths or wildcards (e.g. *.tmp)	இந்தப் பெயர்கள், பாதைகள் அல்லது வைல்டுகார்டுகளுக்குப் பொருந்தும் கோப்புகளைத் தவிர் (எ.கா. *.tmp)
+Skip folders matching these names or paths	இந்தப் பெயர்கள் அல்லது பாதைகளுக்குப் பொருந்தும் கோப்புறைகளைத் தவிர்
+Only copy files with the Archive attribute set	காப்பகப் பண்பு அமைக்கப்பட்ட கோப்புகளை மட்டும் நகலெடு
+Only copy files with the Archive attribute, and reset it	காப்பகப் பண்புள்ள கோப்புகளை மட்டும் நகலெடுத்து அதை மீட்டமை
+Only include files with any of these attributes	இந்தப் பண்புகளில் ஏதாவது ஒன்றுள்ள கோப்புகளை மட்டும் சேர்
+Skip files with any of these attributes	இந்தப் பண்புகளில் ஏதாவது ஒன்றுள்ள கோப்புகளைத் தவிர்
+Skip changed files (same time, different size)	மாறிய கோப்புகளைத் தவிர் (ஒரே நேரம், வேறு அளவு)
+Skip files that are newer in the source	மூலத்தில் புதியதாக உள்ள கோப்புகளைத் தவிர்
+Skip files that are older in the source	மூலத்தில் பழையதாக உள்ள கோப்புகளைத் தவிர்
+Skip extra files and folders (only in the destination). Keeps /PURGE from deleting them	கூடுதல் கோப்புகளையும் கோப்புறைகளையும் (இலக்கிடத்தில் மட்டும் உள்ளவை) தவிர். /PURGE அவற்றை நீக்குவதைத் தடுக்கும்
+Skip lonely files and folders (only in the source)	தனித்த கோப்புகளையும் கோப்புறைகளையும் (மூலத்தில் மட்டும் உள்ளவை) தவிர்
+Include modified files (different change time)	மாற்றப்பட்ட கோப்புகளைச் சேர் (வேறு மாற்ற நேரம்)
+Include same files (copy even if identical)	ஒரே மாதிரியான கோப்புகளைச் சேர் (ஒன்றாக இருந்தாலும் நகலெடு)
+Include tweaked files (same size and time, different attributes)	சிறிது மாற்றப்பட்ட கோப்புகளைச் சேர் (ஒரே அளவு, நேரம், வேறு பண்புகள்)
+Skip files bigger than n bytes	n பைட்டுகளுக்கு மேல் பெரிய கோப்புகளைத் தவிர்
+Skip files smaller than n bytes	n பைட்டுகளுக்குக் குறைவான கோப்புகளைத் தவிர்
+Skip files older than n days (or a date as YYYYMMDD)	n நாட்களுக்கு மேல் பழைய கோப்புகளைத் தவிர் (அல்லது YYYYMMDD வடிவில் தேதி)
+Skip files newer than n days (or a date as YYYYMMDD)	n நாட்களுக்குள் புதிய கோப்புகளைத் தவிர் (அல்லது YYYYMMDD வடிவில் தேதி)
+Skip files not used since n days (or a date as YYYYMMDD)	n நாட்களாகப் பயன்படுத்தப்படாத கோப்புகளைத் தவிர் (அல்லது YYYYMMDD வடிவில் தேதி)
+Skip files used since n days (or a date as YYYYMMDD)	n நாட்களுக்குள் பயன்படுத்தப்பட்ட கோப்புகளைத் தவிர் (அல்லது YYYYMMDD வடிவில் தேதி)
+Skip junction points and symbolic links	சந்திப்புப் புள்ளிகளையும் குறியீட்டு இணைப்புகளையும் தவிர்
+Skip symbolic links to folders and junctions	கோப்புறைகளுக்கான குறியீட்டு இணைப்புகளையும் சந்திப்புகளையும் தவிர்
+Skip symbolic links to files	கோப்புகளுக்கான குறியீட்டு இணைப்புகளைத் தவிர்
+Assume FAT file times (2-second precision). Useful for NAS and USB drives	FAT கோப்பு நேரங்களாகக் கருது (2 வினாடி துல்லியம்). NAS மற்றும் USB இயக்ககங்களுக்குப் பயனுள்ளது
+Allow for 1-hour daylight saving time differences	பகல் சேமிப்பு நேரத்தால் ஏற்படும் 1 மணி நேர வேறுபாடுகளை அனுமதி
+Retries when a file can't be copied	ஒரு கோப்பை நகலெடுக்க முடியாதபோது மீண்டும் முயற்சிகள்
+Seconds to wait between retries	மீண்டும் முயற்சிகளுக்கு இடையே காத்திருக்கும் வினாடிகள்
+Save the /R and /W values as Robocopy's defaults in the registry	/R மற்றும் /W மதிப்புகளை Robocopy-இன் இயல்புகளாக registry-இல் சேமி
+Wait for network share names to be defined (retry error 67)	நெட்வொர்க் பகிர்வுப் பெயர்கள் வரையறுக்கப்படும் வரை காத்திரு (பிழை 67-ஐ மீண்டும் முயற்சி)
+Low free space mode: pause when the destination is nearly full	குறைந்த காலியிட முறை: இலக்கிடம் கிட்டத்தட்ட நிரம்பினால் இடைநிறுத்து
+Copy with this many threads at once (1 to 128). Much faster for many small files	ஒரே நேரத்தில் இத்தனை இழைகளுடன் நகலெடு (1 முதல் 128). பல சிறிய கோப்புகளுக்கு மிக வேகமானது
+Wait this many milliseconds between packets, to leave bandwidth for others	மற்றவர்களுக்கு அலைவரிசை விட, பொதிகளுக்கு இடையே இத்தனை மில்லிவினாடிகள் காத்திரு
+Largest read/write size per copy cycle (e.g. 1m)	ஒவ்வொரு நகல் சுழற்சிக்கும் அதிகபட்சப் படிப்பு/எழுத்து அளவு (எ.கா. 1m)
+Limit the copy speed (e.g. 50m = 50 MB per second)	நகல் வேகத்தைக் கட்டுப்படுத்து (எ.கா. 50m = வினாடிக்கு 50 MB)
+Only throttle files bigger than this (e.g. 100m)	இதைவிடப் பெரிய கோப்புகளை மட்டும் மெதுவாக்கு (எ.கா. 100m)
+Write the log to this file (replaces it)	பதிவை இந்தக் கோப்பில் எழுது (அதை மாற்றும்)
+Add the log to the end of this file	பதிவை இந்தக் கோப்பின் இறுதியில் சேர்
+Write the log as Unicode to this file (replaces it)	பதிவை Unicode ஆக இந்தக் கோப்பில் எழுது (அதை மாற்றும்)
+Add the Unicode log to the end of this file	Unicode பதிவை இந்தக் கோப்பின் இறுதியில் சேர்
+Verbose: also list skipped files	விரிவாக: தவிர்த்த கோப்புகளையும் பட்டியலிடு
+Report all extra files, not just selected ones	தேர்ந்தெடுத்தவை மட்டுமல்லாமல் எல்லாக் கூடுதல் கோப்புகளையும் தெரிவி
+Show source file timestamps	மூலக் கோப்புகளின் நேர முத்திரைகளைக் காட்டு
+Don't log file sizes	கோப்பு அளவுகளைப் பதிவு செய்யாதே
+Don't log file names	கோப்புப் பெயர்களைப் பதிவு செய்யாதே
+With /NFL KUDUCOPY can't show which file is being copied.	/NFL உடன், எந்தக் கோப்பு நகலெடுக்கப்படுகிறது என்று KUDUCOPY-ஆல் காட்ட முடியாது.
+Don't show per-file progress	ஒவ்வொரு கோப்பின் முன்னேற்றத்தையும் காட்டாதே
+With /NP KUDUCOPY can only show progress when each file finishes.	/NP உடன், ஒவ்வொரு கோப்பும் முடியும்போது மட்டுமே KUDUCOPY முன்னேற்றத்தைக் காட்ட முடியும்.
+Show the estimated time of arrival for each file	ஒவ்வொரு கோப்பும் முடியும் மதிப்பிடப்பட்ட நேரத்தைக் காட்டு
+Keep watching the source and copy again after n changes	மூலத்தைக் கண்காணித்துக்கொண்டே n மாற்றங்களுக்குப் பிறகு மீண்டும் நகலெடு
+Monitoring keeps running until you press Cancel.	ரத்துசெய் அழுத்தும் வரை கண்காணிப்பு தொடரும்.
+Keep watching the source and copy again every n minutes if it changed	மூலத்தைக் கண்காணித்து, அது மாறியிருந்தால் ஒவ்வொரு n நிமிடத்துக்கும் மீண்டும் நகலெடு
+Only copy between these times of day (hhmm-hhmm, e.g. 2200-0600)	நாளின் இந்த நேரங்களில் மட்டும் நகலெடு (hhmm-hhmm, எ.கா. 2200-0600)
+Check the run hours per file, not per pass	இயங்கும் நேரங்களை ஒவ்வொரு சுற்றுக்கும் அல்ல, ஒவ்வொரு கோப்புக்கும் சரிபார்
+{0} needs a whole number.	{0}-க்கு ஒரு முழு எண் தேவை.
+/MT must be between 1 and 128 threads.	/MT 1 முதல் 128 இழைகளுக்குள் இருக்க வேண்டும்.
+{0} needs at least one attribute letter.	{0}-க்குக் குறைந்தது ஒரு பண்பு எழுத்து தேவை.
+{0} doesn't know the letter(s) {1}. Use {2}.	{0}-க்கு {1} என்ற எழுத்து(கள்) தெரியாது. {2}-ஐப் பயன்படுத்தவும்.
+/RH needs two times like 2200-0600.	/RH-க்கு 2200-0600 போன்ற இரண்டு நேரங்கள் தேவை.
+In use by another program	மற்றொரு நிரலால் பயன்பாட்டில் உள்ளது
+Part of the file is locked by another program	கோப்பின் ஒரு பகுதி மற்றொரு நிரலால் பூட்டப்பட்டுள்ளது
+Not enough space on the destination	இலக்கிடத்தில் போதுமான இடம் இல்லை
+The name isn't valid on the destination	இலக்கிடத்தில் அந்தப் பெயர் செல்லாது
+The name or path is too long	பெயர் அல்லது பாதை மிக நீளமானது
+The file or folder is damaged and can't be read	கோப்பு அல்லது கோப்புறை சேதமடைந்துள்ளது, படிக்க முடியாது
+Error {0}	பிழை {0}
+Theme	தோற்றம்
+Advanced	மேம்பட்டவை
+Conflict	முரண்பாடு
+Verify	சரிபார்
+Hash	Hash
+Favourites	பிடித்தவை
+Switches	Switches
+Player	Player
+Paste with KUDUCOPY	KUDUCOPY மூலம் ஒட்டு
+{0} --paste "%V"	{0} --paste "%V"
+Paste into this folder with KUDUCOPY	KUDUCOPY மூலம் இந்தக் கோப்புறையில் ஒட்டு
+{0} --paste "%1"	{0} --paste "%1"
+Directory	Directory
+Copy to…	இங்கே நகலெடு…
+Move to…	இங்கே நகர்த்து…
+Choose a folder…	ஒரு கோப்புறையைத் தேர்ந்தெடு…
+{1} {0}-ask "%1"	{1} {0}-ask "%1"
+{0}.tmp	{0}.tmp
+{0}.json	{0}.json
+Today, {0}	இன்று, {0}
+Yesterday, {0}	நேற்று, {0}
+Done · verified	முடிந்தது · சரிபார்க்கப்பட்டது
+ · {0} deleted	· {0} நீக்கப்பட்டது
+1 failed	1 தோல்வி
+{0} failed	{0} தோல்வி
+Failed	தோல்வியடைந்தது
+Missing theme resource {0}	Missing theme resource {0}
+Light	வெளிர்
+Styles	Styles
+Dark	இருண்ட
+Application	Application
+Preferred DropEffect	Preferred DropEffect
+Also compare file contents (slower)	கோப்பு உள்ளடக்கத்தையும் ஒப்பிடு (மெதுவானது)
+Compare folders · KUDUCOPY	கோப்புறைகளை ஒப்பிடு · KUDUCOPY
+Reads files of the same size on both sides and compares their checksums, to find changes that kept the same size and date.	இரு பக்கங்களிலும் ஒரே அளவுள்ள கோப்புகளைப் படித்து அவற்றின் checksum-களை ஒப்பிட்டு, அதே அளவு மற்றும் தேதியுடன் நடந்த மாற்றங்களைக் கண்டுபிடிக்கும்.
+Compare	ஒப்பிடு
+Copy selected to the right	தேர்ந்தெடுத்தவற்றை வலப்புறம் நகலெடு
+Copy selected to the left	தேர்ந்தெடுத்தவற்றை இடப்புறம் நகலெடு
+Copy list	பட்டியலை நகலெடு
+Save report…	அறிக்கையைச் சேமி…
+Compare two folders	இரண்டு கோப்புறைகளை ஒப்பிடு
+See which files are only on one side, newer, or different. Nothing is copied unless you choose to.	எந்தக் கோப்புகள் ஒரு பக்கத்தில் மட்டும் உள்ளன, புதியவை அல்லது வேறுபட்டவை என்று பாருங்கள். நீங்கள் தேர்ந்தெடுக்காதவரை எதுவும் நகலெடுக்கப்படாது.
+Browse…	உலாவு…
+Choose the {0} folder	{0} கோப்புறையைத் தேர்ந்தெடு
+Left	இடம்
+Right	வலம்
+Swap	இடமாற்று
+Files	கோப்புகள்
+State	நிலை
+Name	பெயர்
+Folder	கோப்புறை
+Close	மூடு
+Choose two folders and press Compare.	இரண்டு கோப்புறைகளைத் தேர்ந்தெடுத்து ஒப்பிடு என்பதை அழுத்தவும்.
+Choose a folder for both sides first.	முதலில் இரு பக்கங்களுக்கும் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்.
+Stop	நிறுத்து
+Comparing, and reading files to compare their contents…	ஒப்பிடுகிறது, உள்ளடக்கத்தை ஒப்பிடக் கோப்புகளைப் படிக்கிறது…
+Comparing…	ஒப்பிடுகிறது…
+Stopped. Press Compare to start again.	நிறுத்தப்பட்டது. மீண்டும் தொடங்க ஒப்பிடு என்பதை அழுத்தவும்.
+The folders couldn't be compared:\n{0}	கோப்புறைகளை ஒப்பிட முடியவில்லை:\n{0}
+Compared size, date and contents.	அளவு, தேதி, உள்ளடக்கம் ஒப்பிடப்பட்டன.
+Compared size and date. Files whose dates are within 2 seconds count as the same.	அளவும் தேதியும் ஒப்பிடப்பட்டன. 2 வினாடிகளுக்குள் தேதி உள்ள கோப்புகள் ஒன்றாகக் கருதப்படும்.
+Only left	இடம் மட்டும்
+Only right	வலம் மட்டும்
+Left newer	இடம் புதியது
+Right newer	வலம் புதியது
+Same content	ஒரே உள்ளடக்கம்
+The folders match: {0}, all the same.	கோப்புறைகள் பொருந்துகின்றன: {0}, அனைத்தும் ஒன்றே.
+{0} couldn't be read, so the comparison may be incomplete. First: {1}	{0} படிக்க முடியவில்லை, எனவே ஒப்பீடு முழுமையில்லாமல் இருக்கலாம். முதலாவது: {1}
+Both folders are empty.	இரண்டு கோப்புறைகளும் காலியாக உள்ளன.
+All	அனைத்தும்
+Copy {0} to the right	{0}-ஐ வலப்புறம் நகலெடு
+Copy {0} to the left	{0}-ஐ இடப்புறம் நகலெடு
+Select files to copy them across (Ctrl+A selects everything shown, Shift or Ctrl+click for more).	மறுபக்கம் நகலெடுக்கக் கோப்புகளைத் தேர்ந்தெடுக்கவும் (Ctrl+A காட்டப்படும் அனைத்தையும் தேர்ந்தெடுக்கும், மேலும் தேர்ந்தெடுக்க Shift அல்லது Ctrl+கிளிக்).
+Copy {0} to {1}?	{0}-ஐ {1}-க்கு நகலெடுக்கவா?
+{0} there will be replaced.	அங்குள்ள {0} மாற்றப்படும்.
+{0} of them is NEWER than the file you're copying over it.	அவற்றில் {0}, நீங்கள் அதன் மேல் நகலெடுக்கும் கோப்பைவிடப் புதியது.
+{0} of them are NEWER than the file you're copying over it.	அவற்றில் {0}, நீங்கள் அவற்றின் மேல் நகலெடுக்கும் கோப்பைவிடப் புதியவை.
+Copying in a separate window. Press Compare again when it's finished to see the result.	தனிச் சாளரத்தில் நகலெடுக்கிறது. முடிந்ததும் முடிவைப் பார்க்க மீண்டும் ஒப்பிடு அழுத்தவும்.
+Save the comparison	ஒப்பீட்டைச் சேமி
+Compare {0} and {1}.txt	{0} மற்றும் {1} ஒப்பீடு.txt
+Text file (tab separated)	உரைக் கோப்பு (tab-ஆல் பிரிக்கப்பட்டது)
+All files	அனைத்துக் கோப்புகளும்
+The report couldn't be saved:\n\n{0}	அறிக்கையைச் சேமிக்க முடியவில்லை:\n\n{0}
+Theirs is newer	அங்குள்ளது புதியது
+Different size	வேறு அளவு
+{0} already exists in {1}	{0} ஏற்கனவே {1}-இல் உள்ளது
+{0} already exist in {1}	{0} ஏற்கனவே {1}-இல் உள்ளன
+File	கோப்பு
+You're copying	நீங்கள் நகலெடுப்பது
+Already there	ஏற்கனவே உள்ளது
+and {0} more…	இன்னும் {0}…
+Overwrite all	அனைத்தையும் மேலெழுது
+Replace the {0} files in {1} with these ones.	{1}-இல் உள்ள {0} கோப்புகளை இவற்றால் மாற்று.
+Replace if newer	புதியதாக இருந்தால் மாற்று
+Only replace files where the one you're copying is newer. {0} of {1}.	நீங்கள் நகலெடுப்பது புதியதாக உள்ள கோப்புகளை மட்டும் மாற்று. {1}-இல் {0}.
+Skip all	அனைத்தையும் தவிர்
+Keep the files already there. Copy everything else.	ஏற்கனவே உள்ள கோப்புகளை வைத்திரு. மற்ற அனைத்தையும் நகலெடு.
+Keep both	இரண்டையும் வைத்திரு
+Copy these as new files, e.g. "photo (2).jpg".	இவற்றைப் புதிய கோப்புகளாக நகலெடு, எ.கா. "photo (2).jpg".
+Let me decide for each file	ஒவ்வொரு கோப்புக்கும் நானே முடிவு செய்கிறேன்
+See the {0} files side by side and choose one by one.	{0} கோப்புகளையும் அருகருகே பார்த்து ஒவ்வொன்றாகத் தேர்ந்தெடு.
+Remember this choice for future copies (change it in the main window)	இனிவரும் நகல்களுக்கு இந்தத் தேர்வை நினைவில் வை (முதன்மைச் சாளரத்தில் மாற்றலாம்)
+Found before copying started. Nothing has been changed yet.	நகலெடுக்கத் தொடங்கும் முன் கண்டுபிடிக்கப்பட்டது. இதுவரை எதுவும் மாற்றப்படவில்லை.
+Continue	தொடர்
+Cancel job	பணியை ரத்துசெய்
+Files already exist · KUDUCOPY	கோப்புகள் ஏற்கனவே உள்ளன · KUDUCOPY
+Yours: {0}	உங்களுடையது: {0}
+There: {0}	அங்கே: {0}
+Replace	மாற்று
+Skip	தவிர்
+For all files:	எல்லாக் கோப்புகளுக்கும்:
+Replace only newer	புதியவற்றை மட்டும் மாற்று
+Showing the first {0} of {1}. "For all files" applies to every file.	{1}-இல் முதல் {0} காட்டப்படுகின்றன. "எல்லாக் கோப்புகளுக்கும்" ஒவ்வொரு கோப்புக்கும் பொருந்தும்.
+Choose for each of the {0}	{0} ஒவ்வொன்றுக்கும் தேர்ந்தெடு
+Choose for each file · KUDUCOPY	ஒவ்வொரு கோப்புக்கும் தேர்ந்தெடு · KUDUCOPY
+Error message shown: {0}	Error message shown: {0}
+Save	சேமி
+Cancel	ரத்துசெய்
+Copied as {0}	{0} ஆக நகலெடுக்கப்பட்டது
+Copied · verified	நகலெடுக்கப்பட்டது · சரிபார்க்கப்பட்டது
+Skipped	தவிர்க்கப்பட்டது
+Waiting · keep both	காத்திருக்கிறது · இரண்டையும் வை
+Waiting · replace	காத்திருக்கிறது · மாற்று
+Waiting	காத்திருக்கிறது
+{0} · KUDUCOPY	{0} · KUDUCOPY
+Pause	இடைநிறுத்து
+Skip this file	இந்தக் கோப்பைத் தவிர்
+{0} {1} to {2}	{0} {1}-ஐ {2}-க்கு
+From {0}	{0}-இலிருந்து
+Advanced options	மேம்பட்ட விருப்பங்கள்
+Play a sound	ஒலி எழுப்பு
+Sleep	உறக்கம்
+Shut down	அணை
+Do nothing	எதுவும் செய்யாதே
+Now:	இப்போது:
+When finished:	முடிந்ததும்:
+Size	அளவு
+Status	நிலை
+Verifying · {0} of {1} checked	சரிபார்க்கிறது · {1}-இல் {0} சரிபார்க்கப்பட்டது
+{0} of {1} · {2} of {3}	{1}-இல் {0} · {3}-இல் {2}
+Press Resume to continue	தொடர மீண்டும் தொடங்கு என்பதை அழுத்தவும்
+About {0} left	இன்னும் சுமார் {0}
+{0} of {1}	{1}-இல் {0}
+Waiting in queue	வரிசையில் காத்திருக்கிறது
+Finding files	கோப்புகள் தேடப்படுகின்றன
+Verifying	சரிபார்க்கிறது
+done	முடிந்தது
+copied	நகலெடுக்கப்பட்டது
+copying	நகலெடுக்கிறது
+retrying	மீண்டும் முயற்சிக்கிறது
+failed	தோல்வி
+skipped	தவிர்க்கப்பட்டது
+waiting	காத்திருக்கிறது
+already there	ஏற்கனவே உள்ளது
+Resume	மீண்டும் தொடங்கு
+Stop this job? Files already copied stay where they are.	இந்தப் பணியை நிறுத்தவா? ஏற்கனவே நகலெடுத்த கோப்புகள் அப்படியே இருக்கும்.
+This job is still running. Stop it and close?	இந்தப் பணி இன்னும் இயங்குகிறது. நிறுத்தி மூடவா?
+Finished · KUDUCOPY	முடிந்தது · KUDUCOPY
+Finished · saved in History	முடிந்தது · வரலாற்றில் சேமிக்கப்பட்டது
+Not going to sleep or shutting down: other jobs are still running.	உறக்கமோ அணைப்போ இல்லை: மற்ற பணிகள் இன்னும் இயங்குகின்றன.
+{0} {1} of {2} to {3}	{0} {2}-இல் {1}, {3}-க்கு
+Cancelled · {0} of {1} {2}	ரத்துசெய்யப்பட்டது · {1}-இல் {0} {2}
+moved	நகர்த்தப்பட்டது
+mirrored	பிரதிபலிக்கப்பட்டது
+The job couldn't finish	பணியை முடிக்க முடியவில்லை
+{0} that only existed in the destination was deleted.	இலக்கிடத்தில் மட்டும் இருந்த {0} நீக்கப்பட்டது.
+{0} that only existed in the destination were deleted.	இலக்கிடத்தில் மட்டும் இருந்த {0} நீக்கப்பட்டன.
+Every copy was verified.	ஒவ்வொரு நகலும் சரிபார்க்கப்பட்டது.
+{0} already there or skipped.	{0} ஏற்கனவே உள்ளன அல்லது தவிர்க்கப்பட்டன.
+Everything was copied.	அனைத்தும் நகலெடுக்கப்பட்டன.
+verified ({0}) ✓	சரிபார்க்கப்பட்டது ({0}) ✓
+skipped or already there	தவிர்க்கப்பட்டது அல்லது ஏற்கனவே உள்ளது
+couldn't be copied	நகலெடுக்க முடியவில்லை
+deleted from the destination	இலக்கிடத்திலிருந்து நீக்கப்பட்டது
+at {0} average	சராசரியாக {0}
+in total	மொத்தம்
+Couldn't be copied	நகலெடுக்க முடியவில்லை
+Close any programs using these files, then retry.	இந்தக் கோப்புகளைப் பயன்படுத்தும் நிரல்களை மூடி, பின்னர் மீண்டும் முயற்சிக்கவும்.
+Retry {0}	{0}-ஐ மீண்டும் முயற்சி செய்
+Open destination	இலக்கிடத்தைத் திற
+Save checksums…	checksum-களைச் சேமி…
+View log	பதிவைப் பார்
+Windows will shut down in 60 seconds.	Windows 60 வினாடிகளில் அணைக்கப்படும்.
+Cancel shutdown	அணைப்பதை ரத்துசெய்
+Saved {0}	{0} சேமிக்கப்பட்டது
+Couldn't save the checksum file:\n\n{0}	checksum கோப்பைச் சேமிக்க முடியவில்லை:\n\n{0}
+Standard	வழக்கமானது
+Verify copies	நகல்களைச் சரிபார்
+Keep going if a file can't be copied	ஒரு கோப்பை நகலெடுக்க முடியாவிட்டாலும் தொடர்
+KUDUCOPY	KUDUCOPY
+Start copying	நகலெடுக்கத் தொடங்கு
+Make the destination folder an exact copy of the source folder. Files that are only in the destination are deleted.	இலக்குக் கோப்புறையை மூலக் கோப்புறையின் சரியான நகலாக்கு. இலக்கிடத்தில் மட்டும் உள்ள கோப்புகள் நீக்கப்படும்.
+files and folders	கோப்புகளும் கோப்புறைகளும்
+Compare two folders and see which files are only on one side, newer or different	இரண்டு கோப்புறைகளை ஒப்பிட்டு, எந்தக் கோப்புகள் ஒரு பக்கத்தில் மட்டும் உள்ளன, புதியவை அல்லது வேறுபட்டவை என்று பார்
+History	வரலாறு
+Settings	அமைப்புகள்
+Preview	முன்னோட்டம்
+See what will be copied, replaced, skipped or deleted, before anything happens	எதுவும் நடக்கும் முன், எது நகலெடுக்கப்படும், மாற்றப்படும், தவிர்க்கப்படும் அல்லது நீக்கப்படும் என்று பார்
+From	இதிலிருந்து
+Add files	கோப்புகளைச் சேர்
+Choose files to copy	நகலெடுக்க வேண்டிய கோப்புகளைத் தேர்ந்தெடு
+Add folder	கோப்புறையைச் சேர்
+Choose a folder to copy	நகலெடுக்க வேண்டிய கோப்புறையைத் தேர்ந்தெடு
+Drop files or folders here, or press	கோப்புகளையோ கோப்புறைகளையோ இங்கே இழுத்து விடுங்கள், அல்லது அழுத்தவும்
+to paste files you copied in File Explorer	File Explorer-இல் நகலெடுத்த கோப்புகளை ஒட்ட
+Choose where to copy to	எங்கே நகலெடுப்பது என்று தேர்ந்தெடு
+Add this folder to favourites	இந்தக் கோப்புறையைப் பிடித்தவையில் சேர்
+To	இங்கே
+Options	விருப்பங்கள்
+If a file already exists	ஒரு கோப்பு ஏற்கனவே இருந்தால்
+Ask me	என்னைக் கேள்
+Overwrite	மேலெழுது
+Tries 3 times, then skips the file and lists it at the end so you can retry. When off, the job stops at the first problem.	3 முறை முயற்சித்து, பின்னர் அந்தக் கோப்பைத் தவிர்த்து, மீண்டும் முயற்சிக்க இறுதியில் பட்டியலிடும். அணைத்திருந்தால், முதல் சிக்கலிலேயே பணி நிற்கும்.
+When finished	முடிந்ததும்
+Robocopy options	Robocopy விருப்பங்கள்
+Search all options…	எல்லா விருப்பங்களிலும் தேடு…
+Change	மாற்றம்
+Files, folders and destination are chosen in Standard mode. Verify and When finished apply here too.	கோப்புகள், கோப்புறைகள், இலக்கிடம் வழக்கமான முறையில் தேர்ந்தெடுக்கப்படுகின்றன. சரிபார் மற்றும் முடிந்ததும் இங்கேயும் பொருந்தும்.
+Robocopy command	Robocopy கட்டளை
+Extra options	கூடுதல் விருப்பங்கள்
+Anything typed here is added to the command as it is, e.g. /XA:H /MAXAGE:30	இங்கே தட்டச்சு செய்யும் எதுவும் அப்படியே கட்டளையில் சேர்க்கப்படும், எ.கா. /XA:H /MAXAGE:30
+Job files	பணிக் கோப்புகள்
+Load .rcj…	.rcj-ஐ ஏற்று…
+Save as .rcj…	.rcj ஆகச் சேமி…
+Robocopy job files can also be run from a script or Task Scheduler: robocopy /JOB:file	Robocopy பணிக் கோப்புகளை ஒரு ஸ்கிரிப்ட் அல்லது பணி அட்டவணைப்படுத்தியிலிருந்தும் இயக்கலாம்: robocopy /JOB:file
+Reset to the default options	இயல்பு விருப்பங்களுக்கு மீட்டமை
+{0} on · {1}	{0} இயக்கத்தில் · {1}
+{0} options available	{0} விருப்பங்கள் கிடைக்கின்றன
+Robocopy {0} · {1} options available on this PC	Robocopy {0} · இந்த PC-யில் {1} விருப்பங்கள் கிடைக்கின்றன
+Search	தேடு
+Options matching "{0}"	"{0}"-க்குப் பொருந்தும் விருப்பங்கள்
+No options match.	எந்த விருப்பமும் பொருந்தவில்லை.
+How files and folders are copied	கோப்புகளும் கோப்புறைகளும் எப்படி நகலெடுக்கப்படுகின்றன
+Which files are copied	எந்தக் கோப்புகள் நகலெடுக்கப்படுகின்றன
+What happens when a file can't be copied	ஒரு கோப்பை நகலெடுக்க முடியாதபோது என்ன நடக்கும்
+Threads and bandwidth	இழைகளும் அலைவரிசையும்
+Robocopy's own log file	Robocopy-இன் சொந்தப் பதிவுக் கோப்பு
+Keep copying as things change	மாற்றங்கள் நிகழும்போதும் நகலெடுத்துக்கொண்டே இரு
+Default: {0}	இயல்பு: {0}
+none	எதுவுமில்லை
+Needs admin	நிர்வாகி தேவை
+Deletes files	கோப்புகளை நீக்கும்
+Empty uses {0}	காலியாக இருந்தால் {0}
+Robocopy's default	Robocopy-இன் இயல்பு
+Advanced mode · every option maps to a Robocopy switch	மேம்பட்ட முறை · ஒவ்வொரு விருப்பமும் ஒரு Robocopy switch-க்குப் பொருந்தும்
+Standard mode · switch to Advanced for every Robocopy option	வழக்கமான முறை · ஒவ்வொரு Robocopy விருப்பத்துக்கும் மேம்பட்டதுக்கு மாறவும்
+On. After copying, KUDUCOPY reads every file again and compares {0} checksums. Slower, but proves each copy is identical.	இயக்கத்தில். நகலெடுத்த பிறகு KUDUCOPY ஒவ்வொரு கோப்பையும் மீண்டும் படித்து {0} checksum-களை ஒப்பிடும். மெதுவானது, ஆனால் ஒவ்வொரு நகலும் ஒன்றே என்று நிரூபிக்கும்.
+Off. When on, KUDUCOPY compares checksums after copying. Slower, but proves each copy is identical.	அணைக்கப்பட்டுள்ளது. இயக்கினால், நகலெடுத்த பிறகு KUDUCOPY checksum-களை ஒப்பிடும். மெதுவானது, ஆனால் ஒவ்வொரு நகலும் ஒன்றே என்று நிரூபிக்கும்.
+Mirror replaces changed files and DELETES files that are only in the destination folder. You'll see a preview first.	பிரதிபலிப்பு மாறிய கோப்புகளை மாற்றி, இலக்குக் கோப்புறையில் மட்டும் உள்ள கோப்புகளை நீக்கும். முதலில் ஒரு முன்னோட்டம் காட்டப்படும்.
+Nothing to paste. Copy or cut files in File Explorer first.	ஒட்ட எதுவுமில்லை. முதலில் File Explorer-இல் கோப்புகளை நகலெடுக்கவும் அல்லது வெட்டவும்.
+Added {0} from the clipboard (cut, so Move is selected).	கிளிப்போர்டிலிருந்து {0} சேர்க்கப்பட்டது (வெட்டப்பட்டதால் நகர்த்து தேர்ந்தெடுக்கப்பட்டுள்ளது).
+Added {0} from the clipboard.	கிளிப்போர்டிலிருந்து {0} சேர்க்கப்பட்டது.
+Remove from the list	பட்டியலிலிருந்து அகற்று
+Counting…	எண்ணுகிறது…
+· counting…	· எண்ணுகிறது…
+Copy to {0}. Right-click to remove.	{0}-க்கு நகலெடு. அகற்ற வலது கிளிக் செய்யவும்.
+Remove from favourites	பிடித்தவையிலிருந்து அகற்று
+Choose an existing folder first, then add it to favourites.	முதலில் ஏற்கனவே உள்ள ஒரு கோப்புறையைத் தேர்ந்தெடுத்து, பின்னர் அதைப் பிடித்தவையில் சேர்க்கவும்.
+{0} added to favourites.	{0} பிடித்தவையில் சேர்க்கப்பட்டது.
+Network folder	நெட்வொர்க் கோப்புறை
+Free space can't be checked in advance for network folders.	நெட்வொர்க் கோப்புறைகளுக்குக் காலியிடத்தை முன்கூட்டியே சரிபார்க்க முடியாது.
+Local Disk	உள்ளூர் வட்டு
+{0} free of {1}	{1}-இல் {0} காலி
+After copying: about {0} free. Enough space ✓	நகலெடுத்த பிறகு: சுமார் {0} காலி. போதுமான இடம் ✓
+Not enough space: about {0} more is needed.	போதுமான இடம் இல்லை: இன்னும் சுமார் {0} தேவை.
+Ready · uses Windows' built-in Robocopy{0}	தயார் · Windows-இல் உள்ளமைந்த Robocopy-ஐப் பயன்படுத்துகிறது{0}
+Robocopy wasn't found on this PC. It's part of Windows; check {0}	இந்த PC-யில் Robocopy கிடைக்கவில்லை. அது Windows-இன் ஒரு பகுதி; {0}-ஐச் சரிபார்க்கவும்
+One command per source ({0} in total). 	ஒவ்வொரு மூலத்துக்கும் ஒரு கட்டளை (மொத்தம் {0}).
+{0}Grey options are added by KUDUCOPY to show progress. Options this PC's Robocopy doesn't support are hidden.	{0}சாம்பல் நிற விருப்பங்களை முன்னேற்றத்தைக் காட்ட KUDUCOPY சேர்க்கிறது. இந்த PC-யின் Robocopy ஆதரிக்காத விருப்பங்கள் மறைக்கப்பட்டுள்ளன.
+Robocopy command copied. Paste it into a terminal to run the same copy without KUDUCOPY.	Robocopy கட்டளை நகலெடுக்கப்பட்டது. KUDUCOPY இல்லாமல் அதே நகலை இயக்க அதை ஒரு டெர்மினலில் ஒட்டவும்.
+Save a Robocopy job file	Robocopy பணிக் கோப்பைச் சேமி
+KUDUCOPY job.rcj	KUDUCOPY job.rcj
+Robocopy job	Robocopy பணி
+Add a folder to copy and choose a destination first. A job file contains them.	முதலில் நகலெடுக்க ஒரு கோப்புறையைச் சேர்த்து இலக்கிடத்தைத் தேர்ந்தெடுக்கவும். பணிக் கோப்பில் அவை இருக்கும்.
+Robocopy didn't create the job file.	Robocopy பணிக் கோப்பை உருவாக்கவில்லை.
+Couldn't save the job file:\n\n{0}	பணிக் கோப்பைச் சேமிக்க முடியவில்லை:\n\n{0}
+Load a Robocopy job file	Robocopy பணிக் கோப்பை ஏற்று
+Loaded {0} · {1} options	{0} ஏற்றப்பட்டது · {1} விருப்பங்கள்
+Couldn't read the job file:\n\n{0}	பணிக் கோப்பைப் படிக்க முடியவில்லை:\n\n{0}
+Add files or folders to {0}	{0}-க்குக் கோப்புகளையோ கோப்புறைகளையோ சேர்
+Drag them in, use Add files / Add folder, or paste with Ctrl+V.	அவற்றை இழுத்து விடுங்கள், கோப்புகளைச் சேர் / கோப்புறையைச் சேர் பயன்படுத்துங்கள், அல்லது Ctrl+V மூலம் ஒட்டுங்கள்.
+ and {0} more	மற்றும் இன்னும் {0}
+Mirror {0} to {1}	{0}-ஐ {1}-க்குப் பிரதிபலி
+The destination folder becomes an exact copy. Files only there are deleted. You'll see a preview first.	இலக்குக் கோப்புறை சரியான நகலாகும். அங்கு மட்டும் உள்ள கோப்புகள் நீக்கப்படும். முதலில் ஒரு முன்னோட்டம் காட்டப்படும்.
+{0} {1} ({2}) to {3}	{0} {1} ({2}), {3}-க்கு
+Another job is copying to {0}; this one will wait its turn.	மற்றொரு பணி {0}-க்கு நகலெடுக்கிறது; இது தன் முறைக்காகக் காத்திருக்கும்.
+Advanced mode · {0}	மேம்பட்ட முறை · {0}
+verify on ({0})	சரிபார்ப்பு இயக்கத்தில் ({0})
+Preview mirror…	பிரதிபலிப்பு முன்னோட்டம்…
+Start moving	நகர்த்தத் தொடங்கு
+Started: {0} to {1}. You can add another job now.	தொடங்கியது: {0}, {1}-க்கு. இப்போது மற்றொரு பணியைச் சேர்க்கலாம்.
+Add some files or folders to copy first. Drag them in, use Add files / Add folder, or paste with Ctrl+V.	முதலில் நகலெடுக்கக் கோப்புகளையோ கோப்புறைகளையோ சேர்க்கவும். அவற்றை இழுத்து விடுங்கள், கோப்புகளைச் சேர் / கோப்புறையைச் சேர் பயன்படுத்துங்கள், அல்லது Ctrl+V மூலம் ஒட்டுங்கள்.
+Choose where to copy to.	எங்கே நகலெடுப்பது என்று தேர்ந்தெடுக்கவும்.
+Mirror works with folders. Remove the files from the list, or choose Copy.	பிரதிபலிப்பு கோப்புறைகளுடன் மட்டுமே இயங்கும். பட்டியலிலிருந்து கோப்புகளை அகற்றுங்கள், அல்லது நகலெடு என்பதைத் தேர்ந்தெடுங்கள்.
+Fix these options first:\n\n{0}	முதலில் இந்த விருப்பங்களைச் சரிசெய்யவும்:\n\n{0}
+/COPY:O or U	/COPY:O or U
+{0} needs administrator rights.\n\nRestart KUDUCOPY as administrator and start this job?	{0}-க்கு நிர்வாகி உரிமைகள் தேவை.\n\nKUDUCOPY-ஐ நிர்வாகியாக மீண்டும் தொடங்கி இந்தப் பணியைத் தொடங்கவா?
+{0} need administrator rights.\n\nRestart KUDUCOPY as administrator and start this job?	{0}-க்கு நிர்வாகி உரிமைகள் தேவை.\n\nKUDUCOPY-ஐ நிர்வாகியாக மீண்டும் தொடங்கி இந்தப் பணியைத் தொடங்கவா?
+{0} will DELETE files and folders in {1} that aren't in the source.\n\nUse Preview to see which ones. Start anyway?	மூலத்தில் இல்லாத {1}-இல் உள்ள கோப்புகளையும் கோப்புறைகளையும் {0} நீக்கும்.\n\nஎவை என்று பார்க்க முன்னோட்டத்தைப் பயன்படுத்துங்கள். இருந்தாலும் தொடங்கவா?
+Restart as administrator was cancelled.	நிர்வாகியாக மீண்டும் தொடங்குவது ரத்துசெய்யப்பட்டது.
+Couldn't restart as administrator:\n\n{0}	நிர்வாகியாக மீண்டும் தொடங்க முடியவில்லை:\n\n{0}
+KUDUCOPY {0} is available. Open Settings → About to download it.	KUDUCOPY {0} கிடைக்கிறது. பதிவிறக்க அமைப்புகள் → பற்றி என்பதைத் திறக்கவும்.
+History · KUDUCOPY	வரலாறு · KUDUCOPY
+Search…	தேடு…
+When	எப்போது
+Result	முடிவு
+No jobs yet. Every finished job is saved here.	இன்னும் பணிகள் இல்லை. முடிந்த ஒவ்வொரு பணியும் இங்கே சேமிக்கப்படும்.
+{0} · kept on this computer only	{0} · இந்தக் கணினியில் மட்டும் வைக்கப்பட்டுள்ளது
+{0} · {1} of {2} moved	{0} · {2}-இல் {1} நகர்த்தப்பட்டது
+{0} · {1} of {2} copied	{0} · {2}-இல் {1} நகலெடுக்கப்பட்டது
+and {0} more	மற்றும் இன்னும் {0}
+Run this job again	இந்தப் பணியை மீண்டும் இயக்கு
+View Robocopy log	Robocopy பதிவைப் பார்
+Delete	நீக்கு
+Remove this job from History? The copied files aren't touched.	இந்தப் பணியை வரலாற்றிலிருந்து அகற்றவா? நகலெடுத்த கோப்புகள் தொடப்படாது.
+Favourites · KUDUCOPY	பிடித்தவை · KUDUCOPY
+Favourite folders	பிடித்த கோப்புறைகள்
+One click to copy there from the main window, and listed under "Copy to…" and "Move to…" when you right-click files in File Explorer.	முதன்மைச் சாளரத்திலிருந்து அங்கே நகலெடுக்க ஒரு கிளிக் போதும்; File Explorer-இல் கோப்புகளின் மீது வலது கிளிக் செய்யும்போது "இங்கே நகலெடு…", "இங்கே நகர்த்து…" கீழும் பட்டியலிடப்படும்.
+Add folder…	கோப்புறையைச் சேர்…
+Choose a favourite folder	ஒரு பிடித்த கோப்புறையைத் தேர்ந்தெடு
+Move up	மேலே நகர்த்து
+Move down	கீழே நகர்த்து
+Remove	அகற்று
+No favourites yet. Add the folders you copy to most often.	இன்னும் பிடித்தவை இல்லை. நீங்கள் அடிக்கடி நகலெடுக்கும் கோப்புறைகளைச் சேர்க்கவும்.
+Settings · KUDUCOPY	அமைப்புகள் · KUDUCOPY
+Appearance	தோற்றம்
+Same as Windows	Windows போலவே
+Language	மொழி
+File Explorer	File Explorer
+Add "Paste with KUDUCOPY", "Copy to…" and "Move to…" to the right-click menu	வலது கிளிக் மெனுவில் "KUDUCOPY மூலம் ஒட்டு", "இங்கே நகலெடு…", "இங்கே நகர்த்து…" சேர்
+For your Windows account only, no administrator rights needed. On Windows 11 they're under "Show more options".	உங்கள் Windows கணக்குக்கு மட்டும், நிர்வாகி உரிமைகள் தேவையில்லை. Windows 11-இல் அவை "மேலும் விருப்பங்களைக் காட்டு" கீழ் இருக்கும்.
+When files already exist, KUDUCOPY asks you.	கோப்புகள் ஏற்கனவே இருந்தால், KUDUCOPY உங்களைக் கேட்கும்.
+When files already exist: {0} (remembered).	கோப்புகள் ஏற்கனவே இருந்தால்: {0} (நினைவில் உள்ளது).
+Ask me again	மீண்டும் கேள்
+Copy history and logs are saved on this computer only, in {0}	நகல் வரலாறும் பதிவுகளும் இந்தக் கணினியில் மட்டும் {0}-இல் சேமிக்கப்படும்
+Open the History folder	வரலாற்றுக் கோப்புறையைத் திற
+Updates	புதுப்பிப்புகள்
+Check for a new KUDUCOPY version when it starts	தொடங்கும்போது புதிய KUDUCOPY பதிப்பைச் சரிபார்
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	சமீபத்திய பதிப்பு எண்ணை மட்டுமே GitHub-இடம் கேட்கிறது. கேட்காமல் எதுவும் பதிவிறக்கப்படாது.
+About KUDUCOPY	KUDUCOPY பற்றி
+replace if newer	புதியதாக இருந்தால் மாற்று
+keep both	இரண்டையும் வை
+Version {0} · Fast, reliable file copying	பதிப்பு {0} · வேகமான, நம்பகமான கோப்பு நகலெடுப்பு
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	உரிமம்
+MIT · free and open source	MIT · இலவசம், திறந்த மூலம்
+View	பார்
+Source code	மூலக் குறியீடு
+Copy engine	நகல் இயந்திரம்
+Robocopy (built into Windows)	Robocopy (Windows-இல் உள்ளமைந்தது)
+Robocopy {0} (built into Windows)	Robocopy {0} (Windows-இல் உள்ளமைந்தது)
+Third-party	மூன்றாம் தரப்பு
+Third-party notices	மூன்றாம் தரப்பு அறிவிப்புகள்
+KUDUCOPY runs Robocopy, which is part of Windows, and doesn't include or change it. KUDUCOPY is not affiliated with, sponsored or endorsed by Microsoft. Windows and Robocopy are names of Microsoft.	KUDUCOPY, Windows-இன் ஒரு பகுதியான Robocopy-ஐ இயக்குகிறது; அதைச் சேர்க்கவோ மாற்றவோ இல்லை. KUDUCOPY-க்கு Microsoft உடன் தொடர்போ, நிதியுதவியோ, ஒப்புதலோ இல்லை. Windows, Robocopy ஆகியவை Microsoft-இன் பெயர்கள்.
+Check for updates	புதுப்பிப்புகளைச் சரிபார்
+Couldn't find any published version yet.	இன்னும் வெளியிடப்பட்ட பதிப்பு எதுவும் கிடைக்கவில்லை.
+KUDUCOPY {0} is available. Open the download page?	KUDUCOPY {0} கிடைக்கிறது. பதிவிறக்கப் பக்கத்தைத் திறக்கவா?
+You have the latest version.	உங்களிடம் சமீபத்திய பதிப்பு உள்ளது.
+Couldn't check for updates. Check your internet connection and try again.	புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
+Preview · KUDUCOPY	முன்னோட்டம் · KUDUCOPY
+Listing what would be copied…	எது நகலெடுக்கப்படும் என்று பட்டியலிடுகிறது…
+Robocopy is checking the files in list-only mode. Nothing is copied.	Robocopy பட்டியல் மட்டும் முறையில் கோப்புகளைச் சரிபார்க்கிறது. எதுவும் நகலெடுக்கப்படாது.
+The preview couldn't be made	முன்னோட்டத்தை உருவாக்க முடியவில்லை
+You'll be asked	உங்களிடம் கேட்கப்படும்
+Deleted from {0}	{0}-இலிருந்து நீக்கப்பட்டது
+Preview: {0} {1} to {2}	முன்னோட்டம்: {0} {1}, {2}-க்கு
+move	நகர்த்து
+mirror	பிரதிபலி
+copy	நகலெடு
+Nothing has been copied yet. This is what Start would do with your Advanced options.	இதுவரை எதுவும் நகலெடுக்கப்படவில்லை. உங்கள் மேம்பட்ட விருப்பங்களுடன் தொடங்கு செய்யப்போவது இதுதான்.
+Nothing has been copied yet. This is what Start would do.	இதுவரை எதுவும் நகலெடுக்கப்படவில்லை. தொடங்கு செய்யப்போவது இதுதான்.
+new files	புதிய கோப்புகள்
+will be replaced	மாற்றப்படும்
+kept as new copies	புதிய நகல்களாக வைக்கப்படும்
+already there (you'll be asked)	ஏற்கனவே உள்ளது (உங்களிடம் கேட்கப்படும்)
+DELETED from the destination	இலக்கிடத்திலிருந்து நீக்கப்படும்
+{0} in {1} will be DELETED by Mirror, because they aren't in the source.	{1}-இல் உள்ள {0} மூலத்தில் இல்லாததால் பிரதிபலிப்பால் நீக்கப்படும்.
+{0} in {1} will be DELETED because /MIR or /PURGE is on. They aren't in the source.	/MIR அல்லது /PURGE இயக்கத்தில் உள்ளதால் {1}-இல் உள்ள {0} நீக்கப்படும். அவை மூலத்தில் இல்லை.
+Moving: the originals are removed after they're copied and verified.	நகர்த்துதல்: மூலங்கள் நகலெடுத்துச் சரிபார்த்த பிறகு அகற்றப்படும்.
+Moving: the originals are removed after they're copied.	நகர்த்துதல்: மூலங்கள் நகலெடுத்த பிறகு அகற்றப்படும்.
+What happens	என்ன நடக்கும்
+Why	ஏன்
+Nothing to copy: the sources are empty, or everything was left out by your options.	நகலெடுக்க எதுவுமில்லை: மூலங்கள் காலியாக உள்ளன, அல்லது உங்கள் விருப்பங்கள் அனைத்தையும் விட்டுவிட்டன.
+Start {0}	{0} தொடங்கு
+Nothing to do: the destination is already up to date.	செய்ய எதுவுமில்லை: இலக்கிடம் ஏற்கனவே புதுப்பித்த நிலையில் உள்ளது.
+Writes up to {0}. {1} has {2} free, so there's enough space ✓	{0} வரை எழுதும். {1}-இல் {2} காலியாக உள்ளது, போதுமான இடம் உள்ளது ✓
+Not enough space: this writes up to {0}, but {1} only has {2} free.	போதுமான இடம் இல்லை: இது {0} வரை எழுதும், ஆனால் {1}-இல் {2} மட்டுமே காலியாக உள்ளது.
+{0} in {1} will be DELETED. Start anyway?	{1}-இல் உள்ள {0} நீக்கப்படும். இருந்தாலும் தொடங்கவா?
+{0} ran into a problem it couldn't get past, and has to close.	{0} கடக்க முடியாத ஒரு சிக்கலைச் சந்தித்தது, மூட வேண்டியுள்ளது.
+{0} file	{0} கோப்பு
+{0} files	{0} கோப்புகள்
+{0} item	{0} உருப்படி
+{0} items	{0} உருப்படிகள்
+{0} failed file	{0} தோல்வியடைந்த கோப்பு
+{0} failed files	{0} தோல்வியடைந்த கோப்புகள்
+{0} option	{0} விருப்பம்
+{0} options	{0} விருப்பங்கள்
+{0} job	{0} பணி
+{0} jobs	{0} பணிகள்

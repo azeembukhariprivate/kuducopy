@@ -113,7 +113,7 @@ namespace Kuducopy.Views
             Step("History window", () => ShowAndClose(new HistoryWindow(main)));
             Step("Favourites window", () => ShowAndClose(new FavouritesWindow(main)));
             Step("Settings window", () => ShowAndClose(new SettingsWindow(main, () => "10.0")));
-            foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات") })
+            foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات"), ("ta", "அமைப்புகள்") })
                 Step("In another language: " + code, () =>
                 {
                     LangUi.Use(code);
