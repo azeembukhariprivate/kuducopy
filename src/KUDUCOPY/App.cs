@@ -17,6 +17,9 @@ namespace Kuducopy
         [STAThread]
         public static int Main(string[] args)
         {
+            // Commands for scripts: no window, and not handed to a running copy (Core/Commands.cs; --help lists them).
+            if (Commands.IsScript(args)) return Commands.Run(args);
+
             var cmd = CommandLine.Parse(args);
 
             // Installer hooks: no window.

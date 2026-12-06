@@ -58,6 +58,7 @@ namespace Kuducopy.Views
             Step("Preview: standard and /MIR", PreviewJob);
             Step("Mirror a folder", MirrorFolder);
             Step("Compare two folders, copy the differences", CompareFolders);
+            Step("Commands for scripts (kuducopy --copy, --mirror, --compare)", ScriptCommands);
 
             Step("Load themes and styles", () => ThemeManager.Init(ThemeMode.Light));
             Step("Theme keys exist", () =>
@@ -505,6 +506,59 @@ namespace Kuducopy.Views
 
             var again = FolderCompare.Run(src, right, true);
             Expect(again.Identical, "the folders match afterwards");
+        }
+
+        /// <summary>Runs a command as a script would: its exit code and what it wrote.</summary>
+        private static (int Code, string Output) Script(params string[] args)
+        {
+            var output = new StringWriter();
+            ScriptOutput.Capture = output;
+            try
+            {
+                return (Commands.Run(args), output.ToString());
+            }
+            finally
+            {
+                ScriptOutput.Capture = null;
+                _log.AppendLine("      kuducopy " + string.Join(" ", args.Select(a => a.Contains(" ") ? "\"" + a + "\"" : a)));
+            }
+        }
+
+        /// <summary>Real copies, a mirror and a comparison from the commands for scripts.</summary>
+        private static void ScriptCommands()
+        {
+            var src = Folder("script");
+            var dest = Path.Combine(_temp, "out14");
+            var copy = Script("--copy", src, "--to", dest, "--checksum", "sha256", "--save-checksums");
+            Expect(copy.Code == ScriptExit.Done, "copied: 0, got " + copy.Code + ": " + copy.Output);
+            Expect(copy.Output.Contains("Done: 4 copied, 0 already there, 0 couldn't be, every copy checked."), "the summary: " + copy.Output);
+            Expect(Read(Path.Combine(dest, "script", "notes.txt")) == "Hello from KUDUCOPY", "the files are there");
+            var sums = Directory.GetFiles(dest, "KUDUCOPY checksums *.sha256").SingleOrDefault();
+            Expect(sums != null && File.ReadAllText(sums).Contains("*script\\March\\photo.bin"), "the checksum file");
+
+            var again = Script("--copy", src, "--to", dest);
+            Expect(again.Code == ScriptExit.Done && again.Output.Contains("0 copied, 4 already there"), "a second copy leaves them: " + again.Output);
+            File.WriteAllText(Path.Combine(src, "notes.txt"), "Changed");
+            File.SetLastWriteTimeUtc(Path.Combine(src, "notes.txt"), DateTime.UtcNow.AddHours(1));
+            var preview = Script("--copy", src, "--to", dest, "--existing", "newer", "--preview");
+            Expect(preview.Code == 0 && preview.Output.Contains("replace") && preview.Output.Contains("1 replaced"), "the preview: " + preview.Output);
+            Expect(Read(Path.Combine(dest, "script", "notes.txt")) == "Hello from KUDUCOPY", "a preview copies nothing");
+            Expect(Script("--copy", src, "--to", dest, "--existing", "newer").Code == 0 && Read(Path.Combine(dest, "script", "notes.txt")) == "Changed", "replaced when newer");
+
+            // A mirror deletes what's only in the copy; the preview says so first.
+            File.WriteAllText(Path.Combine(dest, "script", "extra.txt"), "only in the copy");
+            var mirrorPreview = Script("--mirror", src, "--to", dest, "--preview");
+            Expect(mirrorPreview.Output.Contains("delete") && File.Exists(Path.Combine(dest, "script", "extra.txt")), "the mirror preview: " + mirrorPreview.Output);
+            var mirror = Script("--mirror", src, "--to", dest);
+            Expect(mirror.Code == 0 && !File.Exists(Path.Combine(dest, "script", "extra.txt")), "mirrored: " + mirror.Output);
+
+            var same = Script("--compare", src, Path.Combine(dest, "script"), "--contents");
+            Expect(same.Code == ScriptExit.Done && same.Output.Contains("The folders are the same"), "the same after mirroring: " + same.Output);
+
+            var moved = Path.Combine(_temp, "out15");
+            File.WriteAllText(Path.Combine(_temp, "move me.txt"), "moving");
+            var move = Script("--move", Path.Combine(_temp, "move me.txt"), "--to", moved, "--verify");
+            Expect(move.Code == 0 && File.Exists(Path.Combine(moved, "move me.txt")) && !File.Exists(Path.Combine(_temp, "move me.txt")), "moved: " + move.Output);
         }
 
         // ================================================================== windows

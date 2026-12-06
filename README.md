@@ -36,6 +36,7 @@
 - **Preview** before copying: see which files are new, which will be replaced and why, which are skipped or kept as copies, and (with `/MIR` or `/PURGE` in Advanced mode) which files would be deleted. Nothing is copied until you press Start.
 - **Mirror / sync** a folder: make the destination an exact copy of the source. New and changed files are copied, and files that exist only in the destination are deleted. A mirror always opens the preview first so you can see every deletion before anything happens, and History shows how many files were deleted.
 - **Compare two folders** without copying: see which files are only on the left or the right, newer on one side, different, or the same, by size and date or (optionally) by contents too. Filter the list, copy selected files across in either direction into the matching subfolders, and copy or save the comparison as a report.
+- **For scripts**: `kuducopy --copy "D:\Photos" --to "E:\Backup" --verify` copies without a window and says by its exit code how it went; `--move`, `--mirror`, `--preview` and `--compare` too (see [Command line](#command-line)).
 - **Free space check** before copying, **light and dark mode**, and an **update check**.
 - **In your language**: English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDUCOPY starts in the same language as Windows when it has it; choose another in Settings. Robocopy's own options and logs stay in English.
 
@@ -75,6 +76,25 @@ KUDUCOPY.exe --paste "D:\Folder"                paste what was copied or cut in 
 KUDUCOPY.exe --copy-to "D:\Backup" files…       copy straight to a folder
 KUDUCOPY.exe --move-to "D:\Backup" files…       move straight to a folder
 ```
+
+These open KUDUCOPY's window. For scripts, `KUDUCOPY.com` (next to `KUDUCOPY.exe`) runs without a window, prints
+what happens and ends with an exit code, so it works in batch files, PowerShell scripts and Task Scheduler. In a
+console, typing `kuducopy` in its folder finds it first (installed: `"%LOCALAPPDATA%\Programs\KUDUCOPY\kuducopy"`).
+
+```
+kuducopy --copy "D:\Photos" --to "E:\Backup"                  copy a folder (files already there are left)
+kuducopy --copy a.docx b.xlsx --to "E:\Backup" --verify        copy files and check every copy
+kuducopy --move "D:\Scans" --to "E:\Archive" --existing newer  move, replacing only older files
+kuducopy --mirror "D:\Photos" --to "E:\Backup" --preview       see what a mirror would copy and delete
+kuducopy --compare "D:\Photos" "E:\Backup\Photos" --contents   list the files that differ
+kuducopy --help                                               every option
+```
+
+`--existing` can be `skip` (the usual), `replace`, `newer` or `keep-both`; `--checksum md5|sha1|sha256|crc32` picks
+the check and `--save-checksums` saves a checksum file. A script is never asked anything. Every job is kept in History
+with its log. The exit code is 0 when everything was done (or, for `--compare`, the folders are the same), 1 when some
+files couldn't be copied (or the folders differ), 2 when the command line was wrong and 3 when it couldn't be done.
+What it prints is in English, whatever language KUDUCOPY is in, so scripts can read it.
 
 ## Privacy
 

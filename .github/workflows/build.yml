@@ -52,7 +52,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Host "kudu-common has no commit $sha"; exit 1 }
           python "$env:RUNNER_TEMP/kudu-common/sync.py" --check .
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          git -C "$env:RUNNER_TEMP/kudu-common" diff --quiet $sha origin/main -- shared
+          git -C "$env:RUNNER_TEMP/kudu-common" diff --quiet $sha origin/main -- shared cli
           if ($LASTEXITCODE -ne 0) { Write-Host "::warning::kudu-common has newer shared code than this app; run its sync.py." }
           $global:LASTEXITCODE = 0
 
@@ -63,6 +63,39 @@ jobs:
       - name: Build
         shell: pwsh
         run: dotnet build src/KUDUCOPY/KUDUCOPY.csproj -c Release "-p:Version=${{ steps.ver.outputs.version }}" -o out/KUDUCOPY
+
+      - name: Build the console helper (KUDUCOPY.com, for the command line)
+        shell: pwsh
+        run: |
+          dotnet build cli/KuduCli.csproj -c Release -o "$env:RUNNER_TEMP/cli"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item "$env:RUNNER_TEMP/cli/KuduCli.exe" out/KUDUCOPY/KUDUCOPY.com
+
+      - name: Try the command line (from PowerShell and a batch file)
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP/cmdline"
+          New-Item -ItemType Directory -Force "$d/Photos/2026" | Out-Null
+          Set-Content "$d/Photos/2026/beach.txt" "sand"
+          Set-Content "$d/Photos/list.txt" "one"
+          $com = (Resolve-Path out/KUDUCOPY/KUDUCOPY.com).Path
+          function Expect($code, $what) { if ($LASTEXITCODE -ne $code) { Write-Host "::error::$what (exit code $LASTEXITCODE, expected $code)"; exit 1 } }
+          & $com --compare "$d/Photos" "$d/Backup" 2>$null
+          Expect 3 "comparing with a folder that isn't there"
+          $out = & $com --copy "$d/Photos" --to "$d/Backup" --verify
+          Expect 0 "copying"
+          Write-Host ($out -join "`n")
+          if ((Get-Content "$d/Backup/Photos/2026/beach.txt") -ne "sand") { Write-Host "::error::the copy isn't there"; exit 1 }
+          & $com --copy "$d/Photos" 2>$null
+          Expect 2 "no --to"
+          $out = & $com --help
+          Expect 0 "help"
+          if ($out[0] -notmatch "^KUDUCOPY \d") { Write-Host "::error::help starts with: $($out[0])"; exit 1 }
+          Set-Content "$d/try.cmd" "@cd /d `"$((Resolve-Path out/KUDUCOPY).Path)`"`r`n@kuducopy --compare `"$d\Photos`" `"$d\Backup\Photos`" --contents`r`n@exit /b %errorlevel%"
+          $out = cmd /c "$d/try.cmd"
+          Expect 0 "comparing from a batch file"
+          Write-Host "The command line works: $out"
+          exit 0
 
       - name: Self-test the app (real Robocopy copies, every window, both themes)
         shell: pwsh

@@ -42,6 +42,17 @@ sentences. Robocopy's switches, the log files, the checksum file and the compare
 `src/KUDUCOPY/Lang/<code>.txt`, made and checked with kudu-common's `tools/lang.py`; when adding or changing a text, add
 it to every language file (`tools/lang.py check ../kuducopy`). The rule below applies to translations too.
 
+## Command line for scripts (1.6)
+
+`Core/Commands.cs`: `--copy`/`--move <sources> --to <folder>` and `--mirror <folder> --to <folder>` (`Spec` makes the
+`JobSpec`: `--existing` skip (the usual)/replace/newer/keep-both, never Ask; `--verify`, `--checksum`, `--save-checksums`;
+`--preview` uses `CopyJob.PreviewAsync`), each run as a `CopyJob` (History and log as usual); `--compare a b`
+(`FolderCompare`, `--contents`, `--report`). Exit 0 done/same, 1 files couldn't be copied/folders differ, 2 wrong command
+line, 3 couldn't. Built on the shared `ScriptArgs`/`ScriptOutput` (kudu-common's `Core/Scripting.cs`); `Program.Main`
+runs it before anything else (no window, not handed to a running copy). File Explorer's `--copy-to`/`--move-to` still
+open the window. `cli/` is kudu-common's console helper, built in the workflow as `KUDUCOPY.com`; the self-test runs the
+commands with real copies and the workflow tries the .com from PowerShell and a batch file. Output stays in English.
+
 ## Shared code (kudu-common)
 
 The files listed in `.kudu-common` (the look and controls in `Controls/`, `Core/Admin.cs`, `AppInfo.cs`, `Args.cs`,

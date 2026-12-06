@@ -10,7 +10,7 @@ using Kuducopy.Core;
 namespace Kuducopy.Tests
 {
     /// <summary>A tiny test runner: each check prints PASS or FAIL, and the exit code is the number of failures.</summary>
-    internal static class Program
+    internal static partial class Program
     {
         /// <summary>How many checks failed.</summary>
         private static int _failures;
@@ -40,6 +40,7 @@ namespace Kuducopy.Tests
             Run("Preview sorts files by what will happen", PreviewSorts);
             Run("Mirror", MirrorRules);
             Run("Compare two folders", CompareFolders);
+            Run("Commands for scripts", ScriptCommands);
 
             Console.WriteLine();
             Console.WriteLine($"{_passes} passed, {_failures} failed");
