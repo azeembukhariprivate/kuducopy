@@ -5,5 +5,7 @@ namespace Kuducopy.Core
     {
         public const string Name = "KUDUCOPY";
         public const string RepoName = "kuducopy";
+        /// <summary>What a new portable copy doesn't bring from this PC (it's made again when needed; any case).</summary>
+        public static readonly string[] PortableLeaveOut = { "temp" };
     }
 }

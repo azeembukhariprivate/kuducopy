@@ -56,7 +56,7 @@ KUDUCOPY runs `robocopy.exe`, which is part of Windows, to do the copying. First
 **[Download the installer](https://github.com/azeembukhariprivate/kuducopy/releases/latest/download/KUDUCOPY-setup.exe)** (`KUDUCOPY-setup.exe`, always the latest version), or get any of these from the [Releases page](https://github.com/azeembukhariprivate/kuducopy/releases/latest):
 
 - `KUDUCOPY-x.y.z-setup.exe`: installs for your user account, adds a Start menu entry and (optionally) the right-click menu.
-- `KUDUCOPY-x.y.z-portable.zip`: unzip anywhere and run `KUDUCOPY.exe`.
+- `KUDUCOPY-x.y.z-portable.zip` runs without installing: unzip it anywhere (a USB stick, say) and open `KUDUCOPY.exe`. It keeps its settings and everything it saves in a `Data` folder next to it, so nothing is left on the PC. The first time, it brings along the settings and files KUDUCOPY already has on that PC. (Delete `KUDUCOPY.portable` to have it use Windows' usual places instead.)
 
 Requires Windows 10 or 11. The .NET Framework 4.8 it uses is already part of Windows.
 

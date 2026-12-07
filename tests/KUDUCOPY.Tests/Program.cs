@@ -22,6 +22,7 @@ namespace Kuducopy.Tests
         {
             Run("Reads robocopy output", ReadsOutput);
             Run("In other languages", LangTests.Run);
+            Run("Portable mode: settings and files next to the app", PortableTests.Run);
             Run("Builds standard commands", BuildsStandardCommands);
             Run("Builds advanced commands", BuildsAdvancedCommands);
             Run("Groups sources into robocopy runs", PlansTasks);

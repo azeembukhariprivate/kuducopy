@@ -25,8 +25,11 @@ Part of the KUDU family of free, open-source (MIT) Windows apps by Azeem Bukhari
 - Logic that doesn't need Windows lives in `Core/` and is tested by `tests/KUDUCOPY.Tests` (a .NET 8 console program).
 - `KUDUCOPY.exe --self-test` drives the real app on Windows (GitHub Actions runs it, keeping screenshots of every window as
   a build download). Add a self-test step for new screens and features.
-- Settings live in `HKEY_CURRENT_USER\Software\KUDUCOPY`. The Inno Setup installer (`installer/KUDUCOPY.iss`) installs per
-  user, without administrator rights.
+- Settings live in `HKEY_CURRENT_USER\Software\KUDUCOPY`; a portable copy (1.7: `KUDUCOPY.portable` next to the exe, put
+  in the portable zip by the workflow) keeps them in `Data\settings.txt` and its files in `Data\` (shared
+  `Core/Portable.cs`: `SettingsStore`, `Portable.Place`; its first start brings this PC's settings and files, leaving
+  out `AppInfo.PortableLeaveOut`: the folder for files needed only for a moment). The Inno Setup installer
+  (`installer/KUDUCOPY.iss`) installs per user, without administrator rights.
 
 ```
 dotnet run --project tests/KUDUCOPY.Tests -c Release

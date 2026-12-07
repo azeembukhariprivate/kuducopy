@@ -8,7 +8,7 @@ using System.Runtime.Serialization.Json;
 
 namespace Kuducopy.Core
 {
-    /// <summary>Where KUDUCOPY keeps its files: %LOCALAPPDATA%\KUDUCOPY, for the current Windows user only.</summary>
+    /// <summary>Where KUDUCOPY keeps its files: %LOCALAPPDATA%\KUDUCOPY, for the current Windows user only (Data next to the app when portable).</summary>
     public static class AppPaths
     {
         /// <summary>The data folder, once worked out (the self-test sets its own).</summary>
@@ -20,9 +20,7 @@ namespace Kuducopy.Core
             {
                 if (_root == null)
                 {
-                    var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                    if (string.IsNullOrEmpty(local)) local = Path.GetTempPath();
-                    _root = Path.Combine(local, "KUDUCOPY");
+                    _root = Portable.Folder; // next to the app when portable
                 }
                 return _root;
             }
