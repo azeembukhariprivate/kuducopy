@@ -1,5 +1,5 @@
 # Shared code copied from https://github.com/azeembukhariprivate/kudu-common by its sync.py.
-commit 7c31c57f6170412401b56db3e15ce0cd81499336
+commit 2720faa7f437b414cf38d49f166851e84ce90b90
 folder src/KUDUCOPY
 - Views/Dialogs.cs
 - Views/LangUi.cs

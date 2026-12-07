@@ -120,7 +120,7 @@ namespace Kuducopy.Core
                         using (var k = key.OpenSubKey(sub))
                             if (k != null) Read(k, path + @"\" + sub);
                 }
-                using (var key = Registry.CurrentUser.OpenSubKey(keyPath))
+                using (var key = Registry.CurrentUser?.OpenSubKey(keyPath))
                     if (key != null) Read(key, keyPath);
                 if (values.Count > 0) SettingsStore.WriteAll(Path.Combine(to, "settings.txt"), values);
             }
@@ -186,7 +186,7 @@ namespace Kuducopy.Core
             }
             try
             {
-                using (var key = Registry.CurrentUser.OpenSubKey(keyPath))
+                using (var key = Registry.CurrentUser?.OpenSubKey(keyPath))
                 {
                     var v = key?.GetValue(name);
                     return v == null ? null : v as string ?? Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture);
@@ -215,7 +215,7 @@ namespace Kuducopy.Core
             }
             try
             {
-                using (var key = Registry.CurrentUser.CreateSubKey(keyPath))
+                using (var key = Registry.CurrentUser?.CreateSubKey(keyPath))
                     key?.SetValue(name, value ?? string.Empty);
             }
             catch (Exception ex) when (ex is System.Security.SecurityException || ex is UnauthorizedAccessException || ex is IOException || ex is PlatformNotSupportedException)
@@ -241,7 +241,7 @@ namespace Kuducopy.Core
                 }
                 return;
             }
-            try { Registry.CurrentUser.DeleteSubKeyTree(keyPath, false); }
+            try { Registry.CurrentUser?.DeleteSubKeyTree(keyPath, false); } // no registry outside Windows (the tests)
             catch (Exception ex) when (ex is System.Security.SecurityException || ex is UnauthorizedAccessException || ex is IOException || ex is PlatformNotSupportedException) { }
         }
 
