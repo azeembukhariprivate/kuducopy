@@ -133,3 +133,5 @@ they match.
 KUDUCOPY is free and open source software by Azeem Bukhari, released under the [MIT License](LICENSE).
 
 KUDUCOPY uses Robocopy, which is part of Windows and is not included with KUDUCOPY. KUDUCOPY is not affiliated with, sponsored or endorsed by Microsoft. Windows and Robocopy are names of Microsoft Corporation. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+The names and logos aren't part of the licence: a changed copy needs a name and logo of its own. See [TRADEMARKS.md](TRADEMARKS.md).
